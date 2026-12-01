@@ -1,0 +1,383 @@
+{
+ "title": "Beyond Bits: Analog Computing for Real-Time Control",
+ "lede": "The escalating demand for computational power has reignited interest in analog computing, which can perform operations quickly and with orders-of-magnitude lower power consumption.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "Long before the first transistor flickered to life, analog computers were solving complex equations using gears, levers, and oscilloscopes. Unlike digital computing, analog computing represents data through continuously varying physical quantities, such as voltage, current, or light intensity. Instead of binary arithmetic, analog computing encodes problems in physical systems whose dynamics yield the solution. Early examples include the Antikythera mechanism, a 2,000-year-old device for predicting celestial events, and wartime systems such as the Norden bombsight. Figure 1 shows a 1940s differential analyzer—a mechanical analog computer that performed calculus using interconnected gears, shafts, and rotating disks."
+  },
+  {
+   "type": "h",
+   "en": "Key Insights"
+  },
+  {
+   "type": "p",
+   "en": "Analog computing is experiencing a resurgence, driven by recent technological advances and growing investment from academia and industry. Analog systems are emerging as a promising path to dramatic speedups and energy-efficiency gains for selected computational workloads."
+  },
+  {
+   "type": "p",
+   "en": "Real-time control applications, such as robotics and industrial automation, are a natural fit for analog computing because they require repeated decision making under strict latency constraints."
+  },
+  {
+   "type": "p",
+   "en": "Hybrid digital-analog architectures can accelerate optimization-intensive tasks at the heart of modern control systems while preserving existing control workflows."
+  },
+  {
+   "type": "p",
+   "en": "Fast analog optimization can enable global optimization for control problems, overcoming limitations of common local-search-based approaches in challenging nonconvex environments."
+  },
+  {
+   "type": "p",
+   "en": "Analog computing opens new research opportunities at the intersection of control theory, optimization, robotics, and hardware design."
+  },
+  {
+   "type": "p",
+   "en": "Analog computing was largely supplanted by digital systems due to their superior precision, scalability, and programmability, alongside the rapid advances enabled by Moore’s Law. However, growing computational demands have renewed interest in analog computing, whose physical processes can perform certain operations extremely quickly and with orders-of-magnitude lower power consumption. Organizations from startups to large corporations are exploring next-generation analog computers, based on optics, electronics, or quantum annealing, for applications spanning healthcare, finance, and machine learning."
+  },
+  {
+   "type": "p",
+   "en": "We argue that real-time control is a particularly compelling application domain for analog computing. Widely used in robotics, autonomous vehicles, and manufacturing, it demands repeated complex optimization under tight latency constraints—an excellent match for analog computing’s speed and energy efficiency. Moreover, many such problems involve only hundreds to thousands of decision variables, which fits within emerging analog hardware capabilities."
+  },
+  {
+   "type": "p",
+   "en": "To explore this opportunity, we survey recent advances in analog computing and show how they apply to real-time control. Specifically, we build on recent work demonstrating the speed, energy efficiency, and robustness of analog hardware for quadratic optimization, and examine how such a computational primitive can be leveraged for model predictive control (MPC), widely used in robotics and industrial systems. We present an analog MPC framework and an end-to-end simulation pipeline built on the MuJoCo physics engine. Our simulation pipeline interfaces with Microsoft’s Analog Optical Computer (AOC) simulator, a hardware-aligned digital twin, enabling seamless integration with future AOC platforms. We experimentally explore the implications of embedding analog optimization into MPC and present encouraging preliminary results. To support further research, we released our analog MPC implementation and simulation pipeline."
+  },
+  {
+   "type": "p",
+   "en": "We also outline a research agenda for extending our approach to additional core challenges in control. Pursuing this agenda could unlock strategies beyond the reach of digital hardware and inform the trajectory of next-generation analog systems. We view this as a fertile new research area at the intersection of algorithms, control theory, and hardware design, and invite researchers from all three communities to contribute to this emerging field."
+  },
+  {
+   "type": "h",
+   "en": "Recent Advances in Analog Computing"
+  },
+  {
+   "type": "p",
+   "en": "Analog computing, long overshadowed by digital machines, has recently reemerged as a promising approach for certain computational tasks."
+  },
+  {
+   "type": "p",
+   "en": "Researchers have explored a wide range of analog computing systems, including optical neural networks, laser-based and oscillator-based systems, and platforms based on spatial light modulators or exciton–polariton condensates. In parallel, advances in metasurfaces and photonic structures have enabled optical devices that implement mathematical operators such as differentiation and integration. Analog electronic systems, including memristor-based Hopfield networks, have also been explored for optimization."
+  },
+  {
+   "type": "p",
+   "en": "Industry investment in analog computing is also growing. Startups are developing photonic processors with large integrated optical circuits for AI inference and optimization workloads, and exploring coupled-laser systems for solving NP-hard problems. Large technology companies are pursuing related approaches, including optical Ising machines at NTT, annealing systems at Hitachi, and Microsoft’s recently introduced AOC."
+  },
+  {
+   "type": "p",
+   "en": "We henceforth use Microsoft’s AOC as a reference platform for illustrating analog computing."
+  },
+  {
+   "type": "h",
+   "en": "Analog Computing Meets Real-Time Control"
+  },
+  {
+   "type": "p",
+   "en": "Real-time control is central to safety-critical and high-performance systems, where actions must be computed within strict time limits. A widely used approach is model predictive control (MPC), which repeatedly optimizes control actions over a finite time horizon using an explicit model of the system’s dynamics. MPC is a key technique in domains such as robotics, industrial automation, and energy systems, where traditional methods like PID control often struggle."
+  },
+  {
+   "type": "p",
+   "en": "An MPC controller operates in discrete time steps: At each control instant t, it observes the current system state s→t∈Rn and selects a control actiona→t∈Rm. The system then evolves according to system dynamics ϕ such that s→t+1=ϕ(s→t,a→t). For an autonomous vehicle, s→t might include position, velocity, and nearby objects, whereas a→t could encode throttle and steering commands. Both states and actions may comprise both continuous and discrete components."
+  },
+  {
+   "type": "p",
+   "en": "At each time step t, the controller solves an optimization problem over a finite horizon of length H. The decision variables are the H-long sequences of future control actions and induced states. A common formulation is the following quadratic optimization problem:"
+  },
+  {
+   "type": "p",
+   "en": "min a → , s → ∑ i = t t + H − 1 [ ( s → i + 1 − s → i + 1 ref ) T Q ( s → i + 1 − s → i + 1 ref ) + a → i T R a → i ]"
+  },
+  {
+   "type": "p",
+   "en": "subject to linearized system dynamics ∀i∈{t,...,t+H–1}:s→i+1=Ais→i+Bia→i+Ci."
+  },
+  {
+   "type": "p",
+   "en": "The objective function penalizes deviation from a target state and encourages smooth control by penalizing abrupt action changes. Additional constraints can enforce upper/lower limits on states or control actions."
+  },
+  {
+   "type": "p",
+   "en": "After solving this optimization, MPC applies only the first control action, observes the new system state, and repeats the process at the next control instant."
+  },
+  {
+   "type": "p",
+   "en": "Drawbacks of existing MPC solvers. Finding exact solutions to the above optimization problem is often too slow for time-sensitive control (e.g., drones, robots, cars). Consequently, common MPC solvers typically use local search around a nominal trajectory—often the time-shifted solution from the previous step. Approaches vary, from sampling-based methods and gradient-based methods to advanced techniques like Iterative Linear-Quadratic Gaussian (iLQG) that exploit second-order curvature. The effectiveness of these methods relies heavily on classical assumptions, such as continuous variables and convex costs."
+  },
+  {
+   "type": "p",
+   "en": "Why analog MPC? Analog computing is a natural match for MPC for the following reasons:"
+  },
+  {
+   "type": "p",
+   "en": "Structural alignment: MPC often reduces to quadratic optimization under linear constraints. Such problems map naturally to analog computing architectures like AOC."
+  },
+  {
+   "type": "p",
+   "en": "Speed and efficiency: MPC must often solve optimization problems under millisecond-scale latency constraints. Analog optoelectronic systems exploit massive optical parallelism, enabling projected efficiencies of hundreds of tera-operations per watt (TOPS/W) for quadratic optimization workloads."
+  },
+  {
+   "type": "p",
+   "en": "Improved exploration of nonconvex problems: Unlike traditional MPC solvers that rely on local search, fast analog optimization enables rapid exploration of multiple candidate solutions. As shown below, this can vastly improve performance on nonconvex control tasks."
+  },
+  {
+   "type": "p",
+   "en": "Scale alignment: Even large MPC problems often involve thousands of variables, which is within the projected capacity of emerging analog platforms."
+  },
+  {
+   "type": "h",
+   "en": "Analog MPC"
+  },
+  {
+   "type": "p",
+   "en": "Next, we present our analog MPC design. We envision a hybrid control architecture rather than an analog replacement for the full MPC stack: A conventional digital processor handles sensing, state estimation, and dynamics linearization, while an analog device accelerates the costly quadratic optimization step. We use the term analog MPC to refer to this architecture."
+  },
+  {
+   "type": "p",
+   "en": "We begin by showing how analog computing can efficiently solve quadratic optimization problems. We then demonstrate how this capability can be leveraged for real-time control. While AOC grounds our discussion, the framework can be applied to any analog solver for quadratic optimization."
+  },
+  {
+   "type": "p",
+   "en": "Analog quadratic optimization. AOC is a concrete instantiation of an optoelectronic analog computer designed for quadratic unconstrained mixed optimization (QUMO). AOC’s architecture and hardware properties, including speed, energy efficiency, and robustness to analog noise, are described in detail in Kalinin et al. Below, we briefly summarize the aspects most relevant for control optimization."
+  },
+  {
+   "type": "p",
+   "en": "A QUMO objective is formulated as follows: minx→F(x→)=minx→12x→TQx→, where x→ is a vector with each entry xi in [–1,1], and Q is a real symmetric matrix."
+  },
+  {
+   "type": "p",
+   "en": "AOC executes an enhanced analog gradient descent loop that combines optical and electronic analog computing. The gradient descent update for a QUMO objective is: x→t+1=x→t–Δt·∇F(x→)=x→t–Δt·Qx→t, where Δt is the step size. The variables xi are represented in two physical analog domains: optics and electronics. AOC computation proceeds in iterations, each corresponding to a single gradient update step on F."
+  },
+  {
+   "type": "p",
+   "en": "In the optical domain, each variable xi is represented as the brightness of a tiny light source, similar to the pixels in our phone displays. To compute Qx→, these light beams are projected onto a programmable projector that stores the entries of the matrix Q. Each position on this projector adjusts the amount of light passing through, so that the light intensity is scaled element-wise by the corresponding matrix value. The resulting beams are then collected by an imaging device, where the light from each column is combined. Thus, the system performs two steps, each involving massive parallelism (see Figure 2a):"
+  },
+  {
+   "type": "p",
+   "en": "Fan-out: Each light beam is spread in parallel across a full row of the projector."
+  },
+  {
+   "type": "p",
+   "en": "Fan-in: Light from each column is summed together by the imaging system, producing the entries of Qx→."
+  },
+  {
+   "type": "p",
+   "en": "The resulting optical representation of the variables is converted into voltages via cameras, similar to the ones present in our smartphones. Nonlinear functions can then be applied in analog electronics. For example, binary value assignments can be softly enforced by applying a smooth nonlinearity to each binary xi, e.g., f(xi)=tanh(cxi)+12 for some large constant c. This smoothly projects values toward {0,1}, and the gradient update becomes x→t+1=x→t–Δt∇F(f(x→t))."
+  },
+  {
+   "type": "p",
+   "en": "Each pass through the optoelectronic loop corresponds to a gradient update. Unlike digital processors, the system operates without a global clock: Light propagation performs the matrix-vector multiplication, while analog electronics apply nonlinear updates. After each update, the new variable values are re-encoded by adjusting the brightness of the light sources, and the cycle repeats (see Figure 2b). In AOC, each such loop is projected to take ∼0.5ns, allowing thousands of gradient updates within a single microsecond and enabling rapid convergence. Additional techniques, such as momentum, annealing, and multi-start optimization, can also be implemented directly in the analog domain to accelerate convergence and reduce the risk of poor local minima."
+  },
+  {
+   "type": "p",
+   "en": "As argued in Kalinin et al., this analog gradient descent approach could deliver substantial gains in speed and energy efficiency. Speed is attained by harnessing continuous-time, massively parallel physical processes. Energy use is minimized through passive components and by avoiding costly digital logic, memory access, and analog-digital conversions."
+  },
+  {
+   "type": "p",
+   "en": "Hardware experiments and projected evolution. In AOC hardware, micro-LED arrays encode optimization variables, a programmable spatial light modulator (SLM) implements matrix entries, and a photodetector array performs optical accumulation. A first-generation prototype built with commercially available components uses a 16-emitter micro-LED array and a spatial light modulator encoding a 16×16 matrix, with coordinatewise tanh nonlinearities applied by analog electronics between optical iterations. In this prototype, an optoelectronic gradient update takes ∼20ns (cf. projected ∼0.5ns), and configuring the light-modulator matrix requires 0 (milliseconds) instead of the nanosecond-microsecond regime targeted by emerging technologies. Figure 3 shows representative traces from experiments on the hardware while solving two QUMO instances where the 16 variables converge within 30μs. As with many analog systems, noise is present but can be mitigated. Increasing optical power or using multiple emitters per variable improves the signal-to-noise ratio. Moreover, because trajectories converge to a stable region, averaging the solution over a short convergence window (the shaded region in Figure 3) improves robustness with minimal energy overhead. Using this strategy, the value of the achieved solution in the experiments shown in Figure 3 is within 0.5% of the optimum."
+  },
+  {
+   "type": "p",
+   "en": "These observations are consistent with the broader experimental study of the AOC hardware in Kalinin et al., which evaluates solution accuracy, noise robustness, and energy efficiency on the physical device. That work also introduces a digital twin of AOC that achieves more than 99% correspondence with the measured hardware behavior and has been used to study optimization instances with up to 100,000 variables. While these results are obtained in simulation rather than on the physical device, they provide evidence that the underlying approach can extend to substantially larger problem sizes. We incorporate this digital twin into our analog MPC simulation framework."
+  },
+  {
+   "type": "p",
+   "en": "Although the AOC hardware prototype uses small arrays, the architecture scales naturally because each optimization variable corresponds to a single emitter-detector pair. The AOC study projects modules supporting thousands of variables, with systems composed of many modules scaling to tens of thousands of variables. Their analysis also suggests efficiencies around 500 TOPS/W at 8-bit precision, potentially 100x more energy efficient than state-of-the-art GPUs. This scale already matches large real-time control optimization problems."
+  },
+  {
+   "type": "p",
+   "en": "Analog MPC optimization. Recall that an MPC controller periodically solves the quadratic optimization problem:"
+  },
+  {
+   "type": "p",
+   "en": "min a → , s → ∑ i = t t + H − 1 [ ( s → i + 1 − s → i + 1 ref ) T Q ( s → i + 1 − s → i + 1 ref ) + a → i T R a → i ]"
+  },
+  {
+   "type": "p",
+   "en": "subject to ∀i∈{t,...,t+H–1}:s→i+1=Ais→i+Bia→i+Ci."
+  },
+  {
+   "type": "p",
+   "en": "This optimization problem is amenable to analog solutions. Specifically, the linear equality constraints can be incorporated into objective through quadratic penalty terms, which are directly supported by AOC. Alternatively, these equality constraints, together with the known current state s→t, allow all future state variables s→i to be expressed in terms of the control variables and thus eliminated from the optimization problem. Upper and lower bounds on decision variables can be enforced by normalizing them so that their limits align with the physical analog range [–1,1]. Mixed binary/continuous variables can be supported by applying suitable coordinate-wise nonlinear operators f, as described earlier."
+  },
+  {
+   "type": "p",
+   "en": "Thus, analog computing, whether using AOC or any other analog solver for quadratic optimization, can be harnessed to repeatedly and efficiently solve MPC optimization problems."
+  },
+  {
+   "type": "p",
+   "en": "Algorithm 1 presents a high-level description of the full analog-powered MPC process."
+  },
+  {
+   "type": "p",
+   "en": "Deployment scenarios. For latency reasons, a practical deployment model for our hybrid digital-analog control architecture is to co-locate the analog module and digital controller, connected via a high-speed wired or low-latency wireless link. The analog device accelerates quadratic optimization, while the digital system handles sensing, state estimation, optimization problem formulation, and action enforcement. This model is well suited to real-time control tasks in industrial processes, robotics, and autonomous systems. Figure 4 illustrates one such deployment in the emerging datacenter robotics context, with AOC serving as the analog optimization engine."
+  },
+  {
+   "type": "p",
+   "en": "Other deployments are also possible. For example, the analog optimization module could be embedded on the robot or placed at a nearby edge node, depending on latency, power, and bandwidth constraints. Recent work on robotic computation offloading highlights the associated latency-accuracy-power trade-offs, suggesting a broader design space for analog MPC deployments beyond tightly coupled architectures."
+  },
+  {
+   "type": "h",
+   "en": "Analog MPC Prototype, Simulation Platform, and Early Findings"
+  },
+  {
+   "type": "p",
+   "en": "Prototype and simulation pipeline. To evaluate our approach, we built on MuJoCo MPC, a simulation engine for real-time control. We extended it with an analog MPC planner that, at each control step, linearizes the system dynamics, formulates the resulting quadratic optimization problem, and solves it using Microsoft’s AOC digital twin via enhanced gradient descent. The resulting trajectory determines the next control input applied in simulation, and the process repeats at the next step. We released our implementation as open source."
+  },
+  {
+   "type": "p",
+   "en": "Next, we discuss our preliminary results, suggesting that 1) replacing local search with global optimization in MPC can significantly improve decision making in nonconvex environments, and 2) analog computing enables timely global optimization where digital solvers are prohibitively slow."
+  },
+  {
+   "type": "p",
+   "en": "On the value of global optimization in MPC. Analog MPC is especially promising in control settings where classical MPC assumptions—continuity or convexity—break down. We introduced a family of nonconvex control problems called Track and Avoid (TaA), where an agent is rewarded for approaching green targets and penalized for approaching red hazards. Both green and red points follow known, fixed trajectories. At each step, the agent’s state encodes its position and velocity, and its action specifies an acceleration to be applied."
+  },
+  {
+   "type": "p",
+   "en": "In 1D TaA, the agent moves along a line with state s→i=(xi,x˙i) and control ai (acceleration). The dynamics are modeled as a linearization of the true dynamics ϕ, where s→i+1=Ais→i+Biai+Ci."
+  },
+  {
+   "type": "p",
+   "en": "Assume, for instance, a single static green target and a single static red hazard fixed at xgreen and xred, respectively. Over a horizon H, the control objective is:"
+  },
+  {
+   "type": "p",
+   "en": "min { a i } ∑ i = t t + H − 1 [ α ( x i − x green ) 2 + β ( M − | x i − x red | ) 2 + γ a i 2 ]"
+  },
+  {
+   "type": "p",
+   "en": "subject to: ∀i∈{t,...,t+H–1}:s→i+1=Ais→i+Biai+Ci,xmin≤xi≤xmax,amin≤ai≤amax."
+  },
+  {
+   "type": "p",
+   "en": "Here, M is the maximum hazard distance, and α,β,γ control the trade-off between tracking, avoidance, and control effort. Figure 5 depicts the single-step cost (y-axis) as a function of the agent’s position, with the green target at x=3, the red hazard at x=0, and the position constrained to [–5,5]. The total cost (solid line) combines quadratic attraction to the target (α=1) and repulsion from the hazard (β=3), with no control cost (γ=0). Although the formulation includes a non-quadratic term (|xi–xred|), it can be recast as a quadratic program using auxiliary variables (details omitted), making it compatible with analog optimization."
+  },
+  {
+   "type": "p",
+   "en": "The TaA family extends naturally to higher dimensions, multiple moving targets and hazards, and additional obstacles such as walls or hoops. Figure 6 illustrates a 2D TaA task with a single target and hazard. As in the 1D example, the optimization landscape is nonconvex: Starting from the position in Figure 6a, the cost first increases as the agent (white ball) approaches the red hazard, but then decreases as it moves toward the bottom-left corner, which is the global optimum."
+  },
+  {
+   "type": "p",
+   "en": "We implemented several flavors of TaA tasks in MuJoCo and evaluated our simulated analog MPC planner against three baselines: sampling, gradient descent, and iLQG. Preliminary results show that analog MPC’s ability to perform non-local optimization consistently yields lower-cost trajectories. For instance, Figure 6 compares analog MPC and iLQG on the above-discussed 2D TaA task with horizon H=50. Starting from the same position (Figure 6a), iLQG converges to a local minimum (Figure 6b), while analog MPC reaches the global optimum (Figure 6c). This reflects iLQG’s reliance on local search, which limits its ability to escape poor basins of attraction in this nonconvex optimization landscape."
+  },
+  {
+   "type": "p",
+   "en": "On the value of analog computing for MPC. Our implementation is not optimized for efficiency and, more importantly, does not capture analog hardware runtimes. To illustrate the potential benefits of analog computing, we estimated projected end-to-end runtimes on a simple benchmark."
+  },
+  {
+   "type": "p",
+   "en": "We considered a 2D TaA task that tracks a single target without hazards (the Particle task in MuJoCo). To emphasize the impact of global optimization in nonconvex landscapes, we discretized each action a→i (accelerations along the x and y axes) to specify only the direction of a fixed-magnitude force along each axis. With horizon H=50 (the default for Particle), this yielded mixed MPC quadratic optimization with 300 variables (joint state-action dimensions across the horizon). Though simple, this control problem already exhibits a structure that renders global optimization challenging."
+  },
+  {
+   "type": "p",
+   "en": "We compared analog MPC with an all-digital baseline that executes the same pipeline (Algorithm 1) but delegates quadratic optimization (line 6 in Algorithm 1) to the state-of-the-art Gurobi digital solver instead of AOC. The remaining steps of the pipeline are comparatively lightweight, requiring only a few milliseconds in aggregate, so we focus our discussion on the optimization step."
+  },
+  {
+   "type": "p",
+   "en": "We evaluated more than 700 MPC optimization instances from MuJoCo rollouts. Gurobi optimization runtimes ranged from tens of milliseconds to more than 10 minutes per instance, with average and median runtimes of 4.46s and 0.71s, respectively. By contrast, the AOC digital twin produced high-quality solutions using 3,000 gradient updates from each of 10 random initializations (30,000 updates in total). Given the projected per-update time of ∼0.5ns, this corresponds to ∼15μs per instance, representing a many orders of magnitude speedup."
+  },
+  {
+   "type": "p",
+   "en": "These results suggest that even for relatively simple nonconvex control tasks, analog MPC could enable rapid and accurate decision making in regimes where global digital optimization is prohibitively slow. This is consistent with findings from the AOC study, in which Gurobi often required hours to closely approximate the global optimum for large quadratic optimization problems (with up to tens of thousands of variables). By contrast, AOC hardware is projected to converge within milliseconds, even in regimes requiring millions of gradient updates."
+  },
+  {
+   "type": "h",
+   "en": "Extensions to Robust Control and Multi-Agent Control"
+  },
+  {
+   "type": "p",
+   "en": "Here, we discuss two important extensions to MPC: robust MPC and multi-agent MPC. We outline how our analog MPC framework could extend to these settings with modest hardware modifications, highlighting its adaptability and potential."
+  },
+  {
+   "type": "p",
+   "en": "MPC extensions."
+  },
+  {
+   "type": "p",
+   "en": "Robust (minimax) MPC. MPC relies on an explicit model of system dynamics. What if this model fails to faithfully capture the true dynamics? This can be due to the model being an approximation or to unpredictable external “disturbances,” for example, winds affecting a drone’s flight trajectory. Robust MPC (aka minimax MPC) extends standard MPC by optimizing control trajectories with respect to worst-case disturbances. The linearized dynamics are augmented as: s→t+1=Ats→t+Bta→t+Ct+Dtd→t, where d→t is a bounded disturbance."
+  },
+  {
+   "type": "p",
+   "en": "The control objective remains the same—minimize total cost over a horizon H—but under the worst-case disturbance sequence d→={d→t,…,d→t+H–1}, leading to the following minimax problem:"
+  },
+  {
+   "type": "p",
+   "en": "min a → , s → max d → ∑ i = t t + H − 1 [ ( s → i + 1 − s → i + 1 ref ) T Q ( s → i + 1 − s → i + 1 ref ) + a → i T R a → i ]"
+  },
+  {
+   "type": "p",
+   "en": "subject to: ∀i∈{t,...,t+H–1}:s→i+1=Ais→i+Bia→i+Ci+Did→i,d→min≤d→i≤d→max."
+  },
+  {
+   "type": "p",
+   "en": "This robust formulation greatly increases computational complexity, limiting its applicability."
+  },
+  {
+   "type": "p",
+   "en": "Multi-agent MPC. Many control tasks involve multiple interacting agents, be these autonomous vehicles, robots, or distributed systems. In such settings, each agent’s optimal decision depends on the anticipated responses of others, motivating game-theoretic approaches."
+  },
+  {
+   "type": "p",
+   "en": "In this framework, an agent frames decision making as a dynamic, non-cooperative game with quadratic costs. At each time step, the agent seeks a joint plan of action for all agents for the upcoming H-long time horizon. The agent computes a (generalized) Nash equilibrium: a joint trajectory where no agent can improve its own outcome by unilaterally deviating. Formally, if a→i denotes the H-long control trajectory for agent i, and ci its quadratic cost, then an equilibrium a→*=(a→1*,…,a→n*) satisfies: a→i*∈argmina→ici(a→i,a→–i*)∀i∈{1,…,n}."
+  },
+  {
+   "type": "p",
+   "en": "Here, a→–i* denotes the control trajectories in a→* of all agents but i. As in our MPC formulation, optimization incorporates linear constraints on how the global system evolves. Once an equilibrium is computed, the agent executes only its own first action in a→*, then re-solves the game at the next step using the updated system state, mirroring the receding-horizon principle of standard MPC."
+  },
+  {
+   "type": "p",
+   "en": "The main challenge is computational: Finding equilibria becomes increasingly demanding as horizons grow longer, constraints become more tightly coupled, or the number of agents increases."
+  },
+  {
+   "type": "p",
+   "en": "Analog computing to the rescue. The analog (enhanced) gradient descent framework described earlier enables fast, asynchronous quadratic optimization. We outline below how, with only modest modifications to existing analog hardware, the same principles can be extended to more complex tasks, including minimax quadratic optimization and equilibrium computation with quadratic costs. Such extensions are especially valuable in domains like robust or multi-agent control, where operating at analog hardware speed might make real-time implementation feasible for otherwise intractable problems."
+  },
+  {
+   "type": "p",
+   "en": "The core idea parallels that of the AOC quadratic optimization framework: Gradients of quadratic objectives reduce to matrix-vector products, which can be efficiently computed using analog optics. By combining these with analog electronics to perform nonlinear operations and enhanced update steps, the system can efficiently converge to desirable solutions."
+  },
+  {
+   "type": "p",
+   "en": "Robust MPC via analog gradient descent-ascent. Minimax optimization problems can be addressed using gradient descent–ascent (GDA). In robust MPC, this means repeatedly updating the control and disturbance variables based on their respective gradients, but in opposite directions: The control follows the negative gradient to minimize the MPC cost, while the disturbance follows the positive gradient to capture the worst-case scenario. For quadratic objectives, this update rule maps naturally onto analog hardware with optical computation supplying the gradients. Convergence can be further enhanced with techniques from minimax optimization literature, such as average-iterate tracking, two-timescale updates, and optimistic gradients, all of which can be implemented in analog circuitry."
+  },
+  {
+   "type": "p",
+   "en": "Multi-agent control via coupled gradient dynamics. A natural way to compute a joint control trajectory for multiple agents is simultaneous gradient descent on agents’ costs. Since cost functions are quadratic, this again aligns well with analog computing, with gradients over all agent actions computed optically, and analog circuits updating each agent’s trajectory in parallel. As in minimax settings, convergence-enhancing methods, such as average-iterate tracking, many-timescale updates, and optimistic gradients, can also be realized in analog hardware."
+  },
+  {
+   "type": "h",
+   "en": "Research Directions"
+  },
+  {
+   "type": "p",
+   "en": "Significant opportunities remain to advance both algorithms and hardware. Below, we outline directions spanning near-term applications, richer modeling approaches, and extensions to robust and multi-agent settings, each requiring algorithmic innovation, experimentation, and, in some cases, hardware and simulation-platform extensions."
+  },
+  {
+   "type": "p",
+   "en": "Toward real-world application of analog MPC. A natural next step is to evaluate analog MPC on more complex and realistic tasks, both within MuJoCo and in physical domains. One promising area is datacenter robotics, where autonomous systems must navigate dense, structured environments under strict latency and reliability requirements."
+  },
+  {
+   "type": "p",
+   "en": "From linear to learned world models. Our analog MPC relies on linearized dynamics, which lose accuracy when trajectories deviate substantially from nominal paths. More expressive analog-compatible models—for example, piecewise-affine or learned world models—could capture richer dynamics while retaining tractability. This connects to recent work on analog neural equilibrium models, suggesting opportunities for approaches that integrate analog learning and optimization."
+  },
+  {
+   "type": "p",
+   "en": "Robust and multi-agent control at analog speeds. As discussed earlier, extending analog MPC to incorporate robustness against disturbances and to enable coordination across multiple agents is both conceptually and practically significant. This will necessitate the design of new analog algorithms, specialized hardware architectures, and improved simulation tools to evaluate feasibility and performance trade-offs."
+  },
+  {
+   "type": "h",
+   "en": "Conclusion"
+  },
+  {
+   "type": "p",
+   "en": "Analog computing is re-emerging as a promising approach to meet the growing demands of modern workloads. We identified real-time control optimization as a domain where analog’s speed and energy efficiency could provide substantial advantages. Our framework for analog-based control, implemented and evaluated in simulation, together with the accompanying open-source platform, lays the groundwork for future research at the intersection of analog computation and control, with opportunities for both near-term impact and long-term innovation."
+  },
+  {
+   "type": "h",
+   "en": "Acknowledgments"
+  },
+  {
+   "type": "p",
+   "en": "We thank Jan Maciejowski, Tom Erez, Taylor Howell, Yuval Tassa, and Iason Sarantopoulos for insightful discussions on control theory and MPC."
+  }
+ ],
+ "tail": []
+}

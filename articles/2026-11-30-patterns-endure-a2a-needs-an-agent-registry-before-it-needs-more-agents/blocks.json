@@ -1,0 +1,152 @@
+{
+ "title": "Patterns Endure: A2A Needs an Agent Registry Before It Needs More Agents",
+ "lede": "The next gains in agent interoperability will come from a discovery layer that we already know how to build.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "When my team deployed the Agent-to-Agent (A2A) protocol inside a multi-agent platform, it did what it promised. What it did not do, and was never designed to do, is tell an agent whom to call. That gap is small with three agents and becomes the main engineering problem with three hundred. My thesis is simple: the next gains in agent interoperability will not come from richer message formats, they will come from a discovery layer; and we already know how to build one, because distributed computing has built it at least four times before."
+  },
+  {
+   "type": "h",
+   "en": "The M×N Problem, Revisited"
+  },
+  {
+   "type": "p",
+   "en": "Before shared protocols, connecting M agent clients to N agent services meant writing up to M×N custom adapters, each encoding one framework’s assumptions about another. Anthropic described the same arithmetic for tools when it introduced the Model Context Protocol (MCP) in November 2024. Google positioned A2A, announced in April 2025, as MCP’s complement for collaboration between agents. A shared protocol reduces M×N to M+N, because each party implements the contract once (Figure 1)."
+  },
+  {
+   "type": "p",
+   "en": "Two production observations stand out. First, A2A behaves as a vendor-neutral layer in practice. Google donated it to the Linux Foundation in June 2025, and in August 2026 it joined the Agentic AI Foundation alongside MCP. On our platform, agents built with LangGraph, Google ADK and an in-house framework work together without knowing what the others are built on. They act as nodes, not silos."
+  },
+  {
+   "type": "p",
+   "en": "Second, the Agent Card matters more than it first appears. It is a JSON self-description, which the project’s own documentation calls a digital “business card.” It declares the agent’s identity, skills, supported interfaces, and security schemes. Version 1.0 of the specification, released on March 12, 2026, made the card carry a list of supported interfaces, each tying a URL to JSON-RPC, gRPC, or HTTP+JSON. It also added optional JSON Web Signatures (RFC 7515) computed over a card canonicalized per RFC 8785. In other words, the card already holds nearly everything a directory needs to index."
+  },
+  {
+   "type": "h",
+   "en": "Where Discovery Gets Brittle"
+  },
+  {
+   "type": "p",
+   "en": "The specification gives three ways to find a card: fetch it from a well-known URI (/.well-known/agent-card.json, following RFC 8615), query a curated registry, or configure it directly. The first and third assume the client already knows the target’s domain or URL. The second is the one that scales, and the documentation is frank about it: “the current A2A specification does not prescribe a standard API for curated registries.”"
+  },
+  {
+   "type": "p",
+   "en": "With two agents, build-time binding works fine: an endpoint goes in a config file and gets reviewed in a pull request. With hundreds of agents, the static graph decays. Endpoints move, skills get added, versions drift apart, and every consumer keeps its own slowly rotting copy of the topology. An orchestrating agent should not be asking “which URL do I call?” It should be asking “which agent can solve this?” Answering that takes infrastructure the base protocol deliberately leaves to implementers."
+  },
+  {
+   "type": "h",
+   "en": "We Have Solved This Before"
+  },
+  {
+   "type": "p",
+   "en": "Microservices hit exactly this wall. Chris Richardson’s Service Registry pattern describes “a database of services, their instances and their locations.” Services are added by self-registration or by a third-party registrar, found through client-side or server-side discovery, and kept accurate by health checks. Sam Newman’s Building Microservices treats discovery as a core concern of any fine-grained system. Netflix open-sourced Eureka in 2012 for this reason: AWS offered no middle-tier load balancer, so services had to find each other through a registry with client-side caching. Tools such as etcd and HashiCorp’s Consul later generalized the idea."
+  },
+  {
+   "type": "p",
+   "en": "The history goes back further. In 2013, DNS-Based Service Discovery (RFC 6763) noted that discovery needs an aggregation server, a registration protocol, a query protocol, and security, and that DNS already provides all four. In multi-agent systems research, FIPA’s Agent Management Specification defined a Directory Facilitator that offered “yellow pages” search over agent service descriptions, with register, deregister, modify, and search operations. The web-services era gave us UDDI. When IBM, Microsoft, and SAP shut down the public UDDI Business Registry in January 2006, it had spent five years hosting tens of thousands of replicated entries with, as Microsoft’s own interoperability team conceded, no quality enforcement or governance: anyone could publish. It became a warning about public registries that nobody governs."
+  },
+  {
+   "type": "p",
+   "en": "For agents, the pattern becomes Agent Registry → Agent Discovery → Capability-based Routing (Figure 2). Agents publish their cards at startup, or a platform registrar publishes them on the agents’ behalf. The registry indexes skills, interfaces, and metadata. A client agent queries by capability, the registry returns ranked candidate cards, and the client talks to the chosen agent over A2A. The registry finds agents, the card describes them, and A2A carries the conversation."
+  },
+  {
+   "type": "p",
+   "en": "This is already happening. The A2A community’s Agent Registry proposal (Discussion #741) sketches public, entitled, and search-based discovery endpoints. The Linux Foundation’s April 2026 update, which counted more than 150 supporting organizations, lists consolidation of registry efforts on the project roadmap. AWS made its Agent Registry generally available on August 31, 2026; it accepts A2A agent cards as a record type and validates definitions against the MCP and A2A schemas. Academic surveys now compare centralized, enterprise, and distributed designs, including Microsoft Entra Agent ID, the NANDA Index, and AGNTCY’s DHT-based Agent Directory Service. Proposals such as the Agent Name Service and the Agent Network Protocol tie discovery to PKI or to decentralized identifiers. Figure 3 contrasts the two operating models."
+  },
+  {
+   "type": "h",
+   "en": "What the Analogy Hides"
+  },
+  {
+   "type": "p",
+   "en": "It would be a mistake to treat agent discovery as Eureka with longer JSON. Six problems are harder for agents:"
+  },
+  {
+   "type": "p",
+   "en": "Trust. A card is a claim, not a proof. A signature shows who issued a card, not that the agent performs as advertised. A community proposal from March 2026 states the gap plainly: finding 200 agents that claim to translate does not tell you which one to trust, and the trust gap, not discovery itself, will become the primary bottleneck. Registries will need attestation, provenance, and probably reputation."
+  },
+  {
+   "type": "p",
+   "en": "Capability semantics. Microservice discovery matches on a service name. Agent discovery matches on natural-language skill descriptions, tags, and examples. Two agents can both claim “campaign optimization” and mean different things. FIPA paired its Directory Facilitator with ontology services for this reason, and UDDI’s richer taxonomies never caught on. Embedding-based semantic search helps, but it brings nondeterminism into routing decisions."
+  },
+  {
+   "type": "p",
+   "en": "Selection and ranking. When several agents match, someone has to choose: the registry (server-side discovery) or the client (client-side discovery). Cost, latency, data residency, and past success rates all matter. A registry that ranks results is quietly setting policy."
+  },
+  {
+   "type": "p",
+   "en": "Freshness. Cards change rarely, and the documentation recommends HTTP caching with ETags Agent health changes constantly, though. A registry needs leases or heartbeats, as Eureka had, so that it does not route to stale endpoints."
+  },
+  {
+   "type": "p",
+   "en": "Versioning. v1.0 itself moved fields and renamed methods. Registries must record protocol versions for each interface and skill versions for each agent. Otherwise capability routing will quietly pick incompatible peers."
+  },
+  {
+   "type": "p",
+   "en": "Governance and federation. UDDI’s public registry failed because no one was checking quality, not for lack of technology. Enterprises will run private registries with approval workflows. Discovery across organizations will need federation, entitlements, and selective disclosure. The documentation already anticipates this by letting registries return different cards depending on the client’s identity."
+  },
+  {
+   "type": "h",
+   "en": "Patterns are Timeless"
+  },
+  {
+   "type": "p",
+   "en": "Antonio Gulli’s Agentic Design Patterns catalogs twenty-one patterns and already covers A2A. I would argue that Agent Registry and Agent Discovery deserve a chapter of their own. They are not a feature of any one framework. They form a structural pattern with its own forces, trade-offs, and known failure modes."
+  },
+  {
+   "type": "p",
+   "en": "My practical advice comes down to four points:"
+  },
+  {
+   "type": "li",
+   "en": "Keep A2A strictly as the runtime channel."
+  },
+  {
+   "type": "li",
+   "en": "Treat the Agent Card as the unit of registration."
+  },
+  {
+   "type": "li",
+   "en": "Start with a private, governed registry rather than a public one."
+  },
+  {
+   "type": "li",
+   "en": "Invest early in skill naming conventions, because ranking can only be as good as the descriptions it ranks."
+  },
+  {
+   "type": "p",
+   "en": "Technology changes, but the patterns endure. The teams that succeed with agents at scale will remember what service-oriented computing already learned, and they will take the genuinely new parts seriously."
+  },
+  {
+   "type": "p",
+   "en": "Disclosure: The author used OpenAI’s ChatGPT to assist with drafting, organization, and language refinement. The author reviewed and revised the resulting text, verified the technical claims and references, and takes full responsibility for the final post. The practitioner experiences and opinions expressed are the author’s own."
+  }
+ ],
+ "tail": [
+  "References",
+  "1. Surapaneni, R., Jha, M., Vakoc, M., and Segal, T. Announcing the Agent2Agent Protocol (A2A). Google Developers Blog (April 9, 2025); https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/",
+  "2. Google. Google Cloud donates A2A to Linux Foundation. Google Developers Blog (June 23, 2025); https://developers.googleblog.com/en/google-cloud-donates-a2a-to-linux-foundation/",
+  "3. A2A Protocol. Agent2Agent (A2A) Protocol Specification, v1.0.0. The Linux Foundation (March 12, 2026); https://a2a-protocol.org/latest/specification/",
+  "4. A2A Protocol. What’s New in v1.0; https://a2a-protocol.org/latest/whats-new-v1/",
+  "5. A2A Protocol. Agent Discovery in A2A; https://a2a-protocol.org/latest/topics/agent-discovery/",
+  "6. A2A Protocol. A New Chapter for A2A: Joining the Agentic AI Foundation. (August 27, 2026); https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/",
+  "7. Anthropic. Introducing the Model Context Protocol. (November 25, 2024); https://www.anthropic.com/news/model-context-protocol",
+  "8. Richardson, C. Pattern: Service registry. Microservices.io. See also Richardson, C. Microservices Patterns, Manning (2018). ISBN 9781617294549; https://microservices.io/patterns/service-registry.html",
+  "9. Newman, S. Building Microservices: Designing Fine-Grained Systems, 2nd ed. O’Reilly Media (2021). ISBN 9781492034025.",
+  "10. Netflix Technology Blog. Netflix Shares Cloud Load Balancing and Failover Tool: Eureka! (September 4, 2012); https://netflixtechblog.com/netflix-shares-cloud-load-balancing-and-failover-tool-eureka-c10647ef95e5",
+  "11. Cheshire S. and Krochmal, M. DNS-Based Service Discovery. RFC 6763, IETF (February 2013). DOI: 10.17487/RFC6763; https://www.rfc-editor.org/rfc/rfc6763.html",
+  "12. Foundation for Intelligent Physical Agents. FIPA Agent Management Specification, SC00023K (2004); http://www.fipa.org/specs/fipa00023/index.html",
+  "13. InfoWorld. “Microsoft, IBM, SAP discontinue UDDI registry effort,” December 2005; and Microsoft .NET Interop blog, “Shutdown of UDDI Public Registry,” December 16, 2005. https://blogs.msdn.microsoft.com/dotnetinterop/2005/12/16/shutdown-of-uddi-public-registry/",
+  "14. Gullí, A. Agentic Design Patterns: A Hands-On Guide to Building Intelligent Systems. Springer Nature (2025). DOI: 10.1007/978-3-032-01402-3; https://link.springer.com/book/10.1007/978-3-032-01402-3",
+  "15. a2aproject/A2A. Agent Registry – Proposal. GitHub Discussion #741 (June 2025); https://github.com/a2aproject/A2A/discussions/741",
+  "16. a2aproject/A2A. Proposal: Reputation-Aware Agent Discovery — A Trust Extension for A2A. GitHub Discussion #1631 (March 2026); https://github.com/a2aproject/A2A/discussions/1631",
+  "17. Singh, A. et al. Evolution of AI Agent Registry Solutions: Centralized, Enterprise, and Distributed Approaches. arXiv:2508.03095 (2025); https://arxiv.org/abs/2508.03095",
+  "18. AGNTCY. The AGNTCY Agent Directory Service: Architecture and Implementation. arXiv:2509.18787 (2025); https://arxiv.org/abs/2509.18787",
+  "19. Huang, K., Narajala, V.S., Habler, I. and Sheriff, A. Agent Name Service (ANS): A Universal Directory for Secure AI Agent Discovery and Interoperability. arXiv:2505.10609, (2025); https://arxiv.org/abs/2505.10609",
+  "20. Chang, G. et al. Agent Network Protocol Technical White Paper. arXiv:2508.00007 (2025); https://arxiv.org/abs/2508.00007",
+  "21. Amazon Web Services. AWS Agent Registry for centralized agent discovery and governance. Amazon Bedrock AgentCore release notes (August 31, 2026); https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
+  "22. Linux Foundation. A2A Protocol Surpasses 150 Organizations, Lands in Major Cloud Platforms, and Sees Enterprise Production Use in First Year. (April 9, 2026); https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year",
+  "Kameshwar Singh is Director of Engineering, Global Enterprise Systems, at Cohesity, with approximately 20 years of experience in enterprise technology. His work focuses on enterprise architecture, AI-driven automation, and the integration and governance of intelligent systems. He is an IEEE Senior Member, an ACM Professional Member, and a member of the Forbes Technology Co."
+ ]
+}

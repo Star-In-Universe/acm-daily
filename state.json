@@ -407,7 +407,31 @@
       "date": "2026-11-23T10:50:46",
       "link": "https://cacm.acm.org/opinion/ai-and-existential-risk-for-real/",
       "section": "Opinion"
+    },
+    {
+      "id": 816025,
+      "pushed_at": "2026-12-02T00:46:43+08:00",
+      "title": "Beyond Bits: Analog Computing for Real-Time Control",
+      "date": "2026-12-01T09:30:00",
+      "link": "https://cacm.acm.org/research/beyond-bits-analog-computing-for-real-time-control/",
+      "section": "Research"
+    },
+    {
+      "id": 815036,
+      "pushed_at": "2026-12-02T00:46:43+08:00",
+      "title": "Connecting Corporate Social Responsibility to National Crisis Needs",
+      "date": "2026-11-30T14:03:44",
+      "link": "https://cacm.acm.org/blogcacm/connecting-corporate-social-responsibility-to-national-crisis-needs/",
+      "section": "Blog@CACM"
+    },
+    {
+      "id": 814728,
+      "pushed_at": "2026-12-02T00:46:43+08:00",
+      "title": "Patterns Endure: A2A Needs an Agent Registry Before It Needs More Agents",
+      "date": "2026-11-30T12:45:17",
+      "link": "https://cacm.acm.org/blogcacm/patterns-endure-a2a-needs-an-agent-registry-before-it-needs-more-agents/",
+      "section": "Blog@CACM"
     }
   ],
-  "last_check": "2026-11-30T17:09:21+08:00"
+  "last_check": "2026-12-02T00:45:28+08:00"
 }

@@ -1,0 +1,243 @@
+{
+ "id": 814728,
+ "date": "2026-11-30T12:45:17",
+ "date_gmt": "2026-11-30T17:45:17",
+ "guid": {
+  "rendered": "https://cacm.acm.org/?p=814728"
+ },
+ "modified": "2026-11-30T12:45:17",
+ "modified_gmt": "2026-11-30T17:45:17",
+ "slug": "patterns-endure-a2a-needs-an-agent-registry-before-it-needs-more-agents",
+ "status": "publish",
+ "type": "post",
+ "link": "https://cacm.acm.org/blogcacm/patterns-endure-a2a-needs-an-agent-registry-before-it-needs-more-agents/",
+ "title": {
+  "rendered": "Patterns Endure: A2A Needs an Agent Registry Before It Needs More Agents"
+ },
+ "content": {
+  "rendered": "\n<p class=\"wp-block-paragraph\">When my team deployed the Agent-to-Agent (A2A) protocol inside a multi-agent platform, it did what it promised. What it did not do, and was never designed to do, is tell an agent whom to call. That gap is small with three agents and becomes the main engineering problem with three hundred. My thesis is simple: the next gains in agent interoperability will not come from richer message formats, they will come from a discovery layer; and we already know how to build one, because distributed computing has built it at least four times before.</p>\n\n\n\n<h3 class=\"wp-block-heading\">The M×N Problem, Revisited</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Before shared protocols, connecting M agent clients to N agent services meant writing up to M×N custom adapters, each encoding one framework&#8217;s assumptions about another. Anthropic described the same arithmetic for tools when it introduced the Model Context Protocol (MCP) in November 2024.<sup><a href=\"#seven\">7</a></sup> Google positioned A2A, announced in April 2025, as MCP&#8217;s complement for collaboration between agents.<sup><a href=\"#one\">1</a></sup> A shared protocol reduces M×N to M+N, because each party implements the contract once (Figure 1).</p>\n\n\n\n<figure class=\"wp-block-image\"><img loading=\"lazy\" decoding=\"async\" width=\"1700\" height=\"649\" src=\"https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg\" alt=\"KSingh. Figure 1\" class=\"wp-image-815774\" srcset=\"https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=300,115 300w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=768,293 768w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=1024,391 1024w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=1536,586 1536w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=1600,611 1600w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure1.-KSingh.-mxn-integration.jpg?resize=620,237 620w\" sizes=\"auto, (max-width: 1700px) 100vw, 1700px\" /><figcaption class=\"wp-element-caption\">Figure 1. The M×N integration problem. Left: Four heterogeneous agents need six pairwise adapters, each encoding one framework&#8217;s assumptions about another; integration cost grows with the product of clients and servers. Right: Once every agent implements the A2A contract once, cost grows with the sum, and the framework becomes an implementation detail.</figcaption></figure>\n\n\n\n<p class=\"wp-block-paragraph\">Two production observations stand out. First, A2A behaves as a vendor-neutral layer in practice. Google donated it to the Linux Foundation in June 2025,<sup><a href=\"#two\">2</a></sup> and in August 2026 it joined the Agentic AI Foundation alongside MCP.<sup><a href=\"#six\">6</a></sup> On our platform, agents built with LangGraph, Google ADK and an in-house framework work together without knowing what the others are built on. They act as nodes, not silos.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Second, the Agent Card matters more than it first appears. It is a JSON self-description, which the project&#8217;s own documentation calls a digital &#8220;business card.&#8221;<sup><a href=\"#five\">5</a></sup> It declares the agent&#8217;s identity, skills, supported interfaces, and security schemes. Version 1.0 of the specification, released on March 12, 2026, made the card carry a list of supported interfaces, each tying a URL to JSON-RPC, gRPC, or HTTP+JSON. It also added optional JSON Web Signatures (RFC 7515) computed over a card canonicalized per RFC 8785.<sup><a href=\"#three\">3</a>,<a href=\"#four\">4</a></sup> In other words, the card already holds nearly everything a directory needs to index.</p>\n\n\n\n<h3 class=\"wp-block-heading\">Where Discovery Gets Brittle</h3>\n\n\n\n<p class=\"wp-block-paragraph\">The specification gives three ways to find a card: fetch it from a well-known URI (/.well-known/agent-card.json, following RFC 8615), query a curated registry, or configure it directly.<sup><a href=\"#five\">5</a></sup> The first and third assume the client already knows the target&#8217;s domain or URL. The second is the one that scales, and the documentation is frank about it: &#8220;the current A2A specification does not prescribe a standard API for curated registries.&#8221;<sup><a href=\"#five\">5</a></sup></p>\n\n\n\n<p class=\"wp-block-paragraph\">With two agents, build-time binding works fine: an endpoint goes in a config file and gets reviewed in a pull request. With hundreds of agents, the static graph decays. Endpoints move, skills get added, versions drift apart, and every consumer keeps its own slowly rotting copy of the topology. An orchestrating agent should not be asking &#8220;which URL do I call?&#8221; It should be asking &#8220;which agent can solve this?&#8221; Answering that takes infrastructure the base protocol deliberately leaves to implementers.</p>\n\n\n\n<h3 class=\"wp-block-heading\">We Have Solved This Before</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Microservices hit exactly this wall. Chris Richardson&#8217;s Service Registry pattern describes &#8220;a database of services, their instances and their locations.&#8221; Services are added by self-registration or by a third-party registrar, found through client-side or server-side discovery, and kept accurate by health checks.<sup><a href=\"#eight\">8</a></sup> Sam Newman&#8217;s <em>Building Microservices</em> treats discovery as a core concern of any fine-grained system.<sup><a href=\"#nine\">9</a></sup> Netflix open-sourced Eureka in 2012 for this reason: AWS offered no middle-tier load balancer, so services had to find each other through a registry with client-side caching.<sup><a href=\"#ten\">10</a></sup> Tools such as etcd and HashiCorp&#8217;s Consul later generalized the idea.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The history goes back further. In 2013, DNS-Based Service Discovery (RFC 6763) noted that discovery needs an aggregation server, a registration protocol, a query protocol, and security, and that DNS already provides all four.<sup><a href=\"#eleven\">11</a></sup> In multi-agent systems research, FIPA&#8217;s Agent Management Specification defined a Directory Facilitator that offered &#8220;yellow pages&#8221; search over agent service descriptions, with register, deregister, modify, and search operations.<sup><a href=\"#twelve\">12</a></sup> The web-services era gave us UDDI. When IBM, Microsoft, and SAP shut down the public UDDI Business Registry in January 2006, it had spent five years hosting tens of thousands of replicated entries with, as Microsoft&#8217;s own interoperability team conceded, no quality enforcement or governance: anyone could publish.<sup><a href=\"#thirteen\">13</a></sup> It became a warning about public registries that nobody governs.</p>\n\n\n\n<p class=\"wp-block-paragraph\">For agents, the pattern becomes Agent Registry → Agent Discovery → Capability-based Routing (Figure 2). Agents publish their cards at startup, or a platform registrar publishes them on the agents&#8217; behalf. The registry indexes skills, interfaces, and metadata. A client agent queries by capability, the registry returns ranked candidate cards, and the client talks to the chosen agent over A2A. The registry finds agents, the card describes them, and A2A carries the conversation.</p>\n\n\n\n<figure class=\"wp-block-image\"><img loading=\"lazy\" decoding=\"async\" width=\"1700\" height=\"820\" src=\"https://cacm.acm.org/wp-content/uploads/2026/11/Figure2-KSingh.-registry-discovery-routing.jpg\" alt=\"KSingh Figure 2\" class=\"wp-image-815777\" srcset=\"https://cacm.acm.org/wp-content/uploads/2026/11/Figure2-KSingh.-registry-discovery-routing.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure2-KSingh.-registry-discovery-routing.jpg?resize=300,145 300w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure2-KSingh.-registry-discovery-routing.jpg?resize=768,370 768w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure2-KSingh.-registry-discovery-routing.jpg?resize=1024,494 1024w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure2-KSingh.-registry-discovery-routing.jpg?resize=1536,741 1536w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure2-KSingh.-registry-discovery-routing.jpg?resize=1600,772 1600w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure2-KSingh.-registry-discovery-routing.jpg?resize=620,299 620w\" sizes=\"auto, (max-width: 1700px) 100vw, 1700px\" /><figcaption class=\"wp-element-caption\">Figure 2. The discovery pattern as a sequence. Provider agents register their Agent Cards (1); the registry indexes skills, interfaces and metadata and keeps cards current through leases and health checks. A client agent asks for a capability rather than an endpoint (2) and receives the best-matching card (3). Only then does it talk to the selected agent directly over A2A (4, 5).</figcaption></figure>\n\n\n\n<p class=\"wp-block-paragraph\">This is already happening. The A2A community&#8217;s Agent Registry proposal (Discussion #741) sketches public, entitled, and search-based discovery endpoints.<sup><a href=\"#fifteen\">15</a></sup> The Linux Foundation&#8217;s April 2026 update, which counted more than 150 supporting organizations, lists consolidation of registry efforts on the project roadmap.<sup><a href=\"#twentytwo\">22</a></sup> AWS made its Agent Registry generally available on August 31, 2026; it accepts A2A agent cards as a record type and validates definitions against the MCP and A2A schemas.<sup><a href=\"#twentyone\">21</a></sup> Academic surveys now compare centralized, enterprise, and distributed designs, including Microsoft Entra Agent ID, the NANDA Index, and AGNTCY&#8217;s DHT-based Agent Directory Service.<sup><a href=\"#seventeen\">17</a>,<a href=\"#eighteen\">18</a></sup> Proposals such as the Agent Name Service<sup><a href=\"#nineteen\">19</a></sup> and the Agent Network Protocol<sup><a href=\"#twenty\">20</a></sup> tie discovery to PKI or to decentralized identifiers. Figure 3 contrasts the two operating models.</p>\n\n\n\n<figure class=\"wp-block-image\"><img loading=\"lazy\" decoding=\"async\" width=\"1700\" height=\"1665\" src=\"https://cacm.acm.org/wp-content/uploads/2026/11/Figure3.-KSingh.-buildtime-vs-runtime.jpg\" alt=\"KSingh Figure 3\" class=\"wp-image-815780\" srcset=\"https://cacm.acm.org/wp-content/uploads/2026/11/Figure3.-KSingh.-buildtime-vs-runtime.jpg 1700w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure3.-KSingh.-buildtime-vs-runtime.jpg?resize=300,294 300w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure3.-KSingh.-buildtime-vs-runtime.jpg?resize=768,752 768w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure3.-KSingh.-buildtime-vs-runtime.jpg?resize=1024,1003 1024w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure3.-KSingh.-buildtime-vs-runtime.jpg?resize=1536,1504 1536w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure3.-KSingh.-buildtime-vs-runtime.jpg?resize=1600,1567 1600w, https://cacm.acm.org/wp-content/uploads/2026/11/Figure3.-KSingh.-buildtime-vs-runtime.jpg?resize=620,607 620w\" sizes=\"auto, (max-width: 1700px) 100vw, 1700px\" /><figcaption class=\"wp-element-caption\">Figure 3. Build-time binding versus runtime capability discovery. With static binding, every topology change must be redeployed to every consumer. With a registry, changes are published once and consumers resolve capabilities when they need them. The trade-off: the registry becomes critical infrastructure that must be highly available, governed and trusted.</figcaption></figure>\n\n\n\n<h3 class=\"wp-block-heading\">What the Analogy Hides</h3>\n\n\n\n<p class=\"wp-block-paragraph\">It would be a mistake to treat agent discovery as Eureka with longer JSON. Six problems are harder for agents:</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Trust.</strong> A card is a claim, not a proof. A signature shows who issued a card, not that the agent performs as advertised. A community proposal from March 2026 states the gap plainly: finding 200 agents that claim to translate does not tell you which one to trust, and the trust gap, not discovery itself, will become the primary bottleneck.<sup><a href=\"#sixteen\">16</a></sup> Registries will need attestation, provenance, and probably reputation.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Capability semantics.</strong> Microservice discovery matches on a service name. Agent discovery matches on natural-language skill descriptions, tags, and examples. Two agents can both claim &#8220;campaign optimization&#8221; and mean different things. FIPA paired its Directory Facilitator with ontology services for this reason, and UDDI&#8217;s richer taxonomies never caught on. Embedding-based semantic search helps, but it brings nondeterminism into routing decisions.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Selection and ranking.</strong> When several agents match, someone has to choose: the registry (server-side discovery) or the client (client-side discovery). Cost, latency, data residency, and past success rates all matter. A registry that ranks results is quietly setting policy.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Freshness.</strong> Cards change rarely, and the documentation recommends HTTP caching with ETags<sup><a href=\"#five\">5</a></sup> Agent health changes constantly, though. A registry needs leases or heartbeats, as Eureka had, so that it does not route to stale endpoints.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Versioning.</strong> v1.0 itself moved fields and renamed methods.<sup><a href=\"#four\">4</a></sup> Registries must record protocol versions for each interface and skill versions for each agent. Otherwise capability routing will quietly pick incompatible peers.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Governance and federation.</strong> UDDI&#8217;s public registry failed because no one was checking quality, not for lack of technology. Enterprises will run private registries with approval workflows. Discovery across organizations will need federation, entitlements, and selective disclosure. The documentation already anticipates this by letting registries return different cards depending on the client&#8217;s identity.<sup><a href=\"#five\">5</a></sup></p>\n\n\n\n<h3 class=\"wp-block-heading\">Patterns are Timeless</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Antonio Gulli&#8217;s <em>Agentic Design Patterns</em> catalogs twenty-one patterns and already covers A2A.<sup><a href=\"#fourteen\">14</a></sup> I would argue that Agent Registry and Agent Discovery deserve a chapter of their own. They are not a feature of any one framework. They form a structural pattern with its own forces, trade-offs, and known failure modes.</p>\n\n\n\n<p class=\"wp-block-paragraph\">My practical advice comes down to four points:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Keep A2A strictly as the runtime channel.</li>\n\n\n\n<li>Treat the Agent Card as the unit of registration.</li>\n\n\n\n<li>Start with a private, governed registry rather than a public one.</li>\n\n\n\n<li>Invest early in skill naming conventions, because ranking can only be as good as the descriptions it ranks.</li>\n</ul>\n\n\n\n<p class=\"wp-block-paragraph\">Technology changes, but the patterns endure. The teams that succeed with agents at scale will remember what service-oriented computing already learned, and they will take the genuinely new parts seriously.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Disclosure</strong>: The author used OpenAI’s ChatGPT to assist with drafting, organization, and language refinement. The author reviewed and revised the resulting text, verified the technical claims and references, and takes full responsibility for the final post. The practitioner experiences and opinions expressed are the author’s own.</p>\n\n\n<p><strong>References</strong></p>\n\n\n<p class=\"wp-block-paragraph\"><a id=\"one\"></a>1. Surapaneni, R., Jha, M., Vakoc, M., and Segal, T. Announcing the Agent2Agent Protocol (A2A). <em>Google Developers Blog</em> (April 9, 2025); <a href=\"https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/\">https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"two\"></a>2. Google. Google Cloud donates A2A to Linux Foundation. <em>Google Developers Blog</em> (June 23, 2025); <a href=\"https://developers.googleblog.com/en/google-cloud-donates-a2a-to-linux-foundation/\">https://developers.googleblog.com/en/google-cloud-donates-a2a-to-linux-foundation/</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"three\"></a>3. A2A Protocol. Agent2Agent (A2A) Protocol Specification, v1.0.0. The Linux Foundation (March 12, 2026); <a href=\"https://a2a-protocol.org/latest/specification/\">https://a2a-protocol.org/latest/specification/</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"four\"></a>4. A2A Protocol. What&#8217;s New in v1.0; <a href=\"https://a2a-protocol.org/latest/whats-new-v1/\">https://a2a-protocol.org/latest/whats-new-v1/</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"five\"></a>5. A2A Protocol. Agent Discovery in A2A; <a href=\"https://a2a-protocol.org/latest/topics/agent-discovery/\">https://a2a-protocol.org/latest/topics/agent-discovery/</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"six\"></a>6. A2A Protocol. A New Chapter for A2A: Joining the Agentic AI Foundation. (August 27, 2026); <a href=\"https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/\">https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"seven\"></a>7. Anthropic. Introducing the Model Context Protocol. (November 25, 2024); <a href=\"https://www.anthropic.com/news/model-context-protocol\">https://www.anthropic.com/news/model-context-protocol</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"eight\"></a>8. Richardson, C. Pattern: Service registry. Microservices.io. See also Richardson, C. <em>Microservices Patterns</em>, Manning (2018). ISBN 9781617294549; <a href=\"https://microservices.io/patterns/service-registry.html\">https://microservices.io/patterns/service-registry.html</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"nine\"></a>9. Newman, S. <em>Building Microservices: Designing Fine-Grained Systems</em>, 2nd ed. O&#8217;Reilly Media (2021). ISBN 9781492034025.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"ten\"></a>10. Netflix Technology Blog. Netflix Shares Cloud Load Balancing and Failover Tool: Eureka! (September 4, 2012); <a href=\"https://netflixtechblog.com/netflix-shares-cloud-load-balancing-and-failover-tool-eureka-c10647ef95e5\">https://netflixtechblog.com/netflix-shares-cloud-load-balancing-and-failover-tool-eureka-c10647ef95e5</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"eleven\"></a>11. Cheshire S. and Krochmal, M. DNS-Based Service Discovery. RFC 6763, IETF (February 2013). DOI: 10.17487/RFC6763; <a href=\"https://www.rfc-editor.org/rfc/rfc6763.html\">https://www.rfc-editor.org/rfc/rfc6763.html</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"twelve\"></a>12. Foundation for Intelligent Physical Agents. FIPA Agent Management Specification, SC00023K (2004); <a href=\"http://www.fipa.org/specs/fipa00023/index.html\">http://www.fipa.org/specs/fipa00023/index.html</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"thirteen\"></a>13. InfoWorld. &#8220;Microsoft, IBM, SAP discontinue UDDI registry effort,&#8221; December 2005; and Microsoft .NET Interop blog, &#8220;Shutdown of UDDI Public Registry,&#8221; December 16, 2005. <a href=\"https://blogs.msdn.microsoft.com/dotnetinterop/2005/12/16/shutdown-of-uddi-public-registry/\">https://blogs.msdn.microsoft.com/dotnetinterop/2005/12/16/shutdown-of-uddi-public-registry/</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"fourteen\"></a>14. Gullí, A. Agentic Design Patterns: A Hands-On Guide to Building Intelligent Systems. <em>Springer Nature</em> (2025). DOI: 10.1007/978-3-032-01402-3; <a href=\"https://link.springer.com/book/10.1007/978-3-032-01402-3\">https://link.springer.com/book/10.1007/978-3-032-01402-3</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"fifteen\"></a>15. a2aproject/A2A. Agent Registry – Proposal. GitHub Discussion #741 (June 2025); <a href=\"https://github.com/a2aproject/A2A/discussions/741\">https://github.com/a2aproject/A2A/discussions/741</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"sixteen\"></a>16. a2aproject/A2A. Proposal: Reputation-Aware Agent Discovery — A Trust Extension for A2A. GitHub Discussion #1631 (March 2026); <a href=\"https://github.com/a2aproject/A2A/discussions/1631\">https://github.com/a2aproject/A2A/discussions/1631</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"seventeen\"></a>17. Singh, A. et al. Evolution of AI Agent Registry Solutions: Centralized, Enterprise, and Distributed Approaches. arXiv:2508.03095 (2025); <a href=\"https://arxiv.org/abs/2508.03095\">https://arxiv.org/abs/2508.03095</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"eighteen\"></a>18. AGNTCY. The AGNTCY Agent Directory Service: Architecture and Implementation. arXiv:2509.18787 (2025); <a href=\"https://arxiv.org/abs/2509.18787\">https://arxiv.org/abs/2509.18787</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"nineteen\"></a>19. Huang, K., Narajala, V.S., Habler, I. and Sheriff, A. Agent Name Service (ANS): A Universal Directory for Secure AI Agent Discovery and Interoperability. arXiv:2505.10609, (2025); <a href=\"https://arxiv.org/abs/2505.10609\">https://arxiv.org/abs/2505.10609</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"twenty\"></a>20. Chang, G. et al. Agent Network Protocol Technical White Paper. arXiv:2508.00007 (2025); <a href=\"https://arxiv.org/abs/2508.00007\">https://arxiv.org/abs/2508.00007</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"twentyone\"></a>21. Amazon Web Services. AWS Agent Registry for centralized agent discovery and governance. Amazon Bedrock AgentCore release notes (August 31, 2026); <a href=\"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html\">https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"twentytwo\"></a>22. Linux Foundation. A2A Protocol Surpasses 150 Organizations, Lands in Major Cloud Platforms, and Sees Enterprise Production Use in First Year. (April 9, 2026); <a href=\"https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year\">https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year</a></p>\n\n\n\n<figure class=\"wp-block-image\"><img loading=\"lazy\" decoding=\"async\" width=\"350\" height=\"350\" src=\"https://cacm.acm.org/wp-content/uploads/2026/11/Kameshwar-Singh.111626.BLOG-350.jpg\" alt=\"Kameshwar Singh\" class=\"wp-image-815771\" srcset=\"https://cacm.acm.org/wp-content/uploads/2026/11/Kameshwar-Singh.111626.BLOG-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2026/11/Kameshwar-Singh.111626.BLOG-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2026/11/Kameshwar-Singh.111626.BLOG-350.jpg?resize=300,300 300w\" sizes=\"auto, (max-width: 350px) 100vw, 350px\" /></figure>\n\n\n\n<p class=\"wp-block-paragraph\"><em><strong>Kameshwar Singh</strong> is Director of Engineering, Global Enterprise Systems, at Cohesity, with approximately 20 years of experience in enterprise technology. His work focuses on enterprise architecture, AI-driven automation, and the integration and governance of intelligent systems. He is an IEEE Senior Member, an ACM Professional Member, and a member of the Forbes Technology Co.</em></p>\n",
+  "protected": false
+ },
+ "excerpt": {
+  "rendered": "<p>An orchestrating agent should not be asking which URL to call, it should be asking which agent can solve this?</p>",
+  "protected": false
+ },
+ "author": 14,
+ "featured_media": 815994,
+ "comment_status": "open",
+ "ping_status": "0",
+ "sticky": false,
+ "template": "",
+ "format": "standard",
+ "meta": {
+  "cacm_featured_image_credit": "",
+  "cacm_show_featured_image_credit": 1,
+  "byline": {
+   "profiles": [
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 20599,
+      "post_id": 814726
+     }
+    }
+   ]
+  },
+  "cacm_mu_open_graph_description": "",
+  "cacm_mu_open_graph_image": 0,
+  "cacm_mu_open_graph_title": "",
+  "cacm_acm_queue_branding_active": 0,
+  "cacm_plugin_open_graph_description": "",
+  "cacm_plugin_open_graph_image": 0,
+  "cacm_plugin_open_graph_title": "",
+  "video_embed_code": "",
+  "display_on_video_page": false,
+  "lede": "<p>The next gains in agent interoperability will come from a discovery layer that we already know how to build.</p>",
+  "table_of_contents": "",
+  "cacm_plugin_article_dl_pub_date": "",
+  "cacm_plugin_article_dl_url": "",
+  "cacm_plugin_article_pdf_url": "",
+  "cacm_plugin_article_copyright_text": "<p>&copy; 2026 Copyright held by the owner/author(s).</p>",
+  "related_reading_search_string": "",
+  "related_reading_posts": [],
+  "_jetpack_newsletter_access": "",
+  "_jetpack_dont_email_post_to_subs": false,
+  "_jetpack_newsletter_tier_id": 0,
+  "_jetpack_memberships_contains_paywalled_content": false,
+  "_jetpack_hide_featured_image": false,
+  "_jetpack_featured_image_duplicate_dismissed": 0,
+  "_jetpack_feature_clip_id": 0,
+  "_jetpack_memberships_contains_paid_content": false,
+  "footnotes": "",
+  "jetpack_post_was_ever_published": false
+ },
+ "categories": [
+  20,
+  6,
+  4,
+  9
+ ],
+ "tags": [],
+ "issue": [],
+ "section": [
+  164
+ ],
+ "content-type": [],
+ "byline": [
+  20599
+ ],
+ "class_list": [
+  "post-814728",
+  "post",
+  "type-post",
+  "status-publish",
+  "format-standard",
+  "has-post-thumbnail",
+  "hentry",
+  "category-artificial-intelligence-machine-learning",
+  "category-computing-applications",
+  "category-computing-profession",
+  "category-software-engineering-and-programming-languages",
+  "section-blogcacm"
+ ],
+ "parsely": {
+  "version": "1.1.0",
+  "canonical_url": "https://acm.org/blogcacm/patterns-endure-a2a-needs-an-agent-registry-before-it-needs-more-agents/",
+  "meta": {
+   "@context": "https://schema.org",
+   "@type": "NewsArticle",
+   "headline": "Patterns Endure: A2A Needs an Agent Registry Before It Needs More Agents",
+   "url": "http://cacm.acm.org/blogcacm/patterns-endure-a2a-needs-an-agent-registry-before-it-needs-more-agents/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://cacm.acm.org/blogcacm/patterns-endure-a2a-needs-an-agent-registry-before-it-needs-more-agents/"
+   },
+   "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/11/113026.BLOG_.Patterns-Endure-G.jpg?w=150&h=150&crop=1",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/11/113026.BLOG_.Patterns-Endure-G.jpg"
+   },
+   "articleSection": "Artificial Intelligence and Machine Learning",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Kameshwar Singh",
+     "url": "https://cacm.acm.org/author/kameshwar-singh/"
+    }
+   ],
+   "creator": [
+    "Kameshwar Singh"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Communications of the ACM",
+    "logo": ""
+   },
+   "keywords": [],
+   "dateCreated": "2026-11-30T17:45:17Z",
+   "datePublished": "2026-11-30T17:45:17Z",
+   "dateModified": "2026-11-30T17:45:17Z"
+  },
+  "rendered": "<script type=\"application/ld+json\" class=\"wp-parsely-metadata\">{\"@context\":\"https:\\/\\/schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"Patterns Endure: A2A Needs an Agent Registry Before It Needs More Agents\",\"url\":\"http:\\/\\/cacm.acm.org\\/blogcacm\\/patterns-endure-a2a-needs-an-agent-registry-before-it-needs-more-agents\\/\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http:\\/\\/cacm.acm.org\\/blogcacm\\/patterns-endure-a2a-needs-an-agent-registry-before-it-needs-more-agents\\/\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/11\\/113026.BLOG_.Patterns-Endure-G.jpg?w=150&h=150&crop=1\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/11\\/113026.BLOG_.Patterns-Endure-G.jpg\"},\"articleSection\":\"Artificial Intelligence and Machine Learning\",\"author\":[{\"@type\":\"Person\",\"name\":\"Kameshwar Singh\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/kameshwar-singh\\/\"}],\"creator\":[\"Kameshwar Singh\"],\"publisher\":{\"@type\":\"Organization\",\"name\":\"Communications of the ACM\",\"logo\":\"\"},\"keywords\":[],\"dateCreated\":\"2026-11-30T17:45:17Z\",\"datePublished\":\"2026-11-30T17:45:17Z\",\"dateModified\":\"2026-11-30T17:45:17Z\"}</script>",
+  "tracker_url": "https://cdn.parsely.com/keys/acm.org/p.js"
+ },
+ "authors": "Kameshwar Singh",
+ "jetpack_sharing_enabled": true,
+ "jetpack_featured_media_url": "https://cacm.acm.org/wp-content/uploads/2026/11/113026.BLOG_.Patterns-Endure-G.jpg",
+ "_links": {
+  "self": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/814728",
+    "targetHints": {
+     "allow": [
+      "GET"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/types/post"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/users/14"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/comments?post=814728"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 45,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/814728/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 815993,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/814728/revisions/815993"
+   }
+  ],
+  "wp:featuredmedia": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media/815994"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media?parent=814728"
+   }
+  ],
+  "wp:term": [
+   {
+    "taxonomy": "category",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/categories?post=814728"
+   },
+   {
+    "taxonomy": "post_tag",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/tags?post=814728"
+   },
+   {
+    "taxonomy": "issue",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/issue?post=814728"
+   },
+   {
+    "taxonomy": "section",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/section?post=814728"
+   },
+   {
+    "taxonomy": "content-type",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/content-type?post=814728"
+   },
+   {
+    "taxonomy": "byline",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/byline?post=814728"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}
