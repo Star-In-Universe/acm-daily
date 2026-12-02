@@ -1,0 +1,243 @@
+{
+ "id": 815051,
+ "date": "2026-12-02T16:34:42",
+ "date_gmt": "2026-12-02T21:34:42",
+ "guid": {
+  "rendered": "https://cacm.acm.org/?p=815051"
+ },
+ "modified": "2026-12-02T16:34:42",
+ "modified_gmt": "2026-12-02T21:34:42",
+ "slug": "reconstructing-decisions-across-enterprise-ai-systems",
+ "status": "publish",
+ "type": "post",
+ "link": "https://cacm.acm.org/blogcacm/reconstructing-decisions-across-enterprise-ai-systems/",
+ "title": {
+  "rendered": "Reconstructing Decisions Across Enterprise AI Systems"
+ },
+ "content": {
+  "rendered": "\n<p class=\"wp-block-paragraph\">In enterprise reporting, the system that shows the error is often not the one that caused it. I learned this the slow way.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Users once started hitting an authentication failure in one of our reporting applications. The application itself wasn’t the problem. When we tested the service account outside the application and followed its dependencies, we found firewall rules on the network path blocking the traffic it needed to reach directory services. Once those rules were fixed, the error went away. Since then, I try not to stop at the first error message.</p>\n\n\n\n<p class=\"wp-block-paragraph\">In an earlier <em>HackerNoon</em> article, I wrote about tracing a recommendation back through the data, definitions, and processing that produced it.<sup><a href=\"#one\">1</a></sup> That article focused on the trail leading to a recommendation. I want to look at the next problem: what happens when the recommendation leaves the analytics system and another application acts on it?</p>\n\n\n\n<p class=\"wp-block-paragraph\">A model recommends something, a policy service checks it, a person approves or overrides it, and a workflow writes the result into an accounting system. If someone questions the outcome a month later, the model output alone tells you very little. My question here is practical: what does each system need to record so that an engineer who didn&#8217;t build the workflow can reconstruct the decision?</p>\n\n\n\n<h3 class=\"wp-block-heading\">What Existing Tools Already Cover</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Quite a lot. W3C PROV gives us a vocabulary for provenance across entities, activities, and agents.<sup><a href=\"#two\">2</a></sup> W3C Trace Context standardizes how trace identifiers move between services.<sup><a href=\"#three\">3</a></sup> W3C Baggage defines a format for passing application-defined values with requests.<sup><a href=\"#four\">4</a></sup> Event sourcing and audit tables can record state changes in individual systems.</p>\n\n\n\n<p class=\"wp-block-paragraph\">These tools cover useful parts of the problem. The harder part, in my experience, is joining the records when a recommendation becomes an approval and then a change in another system. Those handoffs are where I would start.</p>\n\n\n\n<h3 class=\"wp-block-heading\">A Decision ID, and an Event at Each Handoff</h3>\n\n\n\n<p class=\"wp-block-paragraph\">My first change would be a Decision ID for each business decision that needs to be explained later. In the earlier article, I described keeping a fingerprint of the evidence behind a recommendation. I would keep those version references, but a fingerprint and a Decision ID do different jobs. The fingerprint points to what was used; the Decision ID links what happened next. It needs to survive queues, retries, scheduled jobs, and a human review that might take days. It doesn&#8217;t replace trace IDs. One decision can span several traces, and a single trace may support more than one decision. The ID can travel in message headers or baggage, provided it contains no sensitive information. But those values can be lost at a boundary, so I would also store the ID with each durable decision event.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The second change matters more. Each meaningful handoff should leave a small decision event behind. My earlier post suggested recording overrides separately; here I would do that at every boundary. An event should say what happened, which earlier event it followed, which evidence it used, which rule or person authorized it, and what the receiving system confirmed. This doesn&#8217;t require a new logging platform. It does require the teams involved to agree on what they record.</p>\n\n\n\n<figure class=\"wp-block-image size-full is-resized\"><img loading=\"lazy\" decoding=\"async\" width=\"850\" height=\"282\" src=\"https://cacm.acm.org/wp-content/uploads/2026/11/image_6d2f7a.png\" alt=\"\" class=\"wp-image-815052\" style=\"width:1148px;height:auto\" srcset=\"https://cacm.acm.org/wp-content/uploads/2026/11/image_6d2f7a.png 850w, https://cacm.acm.org/wp-content/uploads/2026/11/image_6d2f7a.png?resize=300,100 300w, https://cacm.acm.org/wp-content/uploads/2026/11/image_6d2f7a.png?resize=768,255 768w, https://cacm.acm.org/wp-content/uploads/2026/11/image_6d2f7a.png?resize=620,206 620w\" sizes=\"auto, (max-width: 850px) 100vw, 850px\" /></figure>\n\n\n\n<p class=\"wp-block-paragraph\"><em>Figure 1. A proposed design, not a deployed system. Each component writes a linked event under one Decision ID. The target system’s confirmed state is recorded separately from the request that asked for it.</em></p>\n\n\n\n<h3 class=\"wp-block-heading\">The Fields I’d Start With</h3>\n\n\n\n<p class=\"wp-block-paragraph\">For a first version I’d keep the event small:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Decision ID:</strong> the business-level identifier for the decision.</li>\n\n\n\n<li><strong>Event ID and predecessor IDs:</strong> this event, and the event or events it followed. Clocks on different systems aren’t reliable enough to establish order from timestamps alone.</li>\n\n\n\n<li><strong>Event type, producer, and time:</strong> evidence captured, recommendation made, policy evaluated, approval recorded, action attempted, or action confirmed.</li>\n\n\n\n<li><strong>Evidence and version references:</strong> pointers to the source records, retrieved documents, transformation definitions, policies, and model versions in effect at the time.</li>\n\n\n\n<li><strong>Result and authority:</strong> what was proposed, who or what was allowed to approve it, and what was confirmed.</li>\n\n\n\n<li><strong>Technical correlations:</strong> trace IDs, message IDs, and transaction IDs from the target system, kept as links.</li>\n</ul>\n\n\n\n<p class=\"wp-block-paragraph\">The event itself doesn&#8217;t need to contain customer data. A protected reference to a versioned record is usually safer than copying that record into a general log. How much evidence to retain should depend on the consequence of the decision and the organization&#8217;s access and retention rules.</p>\n\n\n\n<p class=\"wp-block-paragraph\">I would also leave out a language model&#8217;s hidden chain of thought. For an audit, I want the observable facts: references to the inputs, model or rule version, structured response, tool calls where relevant, validation results, and the decisions people made afterward.</p>\n\n\n\n<h3 class=\"wp-block-heading\">An Invoice Example</h3>\n\n\n\n<p class=\"wp-block-paragraph\">The following invoice example is made up; it isn&#8217;t a customer incident or a system I have deployed. An accounts-payable service receives invoice INV-2047. The vendor ID extracted from the invoice doesn&#8217;t match the purchasing record. The recommendation service returns REVIEW rather than approval, and the current policy requires a person to resolve the mismatch.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The reviewer checks the vendor master record, finds a clerical error, and corrects the reference before approving the invoice. A workflow sends the approval to the accounting system. That request times out, leaving the workflow unsure whether it went through. A later check of the accounting system confirms that the invoice is approved and shows one recorded approval transaction.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Here is roughly what I’d expect the record to show:</p>\n\n\n\n<figure class=\"wp-block-table\"><table class=\"has-fixed-layout\"><tbody><tr><td><strong>Event</strong></td><td><strong>What the record establishes</strong></td></tr><tr><td><strong>E1: Evidence captured</strong></td><td>Invoice snapshot v17, vendor record v8; mismatch flag was present</td></tr><tr><td><strong>E2: Recommendation produced</strong></td><td>Recommendation service rec-3.1 returned REVIEW, based on E1</td></tr><tr><td><strong>E3: Policy evaluated</strong></td><td>Accounts-payable policy P12/v4 required human review, based on E2</td></tr><tr><td><strong>E4: Human decision</strong></td><td>Reviewer checked corrected vendor record v9, then recorded APPROVE with approval authority; linked to E3</td></tr><tr><td><strong>E5: Action requested</strong></td><td>Executor submitted APPROVE_INVOICE; the response timed out, so the outcome was UNKNOWN</td></tr><tr><td><strong>E6: Action confirmed</strong></td><td>Accounting system later confirmed APPROVED, transaction AP-77390; one approval recorded; linked to E5</td></tr></tbody></table><figcaption class=\"wp-element-caption\"><strong>Table 1.</strong> Illustrative decision events for the invoice approval example.</figcaption></figure>\n\n\n\n<p class=\"wp-block-paragraph\">E2, E4, and E6 come from different places. The recommendation service called for a review, a person approved the invoice after checking the record, and the accounting system confirmed the change. If the result is summarized as &#8216;the AI approved the invoice,&#8217; it assigns responsibility to the wrong component.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Here is what the action-attempt event might look like. The values are illustrative:</p>\n\n\n\n<pre class=\"wp-block-code\"><code>{\n\"decision_id\": \"DEC-INV-2047\", \"event_id\": \"E5\",\n\"caused_by\": &#91;\"E4\"],\n\"type\": \"action_attempted\", \"producer\": \"ap-workflow\",\n\"observed_at\": \"2026-10-15T14:23:18Z\", \"action\": \"APPROVE_INVOICE\",\n\"target_ref\": \"invoice:INV-2047\", \"authority_ref\": \"E4\",\n\"evidence_refs\": &#91;\"vendor:v9\", \"policy:P12/v4\"], \"request_ref\": \"REQ-8821\",\n\"status\": \"UNKNOWN\"\n}</code></pre>\n\n\n\n<p class=\"wp-block-paragraph\">I used <code>UNKNOWN</code> deliberately. A timeout means the caller did not get a response. It doesn&#8217;t prove the update failed. Before retrying, I would check the target system for the original transaction. If that system supports idempotency keys and guarantees the same request won&#8217;t be processed twice within its documented limits, reusing the key may prevent a duplicate. I would still verify the behavior rather than assume every service handles retry the same way.</p>\n\n\n\n<p class=\"wp-block-paragraph\">That&#8217;s also why I prefer linked events to a single status row that gets overwritten. A row that says <code>APPROVED</code> hides the earlier recommendation, the human review, the period when the result was unknown, and the confirmation that came afterward.</p>\n\n\n\n<h3 class=\"wp-block-heading\">How I’d Test It</h3>\n\n\n\n<p class=\"wp-block-paragraph\">I wouldn’t start by instrumenting every application. I’d pick one workflow where decisions have real consequences, take a decision that has already completed, and ask an engineer who didn’t build the workflow to reconstruct it from the stored records.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Then I’d try some ordinary failures. If a policy changed the day after the decision, can you still tell which version applied? If a reviewer rejected the recommendation, can you see who had the authority to do that? If two messages arrived out of order, or the target system committed a transaction and then timed out, can you tell an <em>attempted</em> action from a <em>confirmed</em> one?</p>\n\n\n\n<p class=\"wp-block-paragraph\">If answering those questions means lining up timestamps by hand, the events are missing something. If it means copying sensitive records into a general-purpose log, the design needs another look. Important workflows may need tighter access controls, retention limits, and tamper-evident storage. Keeping everything forever isn&#8217;t a good default. The NIST AI Risk Management Framework Playbook<sup><a href=\"#five\">5</a></sup> is useful background on documentation and risk management, but it is voluntary guidance and doesn&#8217;t prescribe an event format.</p>\n\n\n\n<p class=\"wp-block-paragraph\">This approach has limits. A trace can’t prove that the source data was correct, that a policy was fair, or that a model’s recommendation was any good. It can’t recover evidence nobody kept. What it can show is which information and which authority were involved, what changed at each boundary, and whether the target system backs up the outcome people claim.</p>\n\n\n\n<h3 class=\"wp-block-heading\">Back to the Firewall</h3>\n\n\n\n<p class=\"wp-block-paragraph\">When I debug a reporting failure, I keep following the request until the evidence from each system explains the result. I think automated business decisions deserve the same treatment. You should be able to see what the system knew at the time, what it recommended, which rule or person changed that, and what the system of record stored. And you should be able to show that all those records belong to the same decision.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Data lineage helps with the inputs. For the steps after that, I would use a Decision ID, linked events at each handoff, and a result checked against the system of record.</p>\n\n\n\n<p class=\"wp-block-paragraph\">I&#8217;d be interested to hear how other teams handle this today. I suspect reviews by people and retries after timeouts are two places where gaps show up, but I&#8217;d like to know what you&#8217;ve seen.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Disclosure</strong>: Anthropic’s Claude was used to edit and refine the language and structure of this work.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><a></a>References</h2>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"one\"></a>1. Koneti, S.S. Can You Trace an AI Decision Back to the Data That Created It? <em>HackerNoon</em> (September 7, 2026); <a href=\"https://hackernoon.com/can-you-trace-an-ai-decision-back-to-the-data-that-created-it\">https://hackernoon.com/can-you-trace-an-ai-decision-back-to-the-data-that-created-it</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"two\"></a>2. W3C Provenance Working Group. PROV Overview: An Overview of the PROV Family of Documents (2013); <a href=\"https://www.w3.org/TR/prov-overview/\">https://www.w3.org/TR/prov-overview/</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"three\"></a>3. W3C Distributed Tracing Working Group. Trace Context (2021); <a href=\"https://www.w3.org/TR/trace-contex\">https://www.w3.org/TR/trace-contex</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"four\"></a>4. W3C Distributed Tracing Working Group. Propagation Format for Distributed Context: Baggage (May 30, 2024); <a href=\"https://www.w3.org/TR/baggage/\">https://www.w3.org/TR/baggage/</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"five\"></a>5. National Institute of Standards and Technology. AI Risk Management Framework Playbook (2023); <a href=\"https://airc.nist.gov/airmf-resources/playbook/\">https://airc.nist.gov/airmf-resources/playbook/</a></p>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"350\" height=\"350\" src=\"https://cacm.acm.org/wp-content/uploads/2026/07/Sai-Sandeep-Koneti.072226.BLOG-350.jpg?w=350\" alt=\"Sai Sandeep Koneti\" class=\"wp-image-810982\" srcset=\"https://cacm.acm.org/wp-content/uploads/2026/07/Sai-Sandeep-Koneti.072226.BLOG-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2026/07/Sai-Sandeep-Koneti.072226.BLOG-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2026/07/Sai-Sandeep-Koneti.072226.BLOG-350.jpg?resize=300,300 300w\" sizes=\"auto, (max-width: 350px) 100vw, 350px\" /></figure>\n\n\n\n<p class=\"wp-block-paragraph\"><em><strong>Sai Sandeep Koneti</strong> is a Senior Data and Business Intelligence Engineer with more than 10 years of experience designing, modernizing, and optimizing enterprise-scale analytics and reporting platforms that support mission-critical operations. He specializes in improving the reliability of data and reporting systems through platform observability, root-cause analysis, performance optimization, and operational resilience.</em></p>\n",
+  "protected": false
+ },
+ "excerpt": {
+  "rendered": "<p>Examining what a system needs to record so an engineer who didn&#8217;t build the workflow can reconstruct its decisions.</p>",
+  "protected": false
+ },
+ "author": 14,
+ "featured_media": 816221,
+ "comment_status": "open",
+ "ping_status": "0",
+ "sticky": false,
+ "template": "",
+ "format": "standard",
+ "meta": {
+  "cacm_featured_image_credit": "",
+  "cacm_show_featured_image_credit": 0,
+  "byline": {
+   "profiles": [
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 20380,
+      "post_id": 810305
+     }
+    }
+   ]
+  },
+  "cacm_mu_open_graph_description": "",
+  "cacm_mu_open_graph_image": 0,
+  "cacm_mu_open_graph_title": "",
+  "cacm_acm_queue_branding_active": 0,
+  "cacm_plugin_open_graph_description": "",
+  "cacm_plugin_open_graph_image": 0,
+  "cacm_plugin_open_graph_title": "",
+  "video_embed_code": "",
+  "display_on_video_page": false,
+  "lede": "<p>What each system should write down when a model&rsquo;s recommendation turns into an action somewhere else.</p>",
+  "table_of_contents": "",
+  "cacm_plugin_article_dl_pub_date": "",
+  "cacm_plugin_article_dl_url": "",
+  "cacm_plugin_article_pdf_url": "",
+  "cacm_plugin_article_copyright_text": "<p>&copy; 2026 Copyright held by the owner/author(s).</p>",
+  "related_reading_search_string": "",
+  "related_reading_posts": [],
+  "_jetpack_newsletter_access": "",
+  "_jetpack_dont_email_post_to_subs": false,
+  "_jetpack_newsletter_tier_id": 0,
+  "_jetpack_memberships_contains_paywalled_content": false,
+  "_jetpack_hide_featured_image": false,
+  "_jetpack_featured_image_duplicate_dismissed": 0,
+  "_jetpack_feature_clip_id": 0,
+  "_jetpack_memberships_contains_paid_content": false,
+  "footnotes": "",
+  "jetpack_post_was_ever_published": false
+ },
+ "categories": [
+  20,
+  6,
+  4,
+  7
+ ],
+ "tags": [],
+ "issue": [],
+ "section": [
+  164
+ ],
+ "content-type": [],
+ "byline": [
+  20380
+ ],
+ "class_list": [
+  "post-815051",
+  "post",
+  "type-post",
+  "status-publish",
+  "format-standard",
+  "has-post-thumbnail",
+  "hentry",
+  "category-artificial-intelligence-machine-learning",
+  "category-computing-applications",
+  "category-computing-profession",
+  "category-data-and-information",
+  "section-blogcacm"
+ ],
+ "parsely": {
+  "version": "1.1.0",
+  "canonical_url": "https://acm.org/blogcacm/reconstructing-decisions-across-enterprise-ai-systems/",
+  "meta": {
+   "@context": "https://schema.org",
+   "@type": "NewsArticle",
+   "headline": "Reconstructing Decisions Across Enterprise AI Systems",
+   "url": "http://cacm.acm.org/blogcacm/reconstructing-decisions-across-enterprise-ai-systems/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://cacm.acm.org/blogcacm/reconstructing-decisions-across-enterprise-ai-systems/"
+   },
+   "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/120226.BLOG_.Reconstructing-G.jpg?w=150&h=150&crop=1",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/12/120226.BLOG_.Reconstructing-G.jpg"
+   },
+   "articleSection": "Artificial Intelligence and Machine Learning",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Sai Sandeep Koneti",
+     "url": "https://cacm.acm.org/author/sai-sandeep-koneti/"
+    }
+   ],
+   "creator": [
+    "Sai Sandeep Koneti"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Communications of the ACM",
+    "logo": ""
+   },
+   "keywords": [],
+   "dateCreated": "2026-12-02T21:34:42Z",
+   "datePublished": "2026-12-02T21:34:42Z",
+   "dateModified": "2026-12-02T21:34:42Z"
+  },
+  "rendered": "<script type=\"application/ld+json\" class=\"wp-parsely-metadata\">{\"@context\":\"https:\\/\\/schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"Reconstructing Decisions Across Enterprise AI Systems\",\"url\":\"http:\\/\\/cacm.acm.org\\/blogcacm\\/reconstructing-decisions-across-enterprise-ai-systems\\/\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http:\\/\\/cacm.acm.org\\/blogcacm\\/reconstructing-decisions-across-enterprise-ai-systems\\/\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120226.BLOG_.Reconstructing-G.jpg?w=150&h=150&crop=1\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120226.BLOG_.Reconstructing-G.jpg\"},\"articleSection\":\"Artificial Intelligence and Machine Learning\",\"author\":[{\"@type\":\"Person\",\"name\":\"Sai Sandeep Koneti\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/sai-sandeep-koneti\\/\"}],\"creator\":[\"Sai Sandeep Koneti\"],\"publisher\":{\"@type\":\"Organization\",\"name\":\"Communications of the ACM\",\"logo\":\"\"},\"keywords\":[],\"dateCreated\":\"2026-12-02T21:34:42Z\",\"datePublished\":\"2026-12-02T21:34:42Z\",\"dateModified\":\"2026-12-02T21:34:42Z\"}</script>",
+  "tracker_url": "https://cdn.parsely.com/keys/acm.org/p.js"
+ },
+ "authors": "Sai Sandeep Koneti",
+ "jetpack_sharing_enabled": true,
+ "jetpack_featured_media_url": "https://cacm.acm.org/wp-content/uploads/2026/12/120226.BLOG_.Reconstructing-G.jpg",
+ "_links": {
+  "self": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815051",
+    "targetHints": {
+     "allow": [
+      "GET"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/types/post"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/users/14"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/comments?post=815051"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 19,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815051/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 816223,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815051/revisions/816223"
+   }
+  ],
+  "wp:featuredmedia": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media/816221"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media?parent=815051"
+   }
+  ],
+  "wp:term": [
+   {
+    "taxonomy": "category",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/categories?post=815051"
+   },
+   {
+    "taxonomy": "post_tag",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/tags?post=815051"
+   },
+   {
+    "taxonomy": "issue",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/issue?post=815051"
+   },
+   {
+    "taxonomy": "section",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/section?post=815051"
+   },
+   {
+    "taxonomy": "content-type",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/content-type?post=815051"
+   },
+   {
+    "taxonomy": "byline",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/byline?post=815051"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}

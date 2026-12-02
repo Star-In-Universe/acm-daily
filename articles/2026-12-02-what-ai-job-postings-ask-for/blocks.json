@@ -1,0 +1,135 @@
+{
+ "title": "What AI Job Postings Ask For",
+ "lede": "Are professionals learning prompting users of AI or a new kind of computing practitioner?",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "AI enablement specialists, AI business analysts, AI transformation leads—these roles are opening up for people with experience in operations, finance, HR, and customer-facing work. But what should computing education offer them?"
+  },
+  {
+   "type": "p",
+   "en": "Most programs still focus on training engineers to build AI systems, while offering everyone else a crash course in prompting and chatbots. I wanted to understand what employers expect from the people working between those two groups, and what expertise they need to bring. At TripleTen, we read 1,907 U.S. LinkedIn job postings for AI roles in business functions, published between July 20 and August 19, 2026. At least one AI skill appears in 81% of AI implementation postings, 75% of AI analyst postings, and 62% of client-facing AI postings. Writing prompts appears in only 15% to 24% of them. The postings describe a different worker: a domain expert who supervises AI inside a business process. Computing education rarely names that role, and few training programs are built around it."
+  },
+  {
+   "type": "h",
+   "en": "How We Read the Postings"
+  },
+  {
+   "type": "p",
+   "en": "The sample covered three role families. AI implementation (616 postings) includes AI enablement, adoption, transformation, and AI operations roles. AI analyst (278) covers business and data analysts who work with AI. Client-facing AI (1,085) covers solutions engineers, AI consultants, and customer-side implementation roles. Seventy-two postings fit two families and count in both."
+  },
+  {
+   "type": "p",
+   "en": "We used an AI agent for evidence-based skill extraction: it read each posting in full, classified every skill as required, preferred, or mentioned only as a job duty, and attached a verbatim quote supporting each label. A script then checked all 24,671 quotes against the source postings. This validated the textual evidence, rather than the classification itself. We counted a skill as an employer demand only when it was explicitly required or preferred, keeping hiring criteria separate from descriptions of day-to-day responsibilities."
+  },
+  {
+   "type": "p",
+   "en": "We then moved from skills to tasks to examine where AI is already changing the work. We mapped the skills to occupational tasks in O*NET, the U.S. Department of Labor’s occupation database, and linked those tasks to usage patterns in the Anthropic Economic Index. This let us distinguish between automation, where Claude completes a task independently, and augmentation, where it supports a person doing the work. For computing education, that distinction matters: the same skill may involve tasks professionals can delegate and others they still need to perform or supervise. These are observed usage patterns, not a measure of AI’s full capabilities or a forecast of job replacement. The analysis covers one month, one job board, and usage data from one AI provider."
+  },
+  {
+   "type": "h",
+   "en": "Prompting Ranks Low"
+  },
+  {
+   "type": "p",
+   "en": "Prompting appears in 15–24% of postings, below AI literacy (36–48%) and using AI tools (26–47%). The term can also obscure what the work requires: framing a problem, providing context, and judging the answer demand more than a well-written prompt."
+  },
+  {
+   "type": "p",
+   "en": "Governance is most prominent in implementation roles (26%), compared with analyst (10%) and client-facing roles (8%). Yet verifying AI output appears in only 10–16%. Is that judgment assumed to come with domain expertise, or simply missing from how employers define these roles?"
+  },
+  {
+   "type": "p",
+   "en": "Table 1. Share of postings that ask for each skill, by role family. Source: TripleTen research, 1,907 US LinkedIn postings, July 20–August 19, 2026."
+  },
+  {
+   "type": "h",
+   "en": "The Skills AI Leaves to People"
+  },
+  {
+   "type": "p",
+   "en": "The leading requirements are coordinating departments and leadership in AI implementation roles (60%), analyzing data and drawing conclusions in analyst roles (69%), and explaining and advising in client-facing roles (61%). In every role family, interpersonal and analytical skills top the list."
+  },
+  {
+   "type": "p",
+   "en": "Mapping these skills to O*NET tasks and Anthropic Economic Index data adds context. AI usage covers 28% of tasks associated with organizational alignment. For explaining and advising, coverage reaches 76%, but AI completes the work independently in only 47% of observed cases."
+  },
+  {
+   "type": "h",
+   "en": "Reporting Is Leaving the Job Description"
+  },
+  {
+   "type": "p",
+   "en": "Preparing reports and keeping records is asked for in 3% to 23% of postings (23% for analysts), even though many postings still list it as a duty. In the Anthropic Economic Index, AI completes these tasks on its own in 73% of cases. On the reporting tasks tracked across every release of the index, that share grew from 61% to 77% between November 2025 and May 2026."
+  },
+  {
+   "type": "p",
+   "en": "Recurring reports have long been an entry-level task in analytics. As AI takes over more of them, the route into AI analyst work may run through domain experience instead: the analysis, recommendations, and process changes that come out of those reports. That favors mid-career professionals, and it could make the first job harder to land for new graduates."
+  },
+  {
+   "type": "h",
+   "en": "Technical Skills Come in Role-Shaped Bundles"
+  },
+  {
+   "type": "p",
+   "en": "Each role family carries its own technical stack. Client-facing roles are the most technical, with code in 53% of postings and APIs in 43%. Analyst roles ask for SQL (43%) and BI tools such as Power BI and Tableau (38%). In AI implementation roles, automating processes (36%) ranks above writing code (25%)."
+  },
+  {
+   "type": "p",
+   "en": "APIs (26% to 43%) and code (25% to 53%) are the only technical skills asked for in at least a quarter of postings in every family. Integration literacy (reading an API, moving data between two systems, testing an automation before it runs unattended) looks like the computing core of these jobs."
+  },
+  {
+   "type": "h",
+   "en": "The Missing Middle in AI Education"
+  },
+  {
+   "type": "p",
+   "en": "AI training today splits into two groups: degree and engineering programs for engineers who build models, and short introductory courses on chat assistants. The postings describe a worker in between, and workers are already trying to fill that gap on their own time. In a TripleTen survey of 2,000 U.S. full-time workers, 79% said they’d been asked to learn skills for their current job, and 78% have started learning AI tools without their employer asking. They spent an average of $1,367 of their own money on work skills over the past 12 months."
+  },
+  {
+   "type": "p",
+   "en": "Verification is a good example of what this education needs to cover. Only 30% of managers and executives in the survey called judging whether AI output is correct an absolute must, ranking it sixth among seven skills. That is domain expertise doing technical work."
+  },
+  {
+   "type": "p",
+   "en": "Based on the postings, a curriculum for this middle tier would cover four things:"
+  },
+  {
+   "type": "li",
+   "en": "Verification. Checking AI output against a control calculation or a known-good case before anyone acts on it."
+  },
+  {
+   "type": "li",
+   "en": "Integration. APIs, data movement between systems, tests for automations, and a human handoff when an agent fails."
+  },
+  {
+   "type": "li",
+   "en": "Governance. Which model may touch which data, and how a solution clears security, legal, IT, and procurement."
+  },
+  {
+   "type": "li",
+   "en": "Evidence. Projects that end with a before-and-after number on a working process, which a certificate of completion can’t show."
+  },
+  {
+   "type": "p",
+   "en": "We used this brief to shape two of TripleTen’s programs, Data Analytics and AI Automation. Both teach the AI and integration skills employers ask for, and both let students bring the business experience they already have into their projects. Other routes will look different. The design choice I’d defend is building on that experience instead of treating career switchers as if they’re starting from zero."
+  },
+  {
+   "type": "h",
+   "en": "What Computing Educators Can Take From This"
+  },
+  {
+   "type": "p",
+   "en": "Employers appear to be hiring for AI judgment inside business functions faster than computing education produces it. Engineering curricula can go deeper on systems and models, and introductory courses can keep teaching tools, but neither prepares the finance analyst who has to sign off on an AI agent’s answer or the operations lead who has to get four departments to use it."
+  },
+  {
+   "type": "p",
+   "en": "Employers seem ready to share the cost. In our survey, 87% of managers and executives said their company would help pay for an employee to retrain, and 52% said it would fund the full cost. The open question for our field is whether we treat these professionals as users of AI or as a new kind of computing practitioner. Read closely, the postings point to the second."
+  },
+  {
+   "type": "p",
+   "en": "Ana Riabova is AI Strategy & Enablement Lead at TripleTen, a professional education platform with AI-focused programs for career growth and for tech professionals. She develops AI adoption strategies and translates research on emerging roles and employer demand into professional education."
+  }
+ ],
+ "tail": []
+}

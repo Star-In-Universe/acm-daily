@@ -1,0 +1,241 @@
+{
+ "id": 815097,
+ "date": "2026-12-02T12:26:38",
+ "date_gmt": "2026-12-02T17:26:38",
+ "guid": {
+  "rendered": "https://cacm.acm.org/?p=815097"
+ },
+ "modified": "2026-12-02T12:26:38",
+ "modified_gmt": "2026-12-02T17:26:38",
+ "slug": "the-conundrum-of-repurposed-quantum-algorithms",
+ "status": "publish",
+ "type": "post",
+ "link": "https://cacm.acm.org/news/the-conundrum-of-repurposed-quantum-algorithms/",
+ "title": {
+  "rendered": "The Conundrum of Repurposed Quantum Algorithms"
+ },
+ "content": {
+  "rendered": "\n<p class=\"wp-block-paragraph\">A common perception of the many hurdles to quantum computing is that each specific application requires some challenging reworking of an existing algorithm, if not an entirely new algorithm. But a recent repurposing by the U.S. Department of Energy’s Oak Ridge National Laboratory (ORNL) of an IBM quantum algorithm originally deployed by <a href=\"https://my.clevelandclinic.org/\">Cleveland Clinic</a> for an altogether different objective demonstrated, up to a point, some promise for plug-and-play quantum algorithms.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The common usage came to light when Oak Ridge and IBM announced in July that they had used the TrimSQD quantum algorithm, jointly developed by IBM, Cleveland Clinic, and RIKEN, to simulate the chemistry of breeding tritium fuel for nuclear fusion. It was the same TrimSQD that Cleveland Clinic, two months earlier, said it had used to successfully model two different protein molecules—one that’s part of the human digestion system, and another that’s part of the human immune system—at scales never before accomplished.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Cleveland Clinic was in fact part of the ORNL/IBM project. The medical outfit’s Computational Life Sciences Department staff quantum molecular scientist Kenneth Merz and his team provided expertise on applying the algorithm to IBM and to ORNL. Both projects also used supercomputing in hybrid quantum and classical computing processes. The quantum computers in both cases were IBM superconducting models.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The common attribute for TrimSQD across Cleveland and ORNL was the algorithm’s ability to simulate the atomic and subatomic quantum behavior of molecular and chemical interactions. In both cases, the algorithm simulated the energy levels that can determine whether or not certain bonds can take place. One feature of quantum behavior is that on the subatomic level, orbiting electrons can variously occupy different orbital places that are associated with different energy levels.</p>\n\n\n\n<p class=\"wp-block-paragraph\">In ORNL’s case, the energy levels were crucial to understanding whether a molten salt blanket in a fusion reactor, when hit by neutrons, would breed tritium that would continue to fuel the fusion. </p>\n\n\n\n<p class=\"wp-block-paragraph\">At Cleveland, the algorithm simulated the behavior of two biochemical proteins, with a view towards how the proteins could bind to drug candidates. The proteins it successfully modeled were roughly forty times larger than what Cleveland had previously been able to simulate.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“The flexibility is really incredible,” said Cleveland Clinic’s Merz, referring to the broad applicability of TrimSQD.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>If At First You Don’t Succeed, Try SQD</strong></h3>\n\n\n\n<p class=\"wp-block-paragraph\">For Merz, TrimSQD marked progress over an established algorithm called VQE, which is commonly used for quantum simulations but wasn’t yielding desired results for Cleveland’s protein project.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“Then IBM and RIKEN developed this SQD, and we were off to the races,” he said. RIKEN is a Japanese government research institute.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The SQD in TrimSQD stands for sample-based quantum diagonalization. It works by taking a small sample, or cluster, of atoms from a substance and then, using a quantum computer, running them through different possible states of energy. </p>\n\n\n\n<p class=\"wp-block-paragraph\">In the case of ORNL, the algorithm reflected the energy states of a complex molten salt called FLiBe, which consists of lithium, fluoride, and beryllium. Deciphering the interactions between those when hit by a neutron, and the likelihood of them then yielding tritium, was not a task for just any algorithm. In particular, noted Tom Beck, section head for science engagement for ORNL’s National Center for Computational Sciences, fluoride’s electron behavior is very mobile across orbitals, and therefore hard to simulate.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>From Proteins to Fusion Reactors</strong></h3>\n\n\n\n<p class=\"wp-block-paragraph\">“We did our analysis of the data by using the same basic algorithm that they [Cleveland Clinic] used on proteins,” said ORNL’s Beck. “There was some tweaking because of a different physical system, but the same concept applied. It was a direct translation.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">While pleased with the results, Beck acknowledged that the algorithm, in the end, was insufficiently accurate in its computation of energies involved in atomic bonding for tritium production.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“It was a proof of concept that you can do this on a complex system,” said Beck. “We established several beachheads. But we didn’t really nail the energies, we didn’t prove that we can get chemical accuracy for proton binding.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">To move beyond that beachhead and the work that transpired over the first half of 2026, ORNL in August 2026 began developing what Beck hopes will be a “brand new algorithm” intended to “optimize the construction of the local orbitals on each system based on maximizing entanglement (a quantum characteristic) and electron correlation.” Development is going well, Beck said.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>Making Adjustments</strong></h3>\n\n\n\n<p class=\"wp-block-paragraph\">Efforts to repurpose quantum algorithms is common across the industry. Sebastian Feld, associate professor in the Quantum Computing Architecture and Applications Department at Delft University of Technology in Delft, Netherlands, pointed out that considerable “adjustments” often are necessary to port an algorithm from one application to another. For example, the quantum algorithm QAOA (Quantum Approximate Optimization Algorithm), typically used for optimization applications, could require considerable reworking depending on what the user is trying to optimize.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Unlike quantum simulations that model physical systems, as at Cleveland Clinic and ORNL, optimization finds the best solution to a problem. It is applied across fields including investment portfolios, supply chain and energy logistics, and to optimize the make-up of materials for aerospace, for example.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“It can be hard,” said Feld, pointing out that corrosiveness, temperature, and other factors can vary tremendously in materials.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lance Fortnow, an independent computer scientist in Chicago and former dean of Illinois Institute of Technology’s College of Computing, noted that the amount of fine tuning “depends on the application.”</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Speak to Me</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">Further complicating the matter is the meeting of minds that has to take place between the computer scientists and engineers developing the algorithms, and the physicists, chemists, and experts from other fields who are the end users.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“I’m a computer scientist by training,” said Feld. “Somehow I try to learn the physics language, and they try to learn the computer science language.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">Quantum technology and algorithms present a challenge. “It’s not like gravity, where you drop something, it falls, and you understand that,” said Fortnow. “When it comes to quantum, what happens is surprising, but surprising in certain ways and it’s very hard to get a good intuitive feeling as to what’s happening, which makes algorithm design trickier, because you have to put away some of the intuitions about how computing works.”</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong><em>Mark Halper</em></strong> <em>is a freelance journalist based near Bristol, U.K. He covers everything from media moguls to subatomic particles.</em></p>\n",
+  "protected": false
+ },
+ "excerpt": {
+  "rendered": "<p class=\"Body\">A quantum algorithm developed for another application helped Oak Ridge National Laboratory analyze nuclear fusion fuel, shedding light on the promise and challenges of repurposing.</p>",
+  "protected": false
+ },
+ "author": 14,
+ "featured_media": 816192,
+ "comment_status": "open",
+ "ping_status": "0",
+ "sticky": false,
+ "template": "",
+ "format": "standard",
+ "meta": {
+  "cacm_featured_image_credit": "",
+  "cacm_show_featured_image_credit": 0,
+  "byline": {
+   "profiles": [
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 14478,
+      "post_id": 73178
+     }
+    }
+   ]
+  },
+  "cacm_mu_open_graph_description": "",
+  "cacm_mu_open_graph_image": 0,
+  "cacm_mu_open_graph_title": "",
+  "cacm_acm_queue_branding_active": 0,
+  "cacm_plugin_open_graph_description": "",
+  "cacm_plugin_open_graph_image": 0,
+  "cacm_plugin_open_graph_title": "",
+  "video_embed_code": "",
+  "display_on_video_page": false,
+  "lede": "<p>Plug-and-play quantum algorithms face a tangled path.</p>",
+  "table_of_contents": "",
+  "cacm_plugin_article_dl_pub_date": "",
+  "cacm_plugin_article_dl_url": "",
+  "cacm_plugin_article_pdf_url": "",
+  "cacm_plugin_article_copyright_text": "<p>&copy; 2026 ACM 0001-0782/26/12</p>",
+  "related_reading_search_string": "",
+  "related_reading_posts": [],
+  "_jetpack_newsletter_access": "",
+  "_jetpack_dont_email_post_to_subs": false,
+  "_jetpack_newsletter_tier_id": 0,
+  "_jetpack_memberships_contains_paywalled_content": false,
+  "_jetpack_hide_featured_image": false,
+  "_jetpack_featured_image_duplicate_dismissed": 0,
+  "_jetpack_feature_clip_id": 0,
+  "_jetpack_memberships_contains_paid_content": false,
+  "footnotes": "",
+  "jetpack_post_was_ever_published": false
+ },
+ "categories": [
+  6,
+  4,
+  7
+ ],
+ "tags": [],
+ "issue": [],
+ "section": [
+  72
+ ],
+ "content-type": [],
+ "byline": [
+  14478
+ ],
+ "class_list": [
+  "post-815097",
+  "post",
+  "type-post",
+  "status-publish",
+  "format-standard",
+  "has-post-thumbnail",
+  "hentry",
+  "category-computing-applications",
+  "category-computing-profession",
+  "category-data-and-information",
+  "section-news"
+ ],
+ "parsely": {
+  "version": "1.1.0",
+  "canonical_url": "https://acm.org/news/the-conundrum-of-repurposed-quantum-algorithms/",
+  "meta": {
+   "@context": "https://schema.org",
+   "@type": "NewsArticle",
+   "headline": "The Conundrum of Repurposed Quantum Algorithms",
+   "url": "http://cacm.acm.org/news/the-conundrum-of-repurposed-quantum-algorithms/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://cacm.acm.org/news/the-conundrum-of-repurposed-quantum-algorithms/"
+   },
+   "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/120226.News_.The-Conundrum-G.jpg?w=150&h=150&crop=1",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/12/120226.News_.The-Conundrum-G.jpg"
+   },
+   "articleSection": "Computing Applications",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Mark Halper",
+     "url": "https://cacm.acm.org/author/mark-halper/"
+    }
+   ],
+   "creator": [
+    "Mark Halper"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Communications of the ACM",
+    "logo": ""
+   },
+   "keywords": [],
+   "dateCreated": "2026-12-02T17:26:38Z",
+   "datePublished": "2026-12-02T17:26:38Z",
+   "dateModified": "2026-12-02T17:26:38Z"
+  },
+  "rendered": "<script type=\"application/ld+json\" class=\"wp-parsely-metadata\">{\"@context\":\"https:\\/\\/schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"The Conundrum of Repurposed Quantum Algorithms\",\"url\":\"http:\\/\\/cacm.acm.org\\/news\\/the-conundrum-of-repurposed-quantum-algorithms\\/\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http:\\/\\/cacm.acm.org\\/news\\/the-conundrum-of-repurposed-quantum-algorithms\\/\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120226.News_.The-Conundrum-G.jpg?w=150&h=150&crop=1\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120226.News_.The-Conundrum-G.jpg\"},\"articleSection\":\"Computing Applications\",\"author\":[{\"@type\":\"Person\",\"name\":\"Mark Halper\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/mark-halper\\/\"}],\"creator\":[\"Mark Halper\"],\"publisher\":{\"@type\":\"Organization\",\"name\":\"Communications of the ACM\",\"logo\":\"\"},\"keywords\":[],\"dateCreated\":\"2026-12-02T17:26:38Z\",\"datePublished\":\"2026-12-02T17:26:38Z\",\"dateModified\":\"2026-12-02T17:26:38Z\"}</script>",
+  "tracker_url": "https://cdn.parsely.com/keys/acm.org/p.js"
+ },
+ "authors": "Mark Halper",
+ "jetpack_sharing_enabled": true,
+ "jetpack_featured_media_url": "https://cacm.acm.org/wp-content/uploads/2026/12/120226.News_.The-Conundrum-G.jpg",
+ "_links": {
+  "self": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815097",
+    "targetHints": {
+     "allow": [
+      "GET"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/types/post"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/users/14"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/comments?post=815097"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 19,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815097/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 816193,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815097/revisions/816193"
+   }
+  ],
+  "wp:featuredmedia": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media/816192"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media?parent=815097"
+   }
+  ],
+  "wp:term": [
+   {
+    "taxonomy": "category",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/categories?post=815097"
+   },
+   {
+    "taxonomy": "post_tag",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/tags?post=815097"
+   },
+   {
+    "taxonomy": "issue",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/issue?post=815097"
+   },
+   {
+    "taxonomy": "section",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/section?post=815097"
+   },
+   {
+    "taxonomy": "content-type",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/content-type?post=815097"
+   },
+   {
+    "taxonomy": "byline",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/byline?post=815097"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}

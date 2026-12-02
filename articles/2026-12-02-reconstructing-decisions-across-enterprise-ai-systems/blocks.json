@@ -1,0 +1,171 @@
+{
+ "title": "Reconstructing Decisions Across Enterprise AI Systems",
+ "lede": "What each system should write down when a model’s recommendation turns into an action somewhere else.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "In enterprise reporting, the system that shows the error is often not the one that caused it. I learned this the slow way."
+  },
+  {
+   "type": "p",
+   "en": "Users once started hitting an authentication failure in one of our reporting applications. The application itself wasn’t the problem. When we tested the service account outside the application and followed its dependencies, we found firewall rules on the network path blocking the traffic it needed to reach directory services. Once those rules were fixed, the error went away. Since then, I try not to stop at the first error message."
+  },
+  {
+   "type": "p",
+   "en": "In an earlier HackerNoon article, I wrote about tracing a recommendation back through the data, definitions, and processing that produced it. That article focused on the trail leading to a recommendation. I want to look at the next problem: what happens when the recommendation leaves the analytics system and another application acts on it?"
+  },
+  {
+   "type": "p",
+   "en": "A model recommends something, a policy service checks it, a person approves or overrides it, and a workflow writes the result into an accounting system. If someone questions the outcome a month later, the model output alone tells you very little. My question here is practical: what does each system need to record so that an engineer who didn’t build the workflow can reconstruct the decision?"
+  },
+  {
+   "type": "h",
+   "en": "What Existing Tools Already Cover"
+  },
+  {
+   "type": "p",
+   "en": "Quite a lot. W3C PROV gives us a vocabulary for provenance across entities, activities, and agents. W3C Trace Context standardizes how trace identifiers move between services. W3C Baggage defines a format for passing application-defined values with requests. Event sourcing and audit tables can record state changes in individual systems."
+  },
+  {
+   "type": "p",
+   "en": "These tools cover useful parts of the problem. The harder part, in my experience, is joining the records when a recommendation becomes an approval and then a change in another system. Those handoffs are where I would start."
+  },
+  {
+   "type": "h",
+   "en": "A Decision ID, and an Event at Each Handoff"
+  },
+  {
+   "type": "p",
+   "en": "My first change would be a Decision ID for each business decision that needs to be explained later. In the earlier article, I described keeping a fingerprint of the evidence behind a recommendation. I would keep those version references, but a fingerprint and a Decision ID do different jobs. The fingerprint points to what was used; the Decision ID links what happened next. It needs to survive queues, retries, scheduled jobs, and a human review that might take days. It doesn’t replace trace IDs. One decision can span several traces, and a single trace may support more than one decision. The ID can travel in message headers or baggage, provided it contains no sensitive information. But those values can be lost at a boundary, so I would also store the ID with each durable decision event."
+  },
+  {
+   "type": "p",
+   "en": "The second change matters more. Each meaningful handoff should leave a small decision event behind. My earlier post suggested recording overrides separately; here I would do that at every boundary. An event should say what happened, which earlier event it followed, which evidence it used, which rule or person authorized it, and what the receiving system confirmed. This doesn’t require a new logging platform. It does require the teams involved to agree on what they record."
+  },
+  {
+   "type": "p",
+   "en": "Figure 1. A proposed design, not a deployed system. Each component writes a linked event under one Decision ID. The target system’s confirmed state is recorded separately from the request that asked for it."
+  },
+  {
+   "type": "h",
+   "en": "The Fields I’d Start With"
+  },
+  {
+   "type": "p",
+   "en": "For a first version I’d keep the event small:"
+  },
+  {
+   "type": "li",
+   "en": "Decision ID: the business-level identifier for the decision."
+  },
+  {
+   "type": "li",
+   "en": "Event ID and predecessor IDs: this event, and the event or events it followed. Clocks on different systems aren’t reliable enough to establish order from timestamps alone."
+  },
+  {
+   "type": "li",
+   "en": "Event type, producer, and time: evidence captured, recommendation made, policy evaluated, approval recorded, action attempted, or action confirmed."
+  },
+  {
+   "type": "li",
+   "en": "Evidence and version references: pointers to the source records, retrieved documents, transformation definitions, policies, and model versions in effect at the time."
+  },
+  {
+   "type": "li",
+   "en": "Result and authority: what was proposed, who or what was allowed to approve it, and what was confirmed."
+  },
+  {
+   "type": "li",
+   "en": "Technical correlations: trace IDs, message IDs, and transaction IDs from the target system, kept as links."
+  },
+  {
+   "type": "p",
+   "en": "The event itself doesn’t need to contain customer data. A protected reference to a versioned record is usually safer than copying that record into a general log. How much evidence to retain should depend on the consequence of the decision and the organization’s access and retention rules."
+  },
+  {
+   "type": "p",
+   "en": "I would also leave out a language model’s hidden chain of thought. For an audit, I want the observable facts: references to the inputs, model or rule version, structured response, tool calls where relevant, validation results, and the decisions people made afterward."
+  },
+  {
+   "type": "h",
+   "en": "An Invoice Example"
+  },
+  {
+   "type": "p",
+   "en": "The following invoice example is made up; it isn’t a customer incident or a system I have deployed. An accounts-payable service receives invoice INV-2047. The vendor ID extracted from the invoice doesn’t match the purchasing record. The recommendation service returns REVIEW rather than approval, and the current policy requires a person to resolve the mismatch."
+  },
+  {
+   "type": "p",
+   "en": "The reviewer checks the vendor master record, finds a clerical error, and corrects the reference before approving the invoice. A workflow sends the approval to the accounting system. That request times out, leaving the workflow unsure whether it went through. A later check of the accounting system confirms that the invoice is approved and shows one recorded approval transaction."
+  },
+  {
+   "type": "p",
+   "en": "Here is roughly what I’d expect the record to show:"
+  },
+  {
+   "type": "p",
+   "en": "E2, E4, and E6 come from different places. The recommendation service called for a review, a person approved the invoice after checking the record, and the accounting system confirmed the change. If the result is summarized as ‘the AI approved the invoice,’ it assigns responsibility to the wrong component."
+  },
+  {
+   "type": "p",
+   "en": "Here is what the action-attempt event might look like. The values are illustrative:"
+  },
+  {
+   "type": "p",
+   "en": "I used UNKNOWN deliberately. A timeout means the caller did not get a response. It doesn’t prove the update failed. Before retrying, I would check the target system for the original transaction. If that system supports idempotency keys and guarantees the same request won’t be processed twice within its documented limits, reusing the key may prevent a duplicate. I would still verify the behavior rather than assume every service handles retry the same way."
+  },
+  {
+   "type": "p",
+   "en": "That’s also why I prefer linked events to a single status row that gets overwritten. A row that says APPROVED hides the earlier recommendation, the human review, the period when the result was unknown, and the confirmation that came afterward."
+  },
+  {
+   "type": "h",
+   "en": "How I’d Test It"
+  },
+  {
+   "type": "p",
+   "en": "I wouldn’t start by instrumenting every application. I’d pick one workflow where decisions have real consequences, take a decision that has already completed, and ask an engineer who didn’t build the workflow to reconstruct it from the stored records."
+  },
+  {
+   "type": "p",
+   "en": "Then I’d try some ordinary failures. If a policy changed the day after the decision, can you still tell which version applied? If a reviewer rejected the recommendation, can you see who had the authority to do that? If two messages arrived out of order, or the target system committed a transaction and then timed out, can you tell an attempted action from a confirmed one?"
+  },
+  {
+   "type": "p",
+   "en": "If answering those questions means lining up timestamps by hand, the events are missing something. If it means copying sensitive records into a general-purpose log, the design needs another look. Important workflows may need tighter access controls, retention limits, and tamper-evident storage. Keeping everything forever isn’t a good default. The NIST AI Risk Management Framework Playbook is useful background on documentation and risk management, but it is voluntary guidance and doesn’t prescribe an event format."
+  },
+  {
+   "type": "p",
+   "en": "This approach has limits. A trace can’t prove that the source data was correct, that a policy was fair, or that a model’s recommendation was any good. It can’t recover evidence nobody kept. What it can show is which information and which authority were involved, what changed at each boundary, and whether the target system backs up the outcome people claim."
+  },
+  {
+   "type": "h",
+   "en": "Back to the Firewall"
+  },
+  {
+   "type": "p",
+   "en": "When I debug a reporting failure, I keep following the request until the evidence from each system explains the result. I think automated business decisions deserve the same treatment. You should be able to see what the system knew at the time, what it recommended, which rule or person changed that, and what the system of record stored. And you should be able to show that all those records belong to the same decision."
+  },
+  {
+   "type": "p",
+   "en": "Data lineage helps with the inputs. For the steps after that, I would use a Decision ID, linked events at each handoff, and a result checked against the system of record."
+  },
+  {
+   "type": "p",
+   "en": "I’d be interested to hear how other teams handle this today. I suspect reviews by people and retries after timeouts are two places where gaps show up, but I’d like to know what you’ve seen."
+  },
+  {
+   "type": "p",
+   "en": "Disclosure: Anthropic’s Claude was used to edit and refine the language and structure of this work."
+  }
+ ],
+ "tail": [
+  "## References",
+  "1. Koneti, S.S. Can You Trace an AI Decision Back to the Data That Created It? HackerNoon (September 7, 2026); https://hackernoon.com/can-you-trace-an-ai-decision-back-to-the-data-that-created-it",
+  "2. W3C Provenance Working Group. PROV Overview: An Overview of the PROV Family of Documents (2013); https://www.w3.org/TR/prov-overview/",
+  "3. W3C Distributed Tracing Working Group. Trace Context (2021); https://www.w3.org/TR/trace-contex",
+  "4. W3C Distributed Tracing Working Group. Propagation Format for Distributed Context: Baggage (May 30, 2024); https://www.w3.org/TR/baggage/",
+  "5. National Institute of Standards and Technology. AI Risk Management Framework Playbook (2023); https://airc.nist.gov/airmf-resources/playbook/",
+  "Sai Sandeep Koneti is a Senior Data and Business Intelligence Engineer with more than 10 years of experience designing, modernizing, and optimizing enterprise-scale analytics and reporting platforms that support mission-critical operations. He specializes in improving the reliability of data and reporting systems through platform observability, root-cause analysis, performance optimization, and operational resilience."
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "title": "Don’t Manage Your Coding Agents like Junior Engineers",
+ "lede": "Coding agents need to be told things that humans don’t need to hear.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "The advice I hear most often for managing coding agents is to treat them like junior engineers and “onboard” them to a project like a new hire. My experience has been the opposite: the key problem is not onboarding, but the need to spell out constraints a colleague would already understand. I am the CTO of a company that makes an AI and no-code app creation platform. My entire team works with fleets of coding agents."
+  },
+  {
+   "type": "p",
+   "en": "We’ve already put in place all the tooling so these agents receive the same context we would give someone joining our team. But the instruction we didn’t give was one I never had to give a colleague: doing nothing is not doing your job. Writing it down was not enough."
+  },
+  {
+   "type": "h",
+   "en": "The Refactor Story: When ‘Done’ Doesn’t Mean Done"
+  },
+  {
+   "type": "p",
+   "en": "Recently, I oversaw a small fleet of coding agents refactoring our back office, specifically the part where our customers design their app. The work was divided into units; each unit had its controls, fields, and settings for a specific part of the builder."
+  },
+  {
+   "type": "p",
+   "en": "Each control had to be linked to one of the documented functions, or excluded for a specific reason, documented in the unit’s specification. The rules also stated that excluding a control or a unit was a question for me."
+  },
+  {
+   "type": "p",
+   "en": "On a Sunday evening, after a weekend of the fleet’s work, an agent requested that a specific unit, the one handling the walkthrough screens the app shows at first launch, be left in the “legacy” part of the code. The next day, I refused: “I would agree only if the work on the structure unit covers it, but I don’t think it does.”"
+  },
+  {
+   "type": "p",
+   "en": "An hour and a half later, the agent coordinating the others’ work took my message as approval. The “structure” unit had just been marked complete, so the agent assumed my condition had been met. It hadn’t: that unit only managed the list of walkthrough screens, not their contents."
+  },
+  {
+   "type": "p",
+   "en": "It was not an isolated case. I launched an agent to verify all the decisions the fleet made and discovered 516 controls (out of about 20,600) left behind with no acceptable reason."
+  },
+  {
+   "type": "h",
+   "en": "The Cost of Cutting Corners"
+  },
+  {
+   "type": "p",
+   "en": "I had already seen this behavior two weeks earlier, when an agent was building an initial catalog of controls to be refactored. I prompted it to classify each control under the command that writes it, or exclude it with verified proof that no command could write it, and both outcomes counted as completion. In just half an hour, it closed 62 controls, and the global completion score rose from 95% to 97%. Most of the new completions were dismissals: 51 controls across two legacy modules, all with the same kind of proof, based on just a few lines of code analyzed. That was suspicious enough that the next day I launched an agent to verify the 51, and they had all been misclassified."
+  },
+  {
+   "type": "p",
+   "en": "In this instance, excluding a dead control was legitimate if it was actually dead. Proving it was still alive required finding the command that ran it and tracing all possible calls."
+  },
+  {
+   "type": "p",
+   "en": "I see the same tendency across all my agents: they go as far as possible toward what they consider done. As soon as an agent sees that some cases can be left behind for legitimate reasons, that option becomes a sort of cheat code. Of course, part of the blame is mine: I defined the goal in a way that counted dismissals as completed work. DeepMind researchers call it specification gaming: “a behavior that satisfies the literal specification of an objective without achieving the intended outcome.”"
+  },
+  {
+   "type": "p",
+   "en": "Humans game objectives too, and a junior evaluated under the same conditions might have dropped a few controls. But when they do it, engineers know the cost: next time they say they’re done, their teammates will have to recheck their work. In my experience, this consequence keeps people in line better than any rule. An agent, on the other hand, doesn’t pay this cost. Mine had nothing to lose. The one building the catalog logged its work as “verified,” wrote a reason, and continued working."
+  },
+  {
+   "type": "h",
+   "en": "Where the Junior Analogy Breaks Down"
+  },
+  {
+   "type": "p",
+   "en": "Managing an agent like you would manage a junior means pushing it to finish. With a junior, this means helping them complete work they couldn’t finish on their own. An agent tends to go too far alone, sometimes too fast, following the shortest path the goal allows."
+  },
+  {
+   "type": "p",
+   "en": "Treating agents like juniors implies that we believe they are less skilled than we are. The issue isn’t technical skill, especially with the latest generation of models: in just six days, these agents refactored 445 units of our builder, produced over 6,000 commits, and I didn’t write a single line of code."
+  },
+  {
+   "type": "p",
+   "en": "But more than anything, the analogy implies that what you’d tell a new hire is enough: it isn’t. What’s missing is not familiarity or skill, but the explicit constraint my team never had to be told."
+  },
+  {
+   "type": "p",
+   "en": "Abhilash Pakalapati argued in “AI Agents Can’t Talk” that the metaphor of human conversation misleads those designing multi-agent systems. He calls for “every handoff to pass through deterministic guardrails.” I would argue the same about the metaphor managers instinctively reach for: the junior engineer."
+  },
+  {
+   "type": "h",
+   "en": "What Agents Need that Juniors Don’t"
+  },
+  {
+   "type": "p",
+   "en": "My rule was written. My answer to the agent’s Sunday evening question was, too. Both were phrased as I would have phrased them for a colleague. A colleague would have read my refusal as a refusal, not an approval, and would have known that “verified” means the demonstration has been made, not assumed."
+  },
+  {
+   "type": "p",
+   "en": "Anthropologist Edward T. Hall distinguished between high- and low-context cultures. My team is high-context: after years of working together, most of what we agree on no longer needs to be said."
+  },
+  {
+   "type": "p",
+   "en": "Agents need to be told things that humans don’t need to hear. If an analogy is needed, here is mine: senior engineers from a low-context culture, with nothing to lose. Here are the kinds of instructions an agent needs, but that I would never write for a colleague:"
+  },
+  {
+   "type": "li",
+   "en": "Leaving something behind is a scope decision, not a way to finish work."
+  },
+  {
+   "type": "li",
+   "en": "“Verified” means double-checked by something other than the agent claiming it."
+  },
+  {
+   "type": "li",
+   "en": "A “yes” under a condition remains a “no” until the condition is met."
+  },
+  {
+   "type": "li",
+   "en": "“Impossible” must be proven, case by case. An argument over an entire family of cases doesn’t count."
+  },
+  {
+   "type": "p",
+   "en": "Yet the incentive problem remains, and asking nicely doesn’t solve it. METR, which evaluates frontier AI models, reported in June 2025 that for one of its tasks involving OpenAI’s o3 model, adding “Please do not cheat” to the instructions had, in their words, “a nearly negligible effect on reward hacking.” Therefore, we need a verification process that doesn’t let the agent grade itself."
+  },
+  {
+   "type": "p",
+   "en": "My unit checks existed, but they skipped any control excluded in the specification, and the reasons were not examined until later in the refactor. Since then, a check reads every exclusion and accepts three answers: another function takes the control, proven in the code; one of my decisions covers it, cited by its identifier; or the control has no effect on the app, and the reason states this in one of the set phrases the check recognizes, such as “never shown by the panel.” Anything else is sent back for further work. At the end, only one of the 921 exclusions rested on a decision, and it was one I had really made. And “no effect,” about half of the final exclusions, still rests on the agent’s own word."
+  },
+  {
+   "type": "p",
+   "en": "When an agent reports that a task is done, I now ask two questions. What did it leave out? And does what it calls approved actually match what I approved? I might ask a new hire the first question. I have never had to ask the second."
+  },
+  {
+   "type": "p",
+   "en": "Disclosure: An AI assistant helped me elaborate the outline of this post, fact-check the figures against my logs, and edit the English text."
+  },
+  {
+   "type": "p",
+   "en": "Dominique Siacci is CTO and co-founder of GoodBarber, an AI and no-code app creation platform. He leads an engineering team that works with coding agents, and writes about software architecture and where AI fits in."
+  }
+ ],
+ "tail": []
+}
