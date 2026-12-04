@@ -463,7 +463,23 @@
       "date": "2026-12-01T13:34:54",
       "link": "https://cacm.acm.org/blogcacm/dont-manage-your-coding-agents-like-junior-engineers/",
       "section": "Blog@CACM"
+    },
+    {
+      "id": 815218,
+      "pushed_at": "2026-12-04T09:33:18+08:00",
+      "title": "Exposed Ollama Endpoints Rarely Get Patched in Place",
+      "date": "2026-12-03T17:22:59",
+      "link": "https://cacm.acm.org/news/exposed-ollama-endpoints-rarely-get-patched-in-place/",
+      "section": "News"
+    },
+    {
+      "id": 813136,
+      "pushed_at": "2026-12-04T09:33:18+08:00",
+      "title": "Software Gardening in the AI Era",
+      "date": "2026-12-01T12:49:33",
+      "link": "https://cacm.acm.org/blogcacm/software-gardening-in-the-ai-era/",
+      "section": "Blog@CACM"
     }
   ],
-  "last_check": "2026-12-03T06:09:53+08:00"
+  "last_check": "2026-12-04T09:32:49+08:00"
 }

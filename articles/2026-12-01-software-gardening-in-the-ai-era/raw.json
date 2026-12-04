@@ -1,0 +1,241 @@
+{
+ "id": 813136,
+ "date": "2026-12-01T12:49:33",
+ "date_gmt": "2026-12-01T17:49:33",
+ "guid": {
+  "rendered": "https://cacm.acm.org/?p=813136"
+ },
+ "modified": "2026-12-01T12:49:33",
+ "modified_gmt": "2026-12-01T17:49:33",
+ "slug": "software-gardening-in-the-ai-era",
+ "status": "publish",
+ "type": "post",
+ "link": "https://cacm.acm.org/blogcacm/software-gardening-in-the-ai-era/",
+ "title": {
+  "rendered": "Software Gardening in the AI Era"
+ },
+ "content": {
+  "rendered": "\n<p class=\"wp-block-paragraph\">Software gardening is a metaphor that has existed for quite some time.<sup><a href=\"#one\">1</a></sup> Surprisingly, it remains relatively unknown despite its profound relevance to modern software development. I first encountered the term several years ago as an experienced software engineer, and it resonated with me immediately.</p>\n\n\n\n<h3 class=\"wp-block-heading\">What is Software Gardening?</h3>\n\n\n\n<p class=\"wp-block-paragraph\">While exact definitions may vary,<sup><a href=\"#one\">1</a>,<a href=\"#two\">2</a>,<a href=\"three\">3</a></sup> the main idea is based on the following four principles:</p>\n\n\n\n<ol class=\"wp-block-list\">\n<li>Living Systems: Software systems grow, change, and adapt to their environments like living gardens, rather than static traditional engineering outcomes like buildings or bridges.</li>\n\n\n\n<li>Unpredictability: Outcomes in software, much like in gardens, are impossible to predict over long horizons. Components get replaced, die out, get erased by bugs, or are rejected by users.</li>\n\n\n\n<li>Constant Maintenance: Both domains demand continuous care. Weeding, pruning, and watering mirror the daily practice of refactoring, cleaning code smells, and managing technical debt.</li>\n\n\n\n<li>Emotional Attachment: Software gardeners care deeply about their systems, which drives continuous reflection and systemic improvement.</li>\n</ol>\n\n\n\n<h3 class=\"wp-block-heading\">Reflections from the Field</h3>\n\n\n\n<p class=\"wp-block-paragraph\">The culture of mainstream software engineering tends to emphasize rapid development, which often comes at the cost of the overall health of software systems. A well-known example of this is the famous dictum “move fast and break things.”<sup><a href=\"#four\">4</a></sup> Similarly, academic programs often prioritize teaching problem-solving, focusing on functional correctness as the primary success criterion, while they rarely expect students to maintain long-term software artifacts. A comparable trend is evident in the industry, where product managers often prioritize short-term feature delivery over long-term maintenance. As a result, developers tend to focus on immediate outputs rather than carefully managing the entire software ecosystem.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Software gardeners, however, consistently invest in vital underlying practices. Some real-world examples include:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Removing unused code, configuration files, and abandoned database tables.</li>\n\n\n\n<li>Upgrading dependencies, from minor libraries to major frameworks.</li>\n\n\n\n<li>Updating both internal and external documentation.</li>\n\n\n\n<li>Enhancing test suites across unit, integration, end-to-end, and performance levels.</li>\n\n\n\n<li>Auditing security vulnerabilities, managing compliance (e.g., GDPR), and implementing appropriate monitoring tools.</li>\n\n\n\n<li>Refactoring architecture and optimizing CI/CD workflows.</li>\n\n\n\n<li>Staying informed about recent advancements in your field and applying them when relevant.<br></li>\n</ul>\n\n\n\n<p class=\"wp-block-paragraph\">In large-scale systems, any one of these tasks can occupy a developer for extended periods. Yet, they are rarely included in product roadmaps, despite being crucial for maintaining system health.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Software gardeners also tend to hold deeper domain knowledge, resembling Yuval Noah Harari’s observation in <em>Sapiens</em><sup><a href=\"#five\">5</a></sup> that human language evolved around social interest, such as gossip, which helps us remember topics we care about more easily. Because gardeners care about their systems, they are more likely to remember edge cases, past failures, and the rationale behind their designs.&#8221;</p>\n\n\n\n<h3 class=\"wp-block-heading\">Software Gardening Meets AI</h3>\n\n\n\n<p class=\"wp-block-paragraph\">As AI coding agents advance rapidly, a key debate is whether developers will be replaced.<sup><a href=\"#six\">6</a></sup> There is a growing consensus that translating well-defined specifications into code is largely a solved problem. For engineers whose work skews toward transactional mode, such as taking a ticket, coding, and deploying, AI poses a significant disruption.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Software gardening, on the other hand, emphasizes ongoing, proactive maintenance and support, which is rooted in a deep understanding of the system and long-term ownership. While AI can generate code quickly, it lacks the necessary context, intuition, and systemic care required to nurture a software ecosystem effectively.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><br>The Coming Demand for Software Gardeners</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Looking closely at the trajectory of AI code generation, I believe we are approaching a significant turning point in the evolution of software ecosystems. The widespread adoption of AI agents will inevitably lead to an explosion of new code generated at unprecedented speeds. This influx will likely produce vast amounts of poorly maintained codebases filled with technical debt, abandoned components, outdated dependencies, and architectural degradation. In fact, recent studies indicate that this trend is already appearing.<sup><a href=\"#seven\">7</a></sup></p>\n\n\n\n<p class=\"wp-block-paragraph\">Far from eliminating the need for human software professionals, this flood of AI-generated code will actually spike demand for true software gardeners: engineers equipped with deep system intimacy, emotional attachment, and the holistic vision required to garden these expanding software landscapes.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>References</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"one\"></a>1. Venners, B. Programming is Gardening, not Engineering: A Conversation with Andy Hunt and Dave Thomas, Part VII, <em>Artima</em> (April 14, 2003); <a href=\"https://www.artima.com/articles/programming-is-gardening-not-engineering\">https://www.artima.com/articles/programming-is-gardening-not-engineering</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"two\"></a>2. Papapetrou, P. Software Gardening: Yet Another Crappy Analogy or a Reality? <em>Methods and Tools 23, </em>1 (2015); <a href=\"https://www.methodsandtools.com/PDF/mt201502.pdf\">https://www.methodsandtools.com/PDF/mt201502.pdf</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"three\"></a>3. Atwood, J. Tending Your Software Garden, <em>Coding Horror</em> (Nov. 30, 2008); <a href=\"https://blog.codinghorror.com/tending-your-software-garden/\">https://blog.codinghorror.com/tending-your-software-garden/</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"four\"></a>4. Baer, D. Mark Zuckerberg Explains Why Facebook Doesn&#8217;t &#8216;Move Fast And Break Things&#8217; Anymore, <em>Business Insider</em> (May 2, 2014); <a href=\"https://www.businessinsider.com/mark-zuckerberg-on-facebooks-new-motto-2014-5\">https://www.businessinsider.com/mark-zuckerberg-on-facebooks-new-motto-2014-5</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"five\"></a>5. Harari, Y.N. <em>Sapiens: A Brief History of Humankind</em>. Harper. (2015)</p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"six\"></a>6. Kugler, L. The End of the Coder?, <em>Communication</em>s <em>69</em>, 10 (October 2026), pp. 13-15; <a href=\"https://cacm.acm.org/news/the-end-of-the-coder/\">https://cacm.acm.org/news/the-end-of-the-coder/</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"seven\"></a>7. Farrag, S.E. The Productivity-Reliability Paradox: Speciﬁcation-Driven Governance for AI-Augmented Software Development. arXiv:2605.01160 (2026).<br></p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Disclosure</strong>: Generative AI tools were used to edit this post. The author has reviewed the ﬁnal version and takes full responsibility for its content.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Disclaimer</strong>: The views expressed in this post are the author&#8217;s own and do not necessarily reﬂect the position of their employer.</p>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"350\" height=\"350\" src=\"https://cacm.acm.org/wp-content/uploads/2026/07/Gregory-Weintraub.062226.BLOG-350.jpg?w=350\" alt=\"Gregory Weintraub\" class=\"wp-image-809677\" srcset=\"https://cacm.acm.org/wp-content/uploads/2026/07/Gregory-Weintraub.062226.BLOG-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2026/07/Gregory-Weintraub.062226.BLOG-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2026/07/Gregory-Weintraub.062226.BLOG-350.jpg?resize=300,300 300w\" sizes=\"auto, (max-width: 350px) 100vw, 350px\" /></figure>\n\n\n\n<p class=\"wp-block-paragraph\"><br><br><em><strong>Gregory “Grisha” Weintraub </strong>is a Big Data Team Lead at IBM and a Computer Science Ph.D. with over 15 years of industry experience specializing in large-scale cloud data systems.</em></p>\n",
+  "protected": false
+ },
+ "excerpt": {
+  "rendered": "<p>AI-generated code will spike demand for true software gardeners equipped with deep system intimacy, emotional attachment, and the holistic vision required to garden these expanding software landscapes.</p>",
+  "protected": false
+ },
+ "author": 14,
+ "featured_media": 816103,
+ "comment_status": "open",
+ "ping_status": "0",
+ "sticky": false,
+ "template": "",
+ "format": "standard",
+ "meta": {
+  "cacm_featured_image_credit": "",
+  "cacm_show_featured_image_credit": 0,
+  "byline": {
+   "profiles": [
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 20332,
+      "post_id": 809256
+     }
+    }
+   ]
+  },
+  "cacm_mu_open_graph_description": "",
+  "cacm_mu_open_graph_image": 0,
+  "cacm_mu_open_graph_title": "",
+  "cacm_acm_queue_branding_active": 0,
+  "cacm_plugin_open_graph_description": "",
+  "cacm_plugin_open_graph_image": 0,
+  "cacm_plugin_open_graph_title": "",
+  "video_embed_code": "",
+  "display_on_video_page": false,
+  "lede": "<p>Software gardening emphasizes ongoing, proactive maintenance and support rooted in a deep understanding of the system and long-term ownership.</p>",
+  "table_of_contents": "",
+  "cacm_plugin_article_dl_pub_date": "",
+  "cacm_plugin_article_dl_url": "",
+  "cacm_plugin_article_pdf_url": "",
+  "cacm_plugin_article_copyright_text": "<p>&copy; 2026 Copyright held by the owner/author(s).</p>",
+  "related_reading_search_string": "",
+  "related_reading_posts": [],
+  "_jetpack_newsletter_access": "",
+  "_jetpack_dont_email_post_to_subs": false,
+  "_jetpack_newsletter_tier_id": 0,
+  "_jetpack_memberships_contains_paywalled_content": false,
+  "_jetpack_hide_featured_image": false,
+  "_jetpack_featured_image_duplicate_dismissed": 0,
+  "_jetpack_feature_clip_id": 0,
+  "_jetpack_memberships_contains_paid_content": false,
+  "footnotes": "",
+  "jetpack_post_was_ever_published": false
+ },
+ "categories": [
+  20,
+  4,
+  9
+ ],
+ "tags": [],
+ "issue": [],
+ "section": [
+  164
+ ],
+ "content-type": [],
+ "byline": [
+  20332
+ ],
+ "class_list": [
+  "post-813136",
+  "post",
+  "type-post",
+  "status-publish",
+  "format-standard",
+  "has-post-thumbnail",
+  "hentry",
+  "category-artificial-intelligence-machine-learning",
+  "category-computing-profession",
+  "category-software-engineering-and-programming-languages",
+  "section-blogcacm"
+ ],
+ "parsely": {
+  "version": "1.1.0",
+  "canonical_url": "https://acm.org/blogcacm/software-gardening-in-the-ai-era/",
+  "meta": {
+   "@context": "https://schema.org",
+   "@type": "NewsArticle",
+   "headline": "Software Gardening in the AI Era",
+   "url": "http://cacm.acm.org/blogcacm/software-gardening-in-the-ai-era/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://cacm.acm.org/blogcacm/software-gardening-in-the-ai-era/"
+   },
+   "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/120126.BLOG_.Software-Gardening-S.jpg?w=150&h=150&crop=1",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/12/120126.BLOG_.Software-Gardening-S.jpg"
+   },
+   "articleSection": "Artificial Intelligence and Machine Learning",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Gregory Weintraub",
+     "url": "https://cacm.acm.org/author/grisha-weintraub/"
+    }
+   ],
+   "creator": [
+    "Gregory Weintraub"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Communications of the ACM",
+    "logo": ""
+   },
+   "keywords": [],
+   "dateCreated": "2026-12-01T17:49:33Z",
+   "datePublished": "2026-12-01T17:49:33Z",
+   "dateModified": "2026-12-01T17:49:33Z"
+  },
+  "rendered": "<script type=\"application/ld+json\" class=\"wp-parsely-metadata\">{\"@context\":\"https:\\/\\/schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"Software Gardening in the AI Era\",\"url\":\"http:\\/\\/cacm.acm.org\\/blogcacm\\/software-gardening-in-the-ai-era\\/\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http:\\/\\/cacm.acm.org\\/blogcacm\\/software-gardening-in-the-ai-era\\/\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120126.BLOG_.Software-Gardening-S.jpg?w=150&h=150&crop=1\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120126.BLOG_.Software-Gardening-S.jpg\"},\"articleSection\":\"Artificial Intelligence and Machine Learning\",\"author\":[{\"@type\":\"Person\",\"name\":\"Gregory Weintraub\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/grisha-weintraub\\/\"}],\"creator\":[\"Gregory Weintraub\"],\"publisher\":{\"@type\":\"Organization\",\"name\":\"Communications of the ACM\",\"logo\":\"\"},\"keywords\":[],\"dateCreated\":\"2026-12-01T17:49:33Z\",\"datePublished\":\"2026-12-01T17:49:33Z\",\"dateModified\":\"2026-12-01T17:49:33Z\"}</script>",
+  "tracker_url": "https://cdn.parsely.com/keys/acm.org/p.js"
+ },
+ "authors": "Gregory Weintraub",
+ "jetpack_sharing_enabled": true,
+ "jetpack_featured_media_url": "https://cacm.acm.org/wp-content/uploads/2026/12/120126.BLOG_.Software-Gardening-S.jpg",
+ "_links": {
+  "self": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/813136",
+    "targetHints": {
+     "allow": [
+      "GET"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/types/post"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/users/14"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/comments?post=813136"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 13,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/813136/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 816114,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/813136/revisions/816114"
+   }
+  ],
+  "wp:featuredmedia": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media/816103"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media?parent=813136"
+   }
+  ],
+  "wp:term": [
+   {
+    "taxonomy": "category",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/categories?post=813136"
+   },
+   {
+    "taxonomy": "post_tag",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/tags?post=813136"
+   },
+   {
+    "taxonomy": "issue",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/issue?post=813136"
+   },
+   {
+    "taxonomy": "section",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/section?post=813136"
+   },
+   {
+    "taxonomy": "content-type",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/content-type?post=813136"
+   },
+   {
+    "taxonomy": "byline",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/byline?post=813136"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}

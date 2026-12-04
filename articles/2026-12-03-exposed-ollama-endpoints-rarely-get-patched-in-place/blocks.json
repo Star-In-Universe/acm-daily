@@ -1,0 +1,143 @@
+{
+ "title": "Exposed Ollama Endpoints Rarely Get Patched in Place",
+ "lede": "Proxy-based authentication works, but \"nobody does it,\" a researcher said.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "Researchers at Nankai University in Tianjin, China, scanned for exposed Ollama endpoints daily for a year and found they rarely get fixed at the same Internet address. Only 0.43-to-2.90% of the exposed addresses running a version with one of five known flaws reported a fixed version by day’s end. Other counts by SentinelLABS, LeakIX, and Cisco Talos range from about 1,100 to 175,000 exposed Ollama hosts, depending on method and time span."
+  },
+  {
+   "type": "p",
+   "en": "The Nankai team probed port 11434 across the full IPv4 address space from February 14, 2025, to February 13, 2026. They presented their paper at the 2026 ACM Internet Measurement Conference (IMC), held October 12-16 in Karlsruhe, Germany."
+  },
+  {
+   "type": "p",
+   "en": "Ollama is open source software that downloads large language models and runs them on a user’s own hardware. Other programs reach it through a REST API on port 11434. The model’s documentation states, “The local API at http://localhost:11434 does not require authentication.” API keys apply only to Ollama’s own cloud service. Anyone who reaches an exposed endpoint can therefore generate text on the host’s hardware and pull or delete models."
+  },
+  {
+   "type": "p",
+   "en": "Ollama keeps authentication out of the software by design. Ollama co-founder Jeffrey Morgan explained the choice in a GitHub discussion about adding a login. “Given the different auth configurations, we try to keep Ollama focused on serving an http API that can be fronted by a number of proxy servers such as nginx, caddy and more,” he wrote. Valentin Lobstein, a security researcher at the scanning service LeakIX, answered that position in a February 2026 analysis. “The problem isn’t that proxy-based auth doesn’t work. It does. The problem is that nobody does it,” he wrote. Ollama did not respond to requests for comment before publication."
+  },
+  {
+   "type": "h",
+   "en": "Vulnerable Addresses Rarely Change Version"
+  },
+  {
+   "type": "p",
+   "en": "The paper catalogs twenty-one Ollama CVEs, the public identifiers given to disclosed vulnerabilities, and the authors picked five of them, each with the version that fixed it. They left out flaws that affected less than 5% of observed versions, lacked a known fixed version, or were disclosed too late in the measurement year. Among the five are Probllama, a remote code execution flaw fixed in version 0.1.34, and CVE-2025-51471, which leaks authentication tokens to another domain and was fixed in 0.6.8."
+  },
+  {
+   "type": "p",
+   "en": "For each of the five, the team took the addresses that ran an older version at a starting date and checked what they reported on the last day of the study. Between 30% and 65% of them had disappeared, and only 0.43% to 2.90% had moved to a fixed version. Meanwhile, 882 to 1,796 new addresses showed up with versions that were already vulnerable. The share of vulnerable versions fell mainly because old addresses dropped out and newer ones arrived. “Exposed-Ollama remediation is driven mainly by population turnover,” the authors conclude."
+  },
+  {
+   "type": "p",
+   "en": "The single most common version across the year was 0.1.33, a 2024 release that predates the Probllama fix. By October 2026, Ollama’s own releases had reached the 0.40 series."
+  },
+  {
+   "type": "p",
+   "en": "“We cannot trace individual physical hosts through network scanning, so we report data at IP granularity,” said first author Zuyao Xu. “If a physical host changes its IP address, it appears in our data as a separate sample.”"
+  },
+  {
+   "type": "h",
+   "en": "Most Addresses Appear Only Briefly"
+  },
+  {
+   "type": "p",
+   "en": "More than a quarter of all addresses showed up on a single day. On average, 775 addresses joined the exposed set each day while 761 left it, and about one in 10 stayed visible for 90 days or more."
+  },
+  {
+   "type": "p",
+   "en": "According to Xu, reverse DNS records, which map an address back to a host name, place 27.3% of the one-day addresses with hyperscale cloud providers. “So temporary cloud deployments would be a plausible explanation, though I would not claim this is confirmed,” Xu said. The data cannot separate those deployments from dynamic addressing, in which an Internet provider reassigns a customer’s address, he noted."
+  },
+  {
+   "type": "h",
+   "en": "How the Team Measured"
+  },
+  {
+   "type": "p",
+   "en": "Each day, the team used XMap, an open-source scanner built to probe the entire Internet, to find addresses that returned a valid Ollama response. It then sent at most two HTTP requests to each address, one to /api/tags, which lists the installed models, and one to /api/version. The study sent no prompts and downloaded no model weights. Over 362 usable days, it recorded 152,137 distinct addresses, and the number reachable on a given day grew by 53.3%. The authors caution that a version below a fix does not show whether a flaw can be exploited under that endpoint’s runtime configuration."
+  },
+  {
+   "type": "h",
+   "en": "Cloud and Hosting Networks Dominate"
+  },
+  {
+   "type": "p",
+   "en": "Counting each address once for every day it was seen, China accounted for almost three in 10 observations, the U.S. for just over a fifth, and Germany for about 9%."
+  },
+  {
+   "type": "p",
+   "en": "The paper also sorts addresses by autonomous system, the block of Internet addresses a single network operator announces. The largest was Alibaba’s network in Hangzhou, followed by Hetzner, Tencent, and Contabo. The ten largest providers accounted for close to half of all observations. “Upstream-safe defaults and provider-side alerts are likely to be more effective than host-by-host remediation,” the authors say."
+  },
+  {
+   "type": "p",
+   "en": "“Providers could identify publicly accessible Ollama APIs within their infrastructure using our methodology and notify affected tenants,” Xu said."
+  },
+  {
+   "type": "p",
+   "en": "Hetzner Online, a German hosting company, forwards reports about vulnerable servers and open ports from Germany’s Federal Office for Information Security (BSI), the country’s federal cybersecurity agency, to the customers concerned. “Ultimately, the customer is responsible,” said Christian Fitz of Hetzner Online’s support team, in statements translated from German. Hetzner blocks an address only when the server poses an active threat, such as an attack or spam, and the customer ignores a report, Fitz explained."
+  },
+  {
+   "type": "p",
+   "en": "The Nankai team did not notify operators or providers. “This exposure risk was already publicly known and documented,” Xu said, pointing to a June 2024 report by Wiz Research on the Probllama flaw. Neither CERT-Bund, the BSI’s computer emergency response team, nor the Shadowserver Foundation, which sends free daily scan reports to network operators, responded to requests for comment."
+  },
+  {
+   "type": "h",
+   "en": "Other Scans Show a Similar Surface"
+  },
+  {
+   "type": "p",
+   "en": "Working with Censys, a company that maps Internet-facing hosts, SentinelLABS researchers Gabriel Bernadett-Shapiro and Silas Cutler counted 175,000 Ollama hosts across 130 countries over 293 days of scanning. Their data give home connections more weight than the Nankai study does. By network type, fixed-line telecom networks, including consumer Internet providers, held 56% of hosts. “The residential nature of much of the infrastructure complicates traditional governance and requires new approaches that distinguish between managed cloud deployments and distributed edge infrastructure,” Bernadett-Shapiro and Cutler wrote in their report."
+  },
+  {
+   "type": "p",
+   "en": "LeakIX counted 12,269 exposed Ollama instances in February 2026, including 1,004 at Hetzner and roughly 1,000 running vulnerable versions."
+  },
+  {
+   "type": "p",
+   "en": "Giannis Tziakouris and Elio Biasiotto of Cisco Talos, Cisco’s threat intelligence group, reported in September 2025 on a search of the Shodan database of Internet-connected devices. They found more than 1,100 exposed Ollama servers, about a fifth of them with models loaded that anyone could use. The counts differ in part by method. Talos queried the Shodan index, LeakIX ran its own scans, and SentinelLABS added up hosts seen over 293 days."
+  },
+  {
+   "type": "p",
+   "en": "The Nankai scan covers only IPv4 addresses on port 11434, so the counts are not directly comparable. In a September 2025 snapshot, Censys found more than a quarter of Ollama instances on other ports."
+  },
+  {
+   "type": "p",
+   "en": "GreyNoise, which runs honeypots, decoy servers that record incoming attacks, logged 91,403 attack sessions against its Ollama decoys between October 2025 and January 2026. One campaign abused the model download function by pointing it at model registries the attackers controlled. GreyNoise said it was probably the work of security researchers or bug bounty hunters."
+  },
+  {
+   "type": "h",
+   "en": "Upgrades Don’t Add Authentication"
+  },
+  {
+   "type": "p",
+   "en": "In the versions the team examined, upgrading does not add authentication. “The Ollama versions we examined do not enforce authentication on the local API, which is designed for local use,” Xu said. “So newer releases alone would not remove unauthenticated exposure, and our data also suggest this.”"
+  },
+  {
+   "type": "p",
+   "en": "Cyera Research rated CVE-2026-7482, a flaw it disclosed in May 2026 and calls Bleeding Llama, 9.1 on the 10-point CVSS severity scale. Three API calls without credentials let an attacker upload a manipulated model file, make Ollama read memory beyond it, and send the result to a server the attacker controls. Cyera put the number of Ollama servers exposed on the public Internet at about 300,000, more than any of the scans above."
+  },
+  {
+   "type": "p",
+   "en": "Reachability depends on how Ollama is installed. The host installer binds the service to 127.0.0.1, the loopback address that only the machine itself can reach. The official Docker recipe, -p 11434:11434, publishes the port on 0.0.0.0, which means every network interface of the host. Tutorials tell users to set the environment variable OLLAMA_HOST to 0.0.0.0 for remote access. On Linux hosts protected by the ufw firewall, Docker’s documentation warns that traffic to published container ports is “routed before the firewall rules can be applied, effectively ignoring your firewall configuration.”"
+  },
+  {
+   "type": "p",
+   "en": "The paper’s authors expect similar risks in vLLM, LocalAI, and Text Generation Inference, other tools that serve language models over HTTP and reach users through similar container images, quick-start commands, and cloud templates. Providers that ship Ollama templates “could offer templates and firewall defaults that restrict access to trusted users,” according to Xu."
+  },
+  {
+   "type": "p",
+   "en": "Tencent Cloud warned customers in a notice dated February 27, 2025, that Ollama’s default configuration does not enforce authentication, and advised closing port 11434 to the public Internet."
+  },
+  {
+   "type": "p",
+   "en": "“A one-time notification campaign targeting the currently observed population would provide only limited coverage over time,” the authors wrote, given the rapid turnover of exposed instances and potential changes in the operators behind them."
+  },
+  {
+   "type": "p",
+   "en": "Thomas Joos is a freelance technology writer based in Bad Wimpfen, Germany."
+  }
+ ],
+ "tail": []
+}

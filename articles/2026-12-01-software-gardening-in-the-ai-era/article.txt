@@ -1,0 +1,25 @@
+[1] (P) Software gardening is a metaphor that has existed for quite some time. Surprisingly, it remains relatively unknown despite its profound relevance to modern software development. I first encountered the term several years ago as an experienced software engineer, and it resonated with me immediately.
+[2] (H) What is Software Gardening?
+[3] (P) While exact definitions may vary, the main idea is based on the following four principles:
+[4] (L) Living Systems: Software systems grow, change, and adapt to their environments like living gardens, rather than static traditional engineering outcomes like buildings or bridges.
+[5] (L) Unpredictability: Outcomes in software, much like in gardens, are impossible to predict over long horizons. Components get replaced, die out, get erased by bugs, or are rejected by users.
+[6] (L) Constant Maintenance: Both domains demand continuous care. Weeding, pruning, and watering mirror the daily practice of refactoring, cleaning code smells, and managing technical debt.
+[7] (L) Emotional Attachment: Software gardeners care deeply about their systems, which drives continuous reflection and systemic improvement.
+[8] (H) Reflections from the Field
+[9] (P) The culture of mainstream software engineering tends to emphasize rapid development, which often comes at the cost of the overall health of software systems. A well-known example of this is the famous dictum “move fast and break things.” Similarly, academic programs often prioritize teaching problem-solving, focusing on functional correctness as the primary success criterion, while they rarely expect students to maintain long-term software artifacts. A comparable trend is evident in the industry, where product managers often prioritize short-term feature delivery over long-term maintenance. As a result, developers tend to focus on immediate outputs rather than carefully managing the entire software ecosystem.
+[10] (P) Software gardeners, however, consistently invest in vital underlying practices. Some real-world examples include:
+[11] (L) Removing unused code, configuration files, and abandoned database tables.
+[12] (L) Upgrading dependencies, from minor libraries to major frameworks.
+[13] (L) Updating both internal and external documentation.
+[14] (L) Enhancing test suites across unit, integration, end-to-end, and performance levels.
+[15] (L) Auditing security vulnerabilities, managing compliance (e.g., GDPR), and implementing appropriate monitoring tools.
+[16] (L) Refactoring architecture and optimizing CI/CD workflows.
+[17] (L) Staying informed about recent advancements in your field and applying them when relevant.
+[18] (P) In large-scale systems, any one of these tasks can occupy a developer for extended periods. Yet, they are rarely included in product roadmaps, despite being crucial for maintaining system health.
+[19] (P) Software gardeners also tend to hold deeper domain knowledge, resembling Yuval Noah Harari’s observation in Sapiens that human language evolved around social interest, such as gossip, which helps us remember topics we care about more easily. Because gardeners care about their systems, they are more likely to remember edge cases, past failures, and the rationale behind their designs.”
+[20] (H) Software Gardening Meets AI
+[21] (P) As AI coding agents advance rapidly, a key debate is whether developers will be replaced. There is a growing consensus that translating well-defined specifications into code is largely a solved problem. For engineers whose work skews toward transactional mode, such as taking a ticket, coding, and deploying, AI poses a significant disruption.
+[22] (P) Software gardening, on the other hand, emphasizes ongoing, proactive maintenance and support, which is rooted in a deep understanding of the system and long-term ownership. While AI can generate code quickly, it lacks the necessary context, intuition, and systemic care required to nurture a software ecosystem effectively.
+[23] (H) The Coming Demand for Software Gardeners
+[24] (P) Looking closely at the trajectory of AI code generation, I believe we are approaching a significant turning point in the evolution of software ecosystems. The widespread adoption of AI agents will inevitably lead to an explosion of new code generated at unprecedented speeds. This influx will likely produce vast amounts of poorly maintained codebases filled with technical debt, abandoned components, outdated dependencies, and architectural degradation. In fact, recent studies indicate that this trend is already appearing.
+[25] (P) Far from eliminating the need for human software professionals, this flood of AI-generated code will actually spike demand for true software gardeners: engineers equipped with deep system intimacy, emotional attachment, and the holistic vision required to garden these expanding software landscapes.

@@ -1,0 +1,119 @@
+{
+ "title": "Software Gardening in the AI Era",
+ "lede": "Software gardening emphasizes ongoing, proactive maintenance and support rooted in a deep understanding of the system and long-term ownership.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "Software gardening is a metaphor that has existed for quite some time. Surprisingly, it remains relatively unknown despite its profound relevance to modern software development. I first encountered the term several years ago as an experienced software engineer, and it resonated with me immediately."
+  },
+  {
+   "type": "h",
+   "en": "What is Software Gardening?"
+  },
+  {
+   "type": "p",
+   "en": "While exact definitions may vary, the main idea is based on the following four principles:"
+  },
+  {
+   "type": "li",
+   "en": "Living Systems: Software systems grow, change, and adapt to their environments like living gardens, rather than static traditional engineering outcomes like buildings or bridges."
+  },
+  {
+   "type": "li",
+   "en": "Unpredictability: Outcomes in software, much like in gardens, are impossible to predict over long horizons. Components get replaced, die out, get erased by bugs, or are rejected by users."
+  },
+  {
+   "type": "li",
+   "en": "Constant Maintenance: Both domains demand continuous care. Weeding, pruning, and watering mirror the daily practice of refactoring, cleaning code smells, and managing technical debt."
+  },
+  {
+   "type": "li",
+   "en": "Emotional Attachment: Software gardeners care deeply about their systems, which drives continuous reflection and systemic improvement."
+  },
+  {
+   "type": "h",
+   "en": "Reflections from the Field"
+  },
+  {
+   "type": "p",
+   "en": "The culture of mainstream software engineering tends to emphasize rapid development, which often comes at the cost of the overall health of software systems. A well-known example of this is the famous dictum “move fast and break things.” Similarly, academic programs often prioritize teaching problem-solving, focusing on functional correctness as the primary success criterion, while they rarely expect students to maintain long-term software artifacts. A comparable trend is evident in the industry, where product managers often prioritize short-term feature delivery over long-term maintenance. As a result, developers tend to focus on immediate outputs rather than carefully managing the entire software ecosystem."
+  },
+  {
+   "type": "p",
+   "en": "Software gardeners, however, consistently invest in vital underlying practices. Some real-world examples include:"
+  },
+  {
+   "type": "li",
+   "en": "Removing unused code, configuration files, and abandoned database tables."
+  },
+  {
+   "type": "li",
+   "en": "Upgrading dependencies, from minor libraries to major frameworks."
+  },
+  {
+   "type": "li",
+   "en": "Updating both internal and external documentation."
+  },
+  {
+   "type": "li",
+   "en": "Enhancing test suites across unit, integration, end-to-end, and performance levels."
+  },
+  {
+   "type": "li",
+   "en": "Auditing security vulnerabilities, managing compliance (e.g., GDPR), and implementing appropriate monitoring tools."
+  },
+  {
+   "type": "li",
+   "en": "Refactoring architecture and optimizing CI/CD workflows."
+  },
+  {
+   "type": "li",
+   "en": "Staying informed about recent advancements in your field and applying them when relevant."
+  },
+  {
+   "type": "p",
+   "en": "In large-scale systems, any one of these tasks can occupy a developer for extended periods. Yet, they are rarely included in product roadmaps, despite being crucial for maintaining system health."
+  },
+  {
+   "type": "p",
+   "en": "Software gardeners also tend to hold deeper domain knowledge, resembling Yuval Noah Harari’s observation in Sapiens that human language evolved around social interest, such as gossip, which helps us remember topics we care about more easily. Because gardeners care about their systems, they are more likely to remember edge cases, past failures, and the rationale behind their designs.”"
+  },
+  {
+   "type": "h",
+   "en": "Software Gardening Meets AI"
+  },
+  {
+   "type": "p",
+   "en": "As AI coding agents advance rapidly, a key debate is whether developers will be replaced. There is a growing consensus that translating well-defined specifications into code is largely a solved problem. For engineers whose work skews toward transactional mode, such as taking a ticket, coding, and deploying, AI poses a significant disruption."
+  },
+  {
+   "type": "p",
+   "en": "Software gardening, on the other hand, emphasizes ongoing, proactive maintenance and support, which is rooted in a deep understanding of the system and long-term ownership. While AI can generate code quickly, it lacks the necessary context, intuition, and systemic care required to nurture a software ecosystem effectively."
+  },
+  {
+   "type": "h",
+   "en": "The Coming Demand for Software Gardeners"
+  },
+  {
+   "type": "p",
+   "en": "Looking closely at the trajectory of AI code generation, I believe we are approaching a significant turning point in the evolution of software ecosystems. The widespread adoption of AI agents will inevitably lead to an explosion of new code generated at unprecedented speeds. This influx will likely produce vast amounts of poorly maintained codebases filled with technical debt, abandoned components, outdated dependencies, and architectural degradation. In fact, recent studies indicate that this trend is already appearing."
+  },
+  {
+   "type": "p",
+   "en": "Far from eliminating the need for human software professionals, this flood of AI-generated code will actually spike demand for true software gardeners: engineers equipped with deep system intimacy, emotional attachment, and the holistic vision required to garden these expanding software landscapes."
+  }
+ ],
+ "tail": [
+  "References",
+  "1. Venners, B. Programming is Gardening, not Engineering: A Conversation with Andy Hunt and Dave Thomas, Part VII, Artima (April 14, 2003); https://www.artima.com/articles/programming-is-gardening-not-engineering",
+  "2. Papapetrou, P. Software Gardening: Yet Another Crappy Analogy or a Reality? Methods and Tools 23, 1 (2015); https://www.methodsandtools.com/PDF/mt201502.pdf",
+  "3. Atwood, J. Tending Your Software Garden, Coding Horror (Nov. 30, 2008); https://blog.codinghorror.com/tending-your-software-garden/",
+  "4. Baer, D. Mark Zuckerberg Explains Why Facebook Doesn’t ‘Move Fast And Break Things’ Anymore, Business Insider (May 2, 2014); https://www.businessinsider.com/mark-zuckerberg-on-facebooks-new-motto-2014-5",
+  "5. Harari, Y.N. Sapiens: A Brief History of Humankind. Harper. (2015)",
+  "6. Kugler, L. The End of the Coder?, Communications 69, 10 (October 2026), pp. 13-15; https://cacm.acm.org/news/the-end-of-the-coder/",
+  "7. Farrag, S.E. The Productivity-Reliability Paradox: Speciﬁcation-Driven Governance for AI-Augmented Software Development. arXiv:2605.01160 (2026).",
+  "Disclosure: Generative AI tools were used to edit this post. The author has reviewed the ﬁnal version and takes full responsibility for its content.",
+  "Disclaimer: The views expressed in this post are the author’s own and do not necessarily reﬂect the position of their employer.",
+  "Gregory “Grisha” Weintraub is a Big Data Team Lead at IBM and a Computer Science Ph.D. with over 15 years of industry experience specializing in large-scale cloud data systems."
+ ]
+}
