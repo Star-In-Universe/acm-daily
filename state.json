@@ -479,7 +479,31 @@
       "date": "2026-12-01T12:49:33",
       "link": "https://cacm.acm.org/blogcacm/software-gardening-in-the-ai-era/",
       "section": "Blog@CACM"
+    },
+    {
+      "id": 815203,
+      "pushed_at": "2026-12-05T16:33:54+08:00",
+      "title": "From AI Policies to Runtime Enforcement: Why Consent Must Become Verifiable",
+      "date": "2026-12-04T17:04:47",
+      "link": "https://cacm.acm.org/blogcacm/from-ai-policies-to-runtime-enforcement-why-consent-must-become-verifiable/",
+      "section": "Blog@CACM"
+    },
+    {
+      "id": 815124,
+      "pushed_at": "2026-12-05T16:33:54+08:00",
+      "title": "Beyond Bigger Servers",
+      "date": "2026-12-04T16:03:06",
+      "link": "https://cacm.acm.org/blogcacm/beyond-bigger-servers/",
+      "section": "Blog@CACM"
+    },
+    {
+      "id": 815111,
+      "pushed_at": "2026-12-05T16:33:54+08:00",
+      "title": "Anthropic Report Details AI Misuse Cases That Could Support Biological Weapons Development",
+      "date": "2026-12-04T14:09:03",
+      "link": "https://cacm.acm.org/news/anthropic-report-details-ai-misuse-cases-that-could-support-biological-weapons-development/",
+      "section": "News"
     }
   ],
-  "last_check": "2026-12-04T09:32:49+08:00"
+  "last_check": "2026-12-05T16:33:12+08:00"
 }

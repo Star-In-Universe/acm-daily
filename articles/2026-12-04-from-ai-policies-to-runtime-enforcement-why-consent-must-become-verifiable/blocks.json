@@ -1,0 +1,59 @@
+{
+ "title": "From AI Policies to Runtime Enforcement: Why Consent Must Become Verifiable",
+ "lede": "Policies are written for people. The systems they govern are software, and software doesn’t read.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "Most organizations building AI systems have policies on which data those systems may access, which actions need approval, and what an agent is allowed to do. Legal has read them, security has signed off, and they’ve been through a few rounds of internal approval. Then the software goes to production and the documents stay behind. This matters more now that AI systems do things instead of only answering questions. An application that calls a model may pull customer records, call external services, change business data or set off actions in several other systems. What the request carries is credentials, prompts, and whatever data the developer attached. The policy usually isn’t in there. So whether the rules were followed gets answered later, from logs, internal reviews, and audits. Sometimes that’s enough. Sometimes the consequences are already out in the world and all that’s left is reconstructing what happened."
+  },
+  {
+   "type": "p",
+   "en": "I’ve spent the last year on QODIQA, an open-source project that tries to deal with this. I’m the founder, so I have an obvious interest, and I’d ask you to judge the arguments apart from the product. Policies are written for people. The systems they govern are software, and software doesn’t read. A developer with a deadline overlooks a requirement. Someone who never opened the documentation adds an integration. An agent combines several tools in a way nobody anticipated. In most cases nobody is breaking a rule on purpose; the rule just never became part of the workflow. The usual fix is more training, more reviews, stricter audits. They have value and we need them. They also mostly look at what already happened, and they do little to stop an application from running an action that should never have been allowed. If you ask people to comply, you depend on them remembering the rule and reading it the way its author meant it. If compliance is part of execution, the software checks before the action happens."
+  },
+  {
+   "type": "p",
+   "en": "None of this is a new idea. Open Policy Agent lets organizations define authorization rules and evaluate them where decisions are made. Guardrails filter inputs and outputs, and cloud providers tie AI services to access controls and activity logging. What I find underdeveloped, for consent in particular, is permission as a portable object that a third party can verify independently, without trusting the operator or the model, and that leaves evidence somebody can examine afterwards. QODIQA is a gateway between applications, enterprise systems, and the AI providers, agents, or models behind them. Rather than storing consent as a database value or leaving it as text inside a prompt, it treats authorization as something that can be checked and enforced while the request runs. A few engineering decisions define it."
+  },
+  {
+   "type": "p",
+   "en": "Consent is a digitally signed artifact, using Ed25519. Anyone with the public key can verify it without relying on the database that stores it. A record marked “permitted” can be edited by anyone with enough write access; with a signature, any change to the signed content can be detected."
+  },
+  {
+   "type": "p",
+   "en": "The enforcement decision is deterministic. The same request under the same consent conditions gets the same decision, and no AI model takes part in deciding whether authorization exists. A model can interpret language, classify information, or surface relevant context, but I don’t want it to be the final authority on whether a permission is valid. The system fails closed. If the component that holds anti-replay state becomes unavailable, execution stops. That costs some availability. Letting requests through when the system can’t tell whether they’re valid would defeat the purpose of having it. Last, every decision goes into a hash-chained audit log, backed by a transparency ledger designed so that attempts to rewrite history can be detected. I care less about collecting more logs than about someone who never operated the system being able to make use of the evidence."
+  },
+  {
+   "type": "p",
+   "en": "Building all this taught me a few things I hadn’t planned on learning."
+  },
+  {
+   "type": "p",
+   "en": "An audit found a permissive row-level security rule that had undermined tenant isolation. Each rule looked correct on its own. The problem only showed when we looked at how they interacted. The application seemed to work and the tests passed, and the explanation is a bit embarrassing: the tests ran under the application’s own database role, which could only see the data it was allowed to access. We were checking isolation from inside the component whose isolation we needed to establish. A test with the same privileges as the thing it tests can confirm what that component believes about its own access, and no more than that. We fixed the rule and moved the tests to an independent database role with broader visibility. Then there were the numbers. At one point my notes held three different denominators for the same detection rate, and a headline figure from an earlier version had gone stale after the reference dataset changed. I had calculated everything by hand, on different days, under different assumptions. We now have a single canonical measurement script that produces every reported figure from the same reference dataset with the same method. If a result can’t be reproduced independently, we treat it as unreliable until someone explains the discrepancy."
+  },
+  {
+   "type": "p",
+   "en": "The one that bothered me most came later. A draft report generated by our own tooling cited an evidence reference that had never been produced. A human reviewer caught it before it went out. Since then, evidence has to exist before a claim is made, and a person reads every report before it counts as final. It adds a step. I’d still rather publish less. There’s a real limit to all of this, and it’s language. Consent agreements are usually written in natural language, which is flexible and imprecise. An agreement may prohibit moving customer data outside a region, while an application request describes the same data with different words, and a strict text comparison can miss the connection. We handle it with a semantic layer: reference expressions and embedding similarity against defined thresholds."
+  },
+  {
+   "type": "p",
+   "en": "That layer is probabilistic. It runs next to the deterministic core and doesn’t replace its guarantees. Similarity isn’t proof, and a confidence score isn’t authorization. Putting a probabilistic assessment inside a larger system doesn’t make it deterministic, and anyone building AI infrastructure should keep the different levels of assurance visible in the architecture, the documentation and the evidence."
+  },
+  {
+   "type": "p",
+   "en": "Determinism has a cost, too. A system can only enforce what it can define precisely, and some situations will always need someone to interpret context, resolve ambiguity, or make a human call. We drew that line explicitly instead of claiming every case can be automated. On that last point, the EU AI Act puts growing weight on traceability, documentation, risk management, and accountability. Runtime enforcement and independently verifiable records can help show how a particular decision was handled. They don’t make a system compliant by themselves, but they give the technical side something firmer to stand on."
+  },
+  {
+   "type": "p",
+   "en": "If you’re building AI infrastructure, my advice is fairly plain. Put real controls in the execution path rather than relying on documents and after-the-fact reviews. Keep deterministic guarantees apart from probabilistic assessments. Make evidence checkable by others, so an organization doesn’t have to rely wholly on the word of whoever runs the system. And have your system tested with methods you didn’t design. Internal tests are necessary, but assumptions become invisible to the people who built the thing, and some of our most useful improvements came from outside scrutiny."
+  },
+  {
+   "type": "p",
+   "en": "I don’t think every AI interaction needs another layer of authorization, or that every policy should turn into an executable protocol. Badly designed enforcement adds friction, blocks legitimate work, and can give a false sense of security. What I haven’t settled is where enforcement at the execution layer stops being worth the cost. When should a policy become a protocol, and when does enforcing it at runtime turn unnecessary or even counterproductive? If you work on AI infrastructure, security, or runtime enforcement, I’d like to hear where you draw that line."
+  },
+  {
+   "type": "p",
+   "en": "Romanian entrepreneur Bogdan Dutescu spent the last nineteen years involved in international business. About two years ago, his attention shifted to AI infrastructure and software architecture, and to how AI systems are governed and secured while they run. He founded QODIQA, an open-source project on deterministic runtime enforcement, verifiable consent, and cryptographic evidence for AI systems."
+  }
+ ],
+ "tail": []
+}
