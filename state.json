@@ -503,7 +503,23 @@
       "date": "2026-12-04T14:09:03",
       "link": "https://cacm.acm.org/news/anthropic-report-details-ai-misuse-cases-that-could-support-biological-weapons-development/",
       "section": "News"
+    },
+    {
+      "id": 815225,
+      "pushed_at": "2026-12-08T19:24:19+08:00",
+      "title": "AI Governance Is Reshaping IT Careers",
+      "date": "2026-12-07T14:22:25",
+      "link": "https://cacm.acm.org/careers/ai-governance-is-reshaping-it-careers/",
+      "section": "News"
+    },
+    {
+      "id": 815213,
+      "pushed_at": "2026-12-08T19:24:19+08:00",
+      "title": "The Security Eval Passed. The Agent Still Got Out",
+      "date": "2026-12-07T14:02:00",
+      "link": "https://cacm.acm.org/blogcacm/the-security-eval-passed-the-agent-still-got-out/",
+      "section": "Blog@CACM"
     }
   ],
-  "last_check": "2026-12-07T17:07:21+08:00"
+  "last_check": "2026-12-08T19:23:50+08:00"
 }

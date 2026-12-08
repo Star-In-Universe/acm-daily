@@ -1,0 +1,241 @@
+{
+ "id": 815225,
+ "date": "2026-12-07T14:22:25",
+ "date_gmt": "2026-12-07T19:22:25",
+ "guid": {
+  "rendered": "https://cacm.acm.org/?p=815225"
+ },
+ "modified": "2026-12-07T14:22:25",
+ "modified_gmt": "2026-12-07T19:22:25",
+ "slug": "ai-governance-is-reshaping-it-careers",
+ "status": "publish",
+ "type": "post",
+ "link": "https://cacm.acm.org/careers/ai-governance-is-reshaping-it-careers/",
+ "title": {
+  "rendered": "AI Governance Is Reshaping IT Careers"
+ },
+ "content": {
+  "rendered": "\n<p class=\"wp-block-paragraph\">AI is moving into enterprises so quickly that putting guardrails in place sometimes gets pushed to the back burner. Even as daily AI use has quadrupled over the past year, according to Dice, the IT job site, fewer than half of employers have formal AI policies around governance.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“Speed without guardrails creates advantage for some, anxiety for others,&#8221; the site noted.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Savvy organizations have recognized a disconnect between the use of AI and its governance, said James Stanger, chief technology evangelist at IT certification organization CompTIA. “They all will say, ‘Yeah, we have a governance function’, but a lot of the workers—the IT workers, the cybersecurity workers—often don&#8217;t see any evidence of governance going on,’” Stanger said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">As AI technology matures and becomes increasingly embedded inside organizations, governance roles will be required, said Paul Farnsworth, president of Dice. Currently, he said, “There’s a little bit of ‘chicken and egg’ because you need to have some of that technology deployed first; then [comes] the understanding of how to manage it.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">The chicken, it seems, has come home to roost. Governance is becoming more of a priority.</p>\n\n\n\n<p class=\"wp-block-paragraph\">At the enterprise level, leaders are realizing that AI governance is very important, Stanger said. “Because if you leave it as just a data governance thing, then you&#8217;re always going to have these have people see it from a data perspective; almost a database perspective,&#8221; he said. &#8220;That can get a little too granular and a little too . . . tunnel-visioned.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">There are also the platform and use case positions to consider, he said. “That&#8217;s why you can see very large organizations thinking that there&#8217;s good cause for an AI governance manager kind of role.” It could be called something else, but the function is the same, Stanger said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The AI governance role should cover taking an architectural and usage-based approach to figuring out what policies are needed. That requires talking to data people and cybersecurity people to glean what kinds of regional directives should be crafted. “That person can become very critical in keeping the organization away from a world of hurt in terms of policy violations and things,&#8221; Stanger said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Governance hiring is outpacing overall tech hiring, Dice reports. Postings across governance titles grew 40% year over year, compared with 14% for tech. AI-specific roles are taking a larger share; they represent 16% of governance postings in 2026, up from 8% in 2025 and 5% in 2024, Dice said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">News about OpenAI models attacking AI company Hugging Face is prompting organizations to create roles focused on governance within infrastructure as they build foundational models, Farnsworth said. With AI tools rapidly being used by workers, those roles fall within the context of information security, procurement, and compliance, he said, especially among highly regulated industries.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Agentic AI is the other area where new job titles are likely in cases where an agent takes over the role of a human, Farnsworth said. “We may end up with a brand new role of agentic governance looking at what the bounds of the agents are and making sure that they are staying within the guardrails that the business wants,” he said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">There needs to be governance around the frameworks in which agents are being tested, meaning the infrastructure IT uses to test agents in a sandbox, Farnsworth said. This is where companies have had issues, he added, because agents sometimes find ways around their sandboxes. There needs to be a better testing discipline to ensure the desired behavior matches the actual behavior of the of the tools, he said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">New AI governance jobs will be “a mixture of infrastructure governance, managing, and understanding the constraints of the sandboxes, and then testing governance around making sure there&#8217;s depth,” Farnsworth said. The main responsibilities will be ensuring the access agents are given is as limited access as possible, he added.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Dice has seen the emergence of 11 AI governance job titles<strong>:</strong></p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>AI Compliance Managers</li>\n\n\n\n<li>AI Governance Advisors</li>\n\n\n\n<li>AI Governance Analysts</li>\n\n\n\n<li>AI Governance Architects</li>\n\n\n\n<li>AI Governance Cybersecurity Consultants</li>\n\n\n\n<li>AI Governance Engineers</li>\n\n\n\n<li>AI Governance Leads</li>\n\n\n\n<li>AI Governance Managers</li>\n\n\n\n<li>AI Governance Program Managers</li>\n\n\n\n<li>AI Governance Specialists</li>\n\n\n\n<li>Directors of AI Governance</li>\n</ul>\n\n\n\n<p class=\"wp-block-paragraph\">As a financial institution, Bread Financial takes a governance-first approach to AI, said Allegra Driscoll, CTO. “Governance, risk management, security, privacy, and human accountability are built into how AI tools and use cases are evaluated, designed, and scaled,” she said. “They are not added at the end of the process.”&nbsp;</p>\n\n\n\n<p class=\"wp-block-paragraph\">Strengthening its governance approach requires a combination of new and expanded responsibilities and roles across existing teams, Driscoll said. “Our goal is to establish clear enterprise guardrails while keeping people accountable for the decisions and outcomes associated with AI,&#8221; she said. &nbsp;</p>\n\n\n\n<p class=\"wp-block-paragraph\">The company’s approach combines dedicated AI expertise with enterprise-wide accountability. “We have established specialized roles across data, governance, compliance, risk advisory, engineering, and operations,&#8221; Driscoll said. “These positions add specialized AI expertise while complementing the responsibilities embedded across technology, risk, legal, compliance, and the business, and that helps us scale AI responsibly while maintaining appropriate oversight and controls.” &nbsp;</p>\n\n\n\n<p class=\"wp-block-paragraph\">New positions Bread has created include AI Platform Engineer, AI Operations, Agentic AI Software Engineer, and Enterprise Architect, Agentic AI.</p>\n\n\n\n<p class=\"wp-block-paragraph\">AI governance is becoming a broader job family, not just a single role, echoed Farnsworth. “We&#8217;re seeing growth across managers, engineers, leads, architects, directors, program managers, analysts, and specialists,&#8221; he said. “AI Governance Manager, for example, grew from 28 postings in 2024 to 278 in 2026, while AI Governance Engineer grew from 21 postings in 2025 to 135 in 2026.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">For organizations in regulated industries, analysts said governance must be designed into AI from the beginning. “Bring legal, risk, compliance, security, and business teams into the process as co-creators, not reviewers at the end,&#8221; Driscoll said. “Establish clear expectations for data quality, access, monitoring, auditability, and human oversight, then adapt those controls as the technology and regulatory environment evolve.”&nbsp;</p>\n\n\n\n<p class=\"wp-block-paragraph\">Legacy organizations that are building a separate AI organization tend to hire&nbsp;new external staff. But in many cases, like Bread Financial, companies are segueing employees into new AI governance roles.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Stanger said he’s seeing AI governance roles not necessarily being created, but rather expanded from other roles. For example, an AI governance manager might have been a compliance or risk manager, depending on the size of the organization, he said. A newly created AI governance manager role will be the person who “designs and implements and oversees the policies that ensure that AI systems are maintained well, but also used properly,” he said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">In instances where enterprises move employees into new governance roles, Driscoll advises that they invest in people at the same pace as the technology.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“Strong governance requires employees who understand both the capabilities and limitations of AI, know when human judgment is required, and remain accountable for the outcome,&#8221; she said. “Good governance is not the opposite of innovation. It is what allows organizations to scale innovation with greater confidence and trust.”&nbsp;&nbsp;</p>\n\n\n\n<p class=\"wp-block-paragraph\">Whatever name an organization uses for the role of governing AI, “when it comes to compliance and risk management and understanding all this, it&#8217;s not just one person&#8217;s problem,&#8221; Stanger stressed. Governance is common to many job roles within the organization, and so training needs to be integrated, he said. “So even if you&#8217;re a cloud person or a data person, or somebody who&#8217;s not even in a technical role, they need to understand the implications of governance, and that&#8217;s why we include it in many of our courses.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">Farnsworth pointed out that governance is not new, and said AI is just another wave of technology disrupting how the IT industry works. “But the technologists who have the ability to translate [governance] up into the rest of the business will be the ones that will continue to manage and grow in their careers.&#8221;</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong><em>Esther Shein</em></strong> <em>is a freelance technology and business writer based in the Boston area.</em></p>\n",
+  "protected": false
+ },
+ "excerpt": {
+  "rendered": "<p>Organizations are addressing the disconnect between AI use and its governance.</p>",
+  "protected": false
+ },
+ "author": 14,
+ "featured_media": 816390,
+ "comment_status": "open",
+ "ping_status": "0",
+ "sticky": false,
+ "template": "",
+ "format": "standard",
+ "meta": {
+  "cacm_featured_image_credit": "",
+  "cacm_show_featured_image_credit": 0,
+  "byline": {
+   "profiles": [
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 13598,
+      "post_id": 53032
+     }
+    }
+   ]
+  },
+  "cacm_mu_open_graph_description": "",
+  "cacm_mu_open_graph_image": 0,
+  "cacm_mu_open_graph_title": "",
+  "cacm_acm_queue_branding_active": 0,
+  "cacm_plugin_open_graph_description": "",
+  "cacm_plugin_open_graph_image": 0,
+  "cacm_plugin_open_graph_title": "",
+  "video_embed_code": "",
+  "display_on_video_page": false,
+  "lede": "<p>Governance of AI is becoming a priority for enterprise leaders.</p>",
+  "table_of_contents": "",
+  "cacm_plugin_article_dl_pub_date": "",
+  "cacm_plugin_article_dl_url": "",
+  "cacm_plugin_article_pdf_url": "",
+  "cacm_plugin_article_copyright_text": "<p>&copy; 2026 ACM 0001-0782/26/12</p>",
+  "related_reading_search_string": "",
+  "related_reading_posts": [],
+  "_jetpack_newsletter_access": "",
+  "_jetpack_dont_email_post_to_subs": false,
+  "_jetpack_newsletter_tier_id": 0,
+  "_jetpack_memberships_contains_paywalled_content": false,
+  "_jetpack_hide_featured_image": false,
+  "_jetpack_featured_image_duplicate_dismissed": 0,
+  "_jetpack_feature_clip_id": 0,
+  "_jetpack_memberships_contains_paid_content": false,
+  "footnotes": "",
+  "jetpack_post_was_ever_published": false
+ },
+ "categories": [
+  20,
+  4
+ ],
+ "tags": [],
+ "issue": [],
+ "section": [
+  18,
+  72
+ ],
+ "content-type": [],
+ "byline": [
+  13598
+ ],
+ "class_list": [
+  "post-815225",
+  "post",
+  "type-post",
+  "status-publish",
+  "format-standard",
+  "has-post-thumbnail",
+  "hentry",
+  "category-artificial-intelligence-machine-learning",
+  "category-computing-profession",
+  "section-careers",
+  "section-news"
+ ],
+ "parsely": {
+  "version": "1.1.0",
+  "canonical_url": "https://acm.org/careers/ai-governance-is-reshaping-it-careers/",
+  "meta": {
+   "@context": "https://schema.org",
+   "@type": "NewsArticle",
+   "headline": "AI Governance Is Reshaping IT Careers",
+   "url": "http://cacm.acm.org/careers/ai-governance-is-reshaping-it-careers/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://cacm.acm.org/careers/ai-governance-is-reshaping-it-careers/"
+   },
+   "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/120726.News_.AI-Governance-G.jpg?w=150&h=150&crop=1",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/12/120726.News_.AI-Governance-G.jpg"
+   },
+   "articleSection": "Artificial Intelligence and Machine Learning",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Esther Shein",
+     "url": "https://cacm.acm.org/author/esther-shein/"
+    }
+   ],
+   "creator": [
+    "Esther Shein"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Communications of the ACM",
+    "logo": ""
+   },
+   "keywords": [],
+   "dateCreated": "2026-12-07T19:22:25Z",
+   "datePublished": "2026-12-07T19:22:25Z",
+   "dateModified": "2026-12-07T19:22:25Z"
+  },
+  "rendered": "<script type=\"application/ld+json\" class=\"wp-parsely-metadata\">{\"@context\":\"https:\\/\\/schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"AI Governance Is Reshaping IT Careers\",\"url\":\"http:\\/\\/cacm.acm.org\\/careers\\/ai-governance-is-reshaping-it-careers\\/\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http:\\/\\/cacm.acm.org\\/careers\\/ai-governance-is-reshaping-it-careers\\/\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120726.News_.AI-Governance-G.jpg?w=150&h=150&crop=1\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120726.News_.AI-Governance-G.jpg\"},\"articleSection\":\"Artificial Intelligence and Machine Learning\",\"author\":[{\"@type\":\"Person\",\"name\":\"Esther Shein\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/esther-shein\\/\"}],\"creator\":[\"Esther Shein\"],\"publisher\":{\"@type\":\"Organization\",\"name\":\"Communications of the ACM\",\"logo\":\"\"},\"keywords\":[],\"dateCreated\":\"2026-12-07T19:22:25Z\",\"datePublished\":\"2026-12-07T19:22:25Z\",\"dateModified\":\"2026-12-07T19:22:25Z\"}</script>",
+  "tracker_url": "https://cdn.parsely.com/keys/acm.org/p.js"
+ },
+ "authors": "Esther Shein",
+ "jetpack_sharing_enabled": true,
+ "jetpack_featured_media_url": "https://cacm.acm.org/wp-content/uploads/2026/12/120726.News_.AI-Governance-G.jpg",
+ "_links": {
+  "self": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815225",
+    "targetHints": {
+     "allow": [
+      "GET"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/types/post"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/users/14"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/comments?post=815225"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 13,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815225/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 816395,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815225/revisions/816395"
+   }
+  ],
+  "wp:featuredmedia": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media/816390"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media?parent=815225"
+   }
+  ],
+  "wp:term": [
+   {
+    "taxonomy": "category",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/categories?post=815225"
+   },
+   {
+    "taxonomy": "post_tag",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/tags?post=815225"
+   },
+   {
+    "taxonomy": "issue",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/issue?post=815225"
+   },
+   {
+    "taxonomy": "section",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/section?post=815225"
+   },
+   {
+    "taxonomy": "content-type",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/content-type?post=815225"
+   },
+   {
+    "taxonomy": "byline",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/byline?post=815225"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}
