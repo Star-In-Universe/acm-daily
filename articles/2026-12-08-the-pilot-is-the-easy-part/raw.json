@@ -1,0 +1,243 @@
+{
+ "id": 815248,
+ "date": "2026-12-08T09:24:52",
+ "date_gmt": "2026-12-08T14:24:52",
+ "guid": {
+  "rendered": "https://cacm.acm.org/?p=815248"
+ },
+ "modified": "2026-12-08T09:24:52",
+ "modified_gmt": "2026-12-08T14:24:52",
+ "slug": "the-pilot-is-the-easy-part",
+ "status": "publish",
+ "type": "post",
+ "link": "https://cacm.acm.org/blogcacm/the-pilot-is-the-easy-part/",
+ "title": {
+  "rendered": "The Pilot Is the Easy Part"
+ },
+ "content": {
+  "rendered": "\n<p class=\"wp-block-paragraph\">A few months ago, I wrote in an <a href=\"https://cacm.acm.org/blogcacm/fix-the-dropdown-before-you-deploy-the-model/\">earlier post</a> that you should clean up the dropdown before you ship the model. I was making a simple point: an LLM can&#8217;t be smarter than the categories you give it. But that leads to the tougher natural question: suppose you did it right, and the pilot was a success? Why do so many of those tools still get stuck?</p>\n\n\n\n<p class=\"wp-block-paragraph\">This post is my answer.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Visualize the pilot review. Accuracy passed, the adjusters in the room liked it, and the steering committee said yes. Half a year later usage is stagnant, the override rate is rising, and no one has a clue when it began to turn sour. Nothing broke; it just stopped being right.</p>\n\n\n\n<p class=\"wp-block-paragraph\">If you think that sounds extreme, you are not alone. In 2024, research firm Gartner predicted a <a href=\"https://www.gartner.com/en/newsroom/press-releases/2024-07-29-gartner-predicts-30-percent-of-generative-ai-projects-will-be-abandoned-after-proof-of-concept-by-end-of-2025\">30% failure rate</a> for GenAI projects by the end of 2025 and cited data issues, weak risk controls, cost, and benefit challenges. By 2025, MIT&#8217;s Project NANDA <a href=\"https://virtualizationreview.com/articles/2025/08/19/mit-report-finds-most-ai-business-investments-fail-reveals-genai-divide.aspx\">went further</a>, analyzing over 300 publicly available efforts and finding only about 5% of custom enterprise AI tools were rolled out in production. As with other research, the culprit was not poor models, but (lack of) feedback, contextual adaptation, and ongoing improvement.</p>\n\n\n\n<p class=\"wp-block-paragraph\">I&#8217;ve decided to think of it like this: The pilot is wondering if the model will do the job. But production is wondering if your business can keep doing the job, week after week, with everything else around it changing. That&#8217;s a different problem, and most teams staff for only the first one.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>Why the Pilot Number Fools You</strong></h3>\n\n\n\n<p class=\"wp-block-paragraph\">I don&#8217;t think pilot numbers are intentionally dishonest, but they are measured in a universe which will cease to exist on go-live day.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Begin with the test set. Pilot teams assemble it from claims they can label easily, typically when they are recent, clean, and well-organized. Next comes production. They bring the rest: hand-written adjuster notes, multi-vehicle losses, litigated files, subrogation, a first notice of loss in a language nobody else tested. A 92% on 500 hand-selected claims is a fact about those 500 claims; it is not a prediction.</p>\n\n\n\n<p class=\"wp-block-paragraph\">And then there are the people. Pilot adjusters are generally the ones who signaled the button to get the digital tool in the air. They hope it will work, so they overlook errors, patching while they quietly work around the holes in the aircraft. That patience is powering the product, and no one tallies it. It&#8217;s gone the day the product hits the adjuster who never wanted it.</p>\n\n\n\n<p class=\"wp-block-paragraph\">And there&#8217;s rarely any &#8220;workflow&#8221; of any real substance. Most pilots are sitting beside the system of record, not within it. The result ends up in a spreadsheet or a side panel and no one has to do something with it at 4:45 on a Friday. In production it must land in the claim file, put a diary on the calendar, report to a reserve, and survive an audit.<br><br></p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>What Production Brings that the Pilot Never Saw</strong></h3>\n\n\n\n<p class=\"wp-block-paragraph\">Four things do most of the damage.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><br><strong>Unforced errors.</strong> Claim words shift by season. One big claim week can shift FNOL (First Notice of Loss) volume and diction completely overnight. A new policy form, a new state regulation, a new model vendor releases an unexpected upgrade. And the quality hit from my previous post hits here—your team member adds a new option to a dropdown, and every prompt and retrieval filter you built on the previous set of options just became a smidgeon less accurate. No error, no warning. It just leaks.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>The override.</strong> In a controlled decision, it isn&#8217;t the model that&#8217;s in control, it&#8217;s the adjuster. So every override is a free label from an expert, and most products throw them all out of the window. The screen captures the click that alters a prediction, but not the rationale behind that click. I would contend the override rate is the most trustworthy metric of trust there is: if it remains high, the tool is a poor fit for the work; if it drops to near zero, resist the impulse to celebrate; investigate whether your users have essentially stopped reading your outputs.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>No feedback loop.</strong> MIT calls this a &#8220;learning gap,&#8221; but it&#8217;s usually the one of which people are least aware. The pilots finish up with a slide presentation. Production requires a weekly feedback loop: overrides are used to build an error taxonomy, the taxonomy is used to refresh the eval set, and no prompt or retrieval change ships until it clears a regression run against that set. Skip the loop, and your production model will be the best it ever was.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Nobody audits a pilot.</strong> Production is another matter. Since the NAIC adopted its <a href=\"https://content.naic.org/sites/default/files/legal-adoption-map-ai-model-bulletin.pdf\">Model Bulletin</a> on the use of AI systems by insurers on December 4, 2023, approximately twenty-five states along with Washington, DC, have adopted it. <a href=\"https://www.lumenova.ai/blog/naic-ai-model-bulletin-insurers-guide/\">It requires</a> a written AI system program, a model inventory, independent validation pre-deployment, comparison of performance pre- and post-go-live, drift monitoring, and vendor management. For a GenAI claims tool, a simple test of true production worthiness is to choose any one decision and reverse-engineer it: which model version, which prompt, what context was retrieved, and who signed off on the answer? If you can&#8217;t answer, then you&#8217;re not ready.</p>\n\n\n<h3>Measure This Instead</h3>\n\n\n<p class=\"wp-block-paragraph\">The one habit I wish I could change: Please don&#8217;t report a single number for accuracy after go-live. Give me a 3-4 line scorecard that someone named on the business team reads every week. For a claims tool, this is where I&#8217;d begin.</p>\n\n\n\n<figure class=\"wp-block-table\"><table class=\"has-fixed-layout\"><tbody><tr><td><strong>Metric</strong></td><td><strong>What it tells you</strong></td><td><strong>Warning sign</strong></td></tr><tr><td>Override rate, by line of business, state, and claim type</td><td>Where the tool fits the work and where it doesn&#8217;t</td><td>High in one segment, or near zero everywhere</td></tr><tr><td>Override reasons</td><td>Your real error taxonomy</td><td>One reason dominating with no fix in flight</td></tr><tr><td>Cycle-time change vs. a holdout group</td><td>Whether the tool creates value, not just activity</td><td>No holdout, so no answer</td></tr><tr><td>Eval-set freshness (share of cases from the last 90 days)</td><td>Whether you are testing against today&#8217;s claims</td><td>Same test set as the pilot</td></tr><tr><td>Input drift (new codes, document types, languages)</td><td>When the world moved away from the model</td><td>New dropdown values nobody mapped</td></tr><tr><td>Cost per claim (tokens plus human review time)</td><td>Whether the economics survive scale</td><td>Review time rising while token cost falls</td></tr><tr><td>Audit completeness (model, prompt, context and reviewer logged)</td><td>Whether you can answer an examiner</td><td>Anything below 100%</td></tr></tbody></table></figure>\n\n\n\n<p class=\"wp-block-paragraph\">Two things make it work. You have to involve the business owner, not just the data science owner, because most of the fixes end up being a workflow adjustment, not a model adjustment. And having the purpose of an override being part of the product. If it takes you more than one click to get the reason, then you get nothing but blanks.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Disclosure</strong>: The author works for a large property and casualty insurer based in the U.S. Examples have been anonymized to remove references to our insurer. The language has been assisted by AI tools that the author has reviewed.</p>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"350\" height=\"350\" src=\"https://cacm.acm.org/wp-content/uploads/2026/10/Venkata-Krishna-Sai-Neelisetti.102026.BLOG-350.jpg?w=350\" alt=\"Venkata Krishna Sai Neelisetti\" class=\"wp-image-814496\" srcset=\"https://cacm.acm.org/wp-content/uploads/2026/10/Venkata-Krishna-Sai-Neelisetti.102026.BLOG-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2026/10/Venkata-Krishna-Sai-Neelisetti.102026.BLOG-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2026/10/Venkata-Krishna-Sai-Neelisetti.102026.BLOG-350.jpg?resize=300,300 300w\" sizes=\"auto, (max-width: 350px) 100vw, 350px\" /></figure>\n\n\n\n<p class=\"wp-block-paragraph\"><em><strong>Venkata Krishna Sai Neelisetti</strong> is a Generative AI Product Analyst at a large property and casualty insurer based in the U.S. The views expressed in this post are solely his own. Examples have been anonymized to remove references to the insurer.</em></p>\n",
+  "protected": false
+ },
+ "excerpt": {
+  "rendered": "<p>Production wonders if a model will keep doing its job week after week while everything around it is changing. Most teams don&#8217;t staff for that.</p>",
+  "protected": false
+ },
+ "author": 14,
+ "featured_media": 816410,
+ "comment_status": "open",
+ "ping_status": "0",
+ "sticky": false,
+ "template": "",
+ "format": "standard",
+ "meta": {
+  "cacm_featured_image_credit": "",
+  "cacm_show_featured_image_credit": 0,
+  "byline": {
+   "profiles": [
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 20572,
+      "post_id": 813757
+     }
+    }
+   ]
+  },
+  "cacm_mu_open_graph_description": "",
+  "cacm_mu_open_graph_image": 0,
+  "cacm_mu_open_graph_title": "",
+  "cacm_acm_queue_branding_active": 0,
+  "cacm_plugin_open_graph_description": "",
+  "cacm_plugin_open_graph_image": 0,
+  "cacm_plugin_open_graph_title": "",
+  "video_embed_code": "",
+  "display_on_video_page": false,
+  "lede": "<p>Pilot numbers are not intentionally dishonest, but they are measured in a universe which will cease to exist on go-live day.</p>",
+  "table_of_contents": "",
+  "cacm_plugin_article_dl_pub_date": "",
+  "cacm_plugin_article_dl_url": "",
+  "cacm_plugin_article_pdf_url": "",
+  "cacm_plugin_article_copyright_text": "<p>&copy; 2026 Copyright held by the owner/author(s).</p>",
+  "related_reading_search_string": "",
+  "related_reading_posts": [],
+  "_jetpack_newsletter_access": "",
+  "_jetpack_dont_email_post_to_subs": false,
+  "_jetpack_newsletter_tier_id": 0,
+  "_jetpack_memberships_contains_paywalled_content": false,
+  "_jetpack_hide_featured_image": false,
+  "_jetpack_featured_image_duplicate_dismissed": 0,
+  "_jetpack_feature_clip_id": 0,
+  "_jetpack_memberships_contains_paid_content": false,
+  "footnotes": "",
+  "jetpack_post_was_ever_published": false
+ },
+ "categories": [
+  20,
+  6,
+  4,
+  7
+ ],
+ "tags": [],
+ "issue": [],
+ "section": [
+  164
+ ],
+ "content-type": [],
+ "byline": [
+  20572
+ ],
+ "class_list": [
+  "post-815248",
+  "post",
+  "type-post",
+  "status-publish",
+  "format-standard",
+  "has-post-thumbnail",
+  "hentry",
+  "category-artificial-intelligence-machine-learning",
+  "category-computing-applications",
+  "category-computing-profession",
+  "category-data-and-information",
+  "section-blogcacm"
+ ],
+ "parsely": {
+  "version": "1.1.0",
+  "canonical_url": "https://acm.org/blogcacm/the-pilot-is-the-easy-part/",
+  "meta": {
+   "@context": "https://schema.org",
+   "@type": "NewsArticle",
+   "headline": "The Pilot Is the Easy Part",
+   "url": "http://cacm.acm.org/blogcacm/the-pilot-is-the-easy-part/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://cacm.acm.org/blogcacm/the-pilot-is-the-easy-part/"
+   },
+   "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/120726.BLOG_.The-Pilot-Is-G.jpg?w=150&h=150&crop=1",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/12/120726.BLOG_.The-Pilot-Is-G.jpg"
+   },
+   "articleSection": "Artificial Intelligence and Machine Learning",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Venkata Krishna Sai Neelisetti",
+     "url": "https://cacm.acm.org/author/venkata-krishna-sai-neelisetti/"
+    }
+   ],
+   "creator": [
+    "Venkata Krishna Sai Neelisetti"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Communications of the ACM",
+    "logo": ""
+   },
+   "keywords": [],
+   "dateCreated": "2026-12-08T14:24:52Z",
+   "datePublished": "2026-12-08T14:24:52Z",
+   "dateModified": "2026-12-08T14:24:52Z"
+  },
+  "rendered": "<script type=\"application/ld+json\" class=\"wp-parsely-metadata\">{\"@context\":\"https:\\/\\/schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"The Pilot Is the Easy Part\",\"url\":\"http:\\/\\/cacm.acm.org\\/blogcacm\\/the-pilot-is-the-easy-part\\/\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http:\\/\\/cacm.acm.org\\/blogcacm\\/the-pilot-is-the-easy-part\\/\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120726.BLOG_.The-Pilot-Is-G.jpg?w=150&h=150&crop=1\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120726.BLOG_.The-Pilot-Is-G.jpg\"},\"articleSection\":\"Artificial Intelligence and Machine Learning\",\"author\":[{\"@type\":\"Person\",\"name\":\"Venkata Krishna Sai Neelisetti\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/venkata-krishna-sai-neelisetti\\/\"}],\"creator\":[\"Venkata Krishna Sai Neelisetti\"],\"publisher\":{\"@type\":\"Organization\",\"name\":\"Communications of the ACM\",\"logo\":\"\"},\"keywords\":[],\"dateCreated\":\"2026-12-08T14:24:52Z\",\"datePublished\":\"2026-12-08T14:24:52Z\",\"dateModified\":\"2026-12-08T14:24:52Z\"}</script>",
+  "tracker_url": "https://cdn.parsely.com/keys/acm.org/p.js"
+ },
+ "authors": "Venkata Krishna Sai Neelisetti",
+ "jetpack_sharing_enabled": true,
+ "jetpack_featured_media_url": "https://cacm.acm.org/wp-content/uploads/2026/12/120726.BLOG_.The-Pilot-Is-G.jpg",
+ "_links": {
+  "self": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815248",
+    "targetHints": {
+     "allow": [
+      "GET"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/types/post"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/users/14"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/comments?post=815248"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 13,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815248/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 816411,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815248/revisions/816411"
+   }
+  ],
+  "wp:featuredmedia": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media/816410"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media?parent=815248"
+   }
+  ],
+  "wp:term": [
+   {
+    "taxonomy": "category",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/categories?post=815248"
+   },
+   {
+    "taxonomy": "post_tag",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/tags?post=815248"
+   },
+   {
+    "taxonomy": "issue",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/issue?post=815248"
+   },
+   {
+    "taxonomy": "section",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/section?post=815248"
+   },
+   {
+    "taxonomy": "content-type",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/content-type?post=815248"
+   },
+   {
+    "taxonomy": "byline",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/byline?post=815248"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}

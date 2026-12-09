@@ -1,0 +1,87 @@
+{
+ "title": "AI Sees Growing Role in Managing the Grid",
+ "lede": "Utilities use machine learning to forecast load and generation, while AI aids in asset management and predictive maintenance.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "Few inventions rival the complexity of the electrical grid. Industrial control systems, software, sensors, and automated relays balance generation and demand for a vast network of power plants that push electricity across hundreds of thousands of miles of transmission lines to substations, and eventually to homes and businesses. At the edge of the network, nearly 120 million smart meters collect terabytes of data every day."
+  },
+  {
+   "type": "p",
+   "en": "Together, this infrastructure keeps everything from coffee pots to datacenters operating. Yet most of the data the meters generate disappears into a black hole. Meanwhile, aging equipment, volatile demand from datacenter buildouts, and intense weather are straining systems—and diminishing reliability. The average U.S. customer experienced 11 hours of outages in 2024, nearly double the annual average of the previous decade."
+  },
+  {
+   "type": "p",
+   "en": "Experts agree that modernizing the grid is critical, but they are also tapping another tool: AI. The technology can “turn a high volume of information into actionable decisions that are secure, safe, reliable and economically viable,” said Hao Zhu, an associate professor of electrical and computer engineering at the University of Texas at Austin. Today, utilities use machine learning to forecast load and generation, and AI aids in asset management and predictive maintenance. Soon, LLMs and AI agents could automate complex engineering tasks."
+  },
+  {
+   "type": "h",
+   "en": "Power Plays"
+  },
+  {
+   "type": "p",
+   "en": "Grid management is challenging because demand fluctuates by the minute, and extreme weather events can stress a grid past the point of safe operation. Add the unpredictability of renewable power sources and a slew of datacenters going online, and utilities find themselves rebalancing supply in real time. Any error can trigger cascading failures."
+  },
+  {
+   "type": "p",
+   "en": "“In some cases, such as forecasting, AI has been used for decades, while other use cases are more nascent,” said Jeremy Renshaw, executive director of AI and quantum at the Electric Power Research Institute (EPRI). Among more than fifty organizations in the power sector, 91% have experimented with generative AI but only 7% reported advanced or expert-level maturity—and nearly half remain in the early stages, he noted."
+  },
+  {
+   "type": "p",
+   "en": "At present, AI’s role remains limited. “The traditional grid is built on classical control policies and architectural guarantees that prioritize reliability and stability above all else, keeping the system running safely for the last century. AI currently resides primarily in the decision-support and forecasting phase rather than in autonomous control,” said Adam Wierman, Carl F. Braun Professor of Computing and Mathematical Sciences at Caltech."
+  },
+  {
+   "type": "p",
+   "en": "Grid operators are hesitant to turn over control to black-box AI because many AI systems lack formal reliability guarantees and not every failure mode is easy to define. Machine learning models aren’t built for precision, said Priya Donti, an assistant professor of electrical engineering and computer science at the Massachusetts Institute of Technology. The power flowing into any node must equal the power flowing out, “not approximately, but literally exactly,” she said. “That’s a very small target for the output of your machine learning model to hit.”"
+  },
+  {
+   "type": "p",
+   "en": "The problem extends beyond trust. Models are rooted in historical data. “As grid conditions stray too far outside of the training data, the model has to do more extrapolation,” Renshaw said. EPRI found that reinforcement learning models would sometimes beat humans within a specific grid layout but lost ground as operators added or subtracted components. “The grid is in constant flux with new homes, businesses, generation, and equipment being connected or disconnected,” he said."
+  },
+  {
+   "type": "h",
+   "en": "AI Charges Ahead"
+  },
+  {
+   "type": "p",
+   "en": "Even with these obstacles, AI’s future on the grid looks bright. A key is to make systems more trustworthy. One promising method involves learning-augmented algorithms. “This line of research provides a vital bridge,” Wierman said. By combining black-box predictions and traditional control algorithms, a system can take aggressive actions when the underlying AI advice is accurate. It can also revert to baseline guarantees when the AI encounters unfamiliar conditions."
+  },
+  {
+   "type": "p",
+   "en": "At present, these next-generation algorithms reside mostly in research labs—though the same concept helps optimize video streaming, cloud scheduling, and energy storage systems. Another strategy is to use hybrid AI models that include embedded physics-based constraints. This approach could also help operators overcome skepticism about purely data-driven AI. Hybrid methods “bring us much closer to a paradigm where learned models can be trusted with safety-critical infrastructure,” Wierman said."
+  },
+  {
+   "type": "p",
+   "en": "In fact, Donti’s group is focused on this exact issue. It is developing “custom neural network layers that represent the physics of the power grid,” she said. The tactic has a distinct advantage: the physics of how power flows through the grid is well understood. As a result, it’s possible to hard-code those equations directly into the model so its outputs automatically obey them."
+  },
+  {
+   "type": "p",
+   "en": "Ironically, the same datacenters that increasingly strain the grid could also help stabilize it. Unlike conventional industrial loads that only power down or turn off, distributed datacenters could offer “space-time load flexibility,” Wierman said. It’s possible to shift computing jobs to different grid nodes or delay non-urgent training workloads."
+  },
+  {
+   "type": "p",
+   "en": "AI could play another critical role: speeding up grid connections. Utilities typically must sort through a tangle of interconnection requests—and most have minimal staff to optimize performance. Generative AI could supercharge the task. For instance, Alphabet’s Tapestry uses AI to screen interconnection requests from power developers. “The question is how can we run these interconnection studies in a shorter amount of time,” Zhu said."
+  },
+  {
+   "type": "p",
+   "en": "Renshaw sees AI rewiring the grid over decades. Over the short term, he said, most of the value will come from automation and information retrieval. Further out, he expects more “human-in-the-loop” systems that allow AI agents to assume a more prominent role. Eventually, he predicts that self-healing grids and greater AI autonomy could emerge. This could lead to fully automated microgrids and power systems."
+  },
+  {
+   "type": "h",
+   "en": "Gridding for Change"
+  },
+  {
+   "type": "p",
+   "en": "Algorithms alone won’t flip the switch on the next-generation grid. Academic researchers currently rely on large volumes of synthetic data that can’t capture everything happening on a real grid, Donti said. The field needs better data, test beds, and measurement tools. Recently, grid operators have displayed a willingness to work with her research group to explore more advanced systems, something she doubts would have happened five years ago."
+  },
+  {
+   "type": "p",
+   "en": "The bigger lesson, Donti said, is that an AI-powered grid requires more than general-purpose AI tools. Intelligence must be designed into the grid from the start. As the stakes rise and demand for electricity grows, she is optimistic that grid operators will adapt. “The whole power industry is under pressure,” she said."
+  },
+  {
+   "type": "p",
+   "en": "Samuel Greengard is an author and journalist based in West Linn, OR, USA."
+  }
+ ],
+ "tail": []
+}

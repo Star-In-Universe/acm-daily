@@ -519,7 +519,31 @@
       "date": "2026-12-07T14:02:00",
       "link": "https://cacm.acm.org/blogcacm/the-security-eval-passed-the-agent-still-got-out/",
       "section": "Blog@CACM"
+    },
+    {
+      "id": 815363,
+      "pushed_at": "2026-12-09T20:05:57+08:00",
+      "title": "AI Sees Growing Role in Managing the Grid",
+      "date": "2026-12-08T17:07:10",
+      "link": "https://cacm.acm.org/news/ai-sees-growing-role-in-managing-the-grid/",
+      "section": "News"
+    },
+    {
+      "id": 815253,
+      "pushed_at": "2026-12-09T20:05:57+08:00",
+      "title": "What Happens When AI Can’t Get The Power It Needs?",
+      "date": "2026-12-08T15:32:08",
+      "link": "https://cacm.acm.org/blogcacm/what-happens-when-ai-cant-get-the-power-it-needs/",
+      "section": "Blog@CACM"
+    },
+    {
+      "id": 815248,
+      "pushed_at": "2026-12-09T20:05:57+08:00",
+      "title": "The Pilot Is the Easy Part",
+      "date": "2026-12-08T09:24:52",
+      "link": "https://cacm.acm.org/blogcacm/the-pilot-is-the-easy-part/",
+      "section": "Blog@CACM"
     }
   ],
-  "last_check": "2026-12-08T19:23:50+08:00"
+  "last_check": "2026-12-09T20:05:05+08:00"
 }

@@ -1,0 +1,115 @@
+{
+ "title": "What Happens When AI Can’t Get The Power It Needs?",
+ "lede": "Getting the power infrastructure ready to support new datacenters is proving to be a challenge.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "When a neocloud or AI lab makes an agreement for a datacenter, they expect it to have usable AI capacity within six to twelve months. Yet there are quite a few impediments to such a plan. Planning new grid infrastructure can take around five to 15 years. Setting up a new high voltage line can take more than seven years. The acquisition of permits could end in a refusal at the very last moment. On the other hand, the capacity of modular datacenters can be delivered in under a year, and the completion of utility-scale solar plants, bringing renewables to the datacenter, range from one to five years. That is why the transmission of electricity to datacenters is the weakest link in the entire chain. It is also something developers cannot overcome on their own."
+  },
+  {
+   "type": "p",
+   "en": "It is important to probe this further, as there is a misconception in the industry that an electricity shortage is the culprit of delayed outcomes. The real hurdle lies in building the interconnections, transformers, and substation capacity that can deliver electricity to a specific site at the specified date."
+  },
+  {
+   "type": "p",
+   "en": "As someone with boots on the ground in scouting and converting brownfield-powered assets into AI, I see electricity as a resource the industry will soon need to get in line for, and most are already in the queue whether they know it or not."
+  },
+  {
+   "type": "h",
+   "en": "The Electricity Demand of Datacenters"
+  },
+  {
+   "type": "p",
+   "en": "Datacenter electricity consumption in 2026 is forecast to be 565 TWh, according to Gartner. Nearly a third (31%) of this goes to AI-optimized servers, translating to 20 GW of continuous IT load. Yet the servers are not the only consumers of electricity; they must be cooled, and other overhead consumption must also be factored in, which brings the total load to 24-to-26 GW."
+  },
+  {
+   "type": "p",
+   "en": "Let’s proceed with the conservative estimate of 20 GW to see how much power demand jumps (otherwise the math would show about 500 GW of AI by 2036). To predict electricity demand, one must look at the rate at which AI computing power is growing. According to Epoch AI’s estimate, it’s 2.5 times per year. That’s a drop from 3.4 times during its peak, but this can be explained by constraints in manufacturing."
+  },
+  {
+   "type": "p",
+   "en": "This guides us to a simple hypothesis. Let’s assume that AI compute doubles every year until 2030, and then grows 45% a year until 2036 as the industry matures and slows down. Let’s also consider the fact that today’s electricity consumption per unit of AI compute also doesn’t stay constant for ten years, so by 2036, the same amount of electricity can perform roughly 10× as much computation (this is still at the lower end of the given statistic of 40% a year). Even by our conservative estimates, AI could still need around 410 GW of constant power per year."
+  },
+  {
+   "type": "p",
+   "en": "This is supported by published roadmaps like that of OpenAI, which expected computing power needs to go from 230 MW in 2024 to 2.4 GW at the end of 2025, leading to the company contracting its first Stargate sites, and working toward 250 GW by 2033. Demand for AI datacenters in the U.S. is also projected to increase from 4 GW in 2024 to 123 GW by 2035, according to Deloitte."
+  },
+  {
+   "type": "h",
+   "en": "New Power Generation Won’t Cover the Demand"
+  },
+  {
+   "type": "p",
+   "en": "Even with newly added electricity generation capacity, it is a mistake to assume that it is readily available to datacenters. Global electricity demand is already huge (about 31,779 TWh in 2025) and is predicted to grow by 40% by 2035. That’s another 1.4 to 1.5 TW of power which goes not only to AI, but is needed for factories, air conditioning, electric vehicles, heat pumps, and growing demand in Asia."
+  },
+  {
+   "type": "p",
+   "en": "Datacenters are expected to account for 10% of the increase in global electricity demand through 2030. If we treat that as the maximum share available to AI, then AI could get around 145 to 150 GW of new power by 2036. Add the estimated 20 GW AI uses today, and that totals to 170 GW. But in our electricity demand model above, we estimated AI could need around 410 GW by then, which creates a gap of 240 GW. Under less conservative assumptions, the gap could be closer to 300 GW. To put these numbers into perspective, that’s comparable to the combined electricity demand of Japan, Germany, the U.K., and France."
+  },
+  {
+   "type": "h",
+   "en": "Building Datacenters Is No Longer The Main Problem"
+  },
+  {
+   "type": "p",
+   "en": "The industry has learned how to build high-powered AI datacenters relatively quickly. Traditional datacenter racks used around 5 to 10 kW of power, while AI racks today can use 120 to 150 kW, with future designs reaching 600 kW. With enough funding and the right permits, these facilities can now be built in about 18 to 24 months."
+  },
+  {
+   "type": "p",
+   "en": "Getting the power infrastructure ready simultaneously is proving to be a challenge. For example, large transformers can take around 128 to 144 weeks to arrive, and their prices have risen 77% since 2019. Demand for other power equipment is also far ahead of supply. A major gas turbine manufacturer has 122 GW of equipment backlog and slot reservations but can produce only about 20 GW per year currently. The grid itself is even more constrained with globally more than 2,500 GW of projects currently waiting for grid connections."
+  },
+  {
+   "type": "p",
+   "en": "The problem is that much of the power infrastructure needed for 2030 had to be planned and ordered around 2025. That was before grid operators fully understood how quickly AI electricity demand would grow. The 3.6% IEA projection of global electricity demand through 2030 is already up from the average of 2.7% a year over the previous decade."
+  },
+  {
+   "type": "h",
+   "en": "Where the Missing 240 GW Will Come From"
+  },
+  {
+   "type": "p",
+   "en": "If new power cannot be added fast enough, AI will simply outbid for power that is already in use."
+  },
+  {
+   "type": "p",
+   "en": "Take aluminum, for instance. One megawatt-hour of electricity used by an aluminum smelter produces about $190 to $240 in revenue and about $35 to $60 in net profit. Put that same megawatt-hour into a heavily used AI inference stack, and it accrues $1,700 to $2,400 in revenue and $300 to $700 in net profit. That doesn’t mean that smelters will suddenly lose their power tomorrow, though. AI infrastructure is far more expensive to build and industrial users often have long-term electricity contracts. But when those contracts expire or when plants are sold, the transition will fall into place."
+  },
+  {
+   "type": "p",
+   "en": "Bitcoin mining is a great example. Between 2024 and 2026, several major bitcoin miners turned some of their best sites for grid connectivity over to AI workloads. And while Bitcoin mining did not disappear, there’s now a more lucrative option in datacenters with great power connections."
+  },
+  {
+   "type": "h",
+   "en": "The Bill Lands on Tariffs and Policy"
+  },
+  {
+   "type": "p",
+   "en": "Datacenters accounted for only 7% of the entire growth in global electricity demand in 2025. But even that modest growth was enough to move prices in the regions where datacenters are concentrated. There’s also wider economic activity related to AI that could drive another 1% to 4% of global electricity demand by 2035."
+  },
+  {
+   "type": "p",
+   "en": "In PJM, the largest power market in the U.S., the price paid to keep enough electricity capacity available rose from $28.92 to $269.92 per MW-day in a single auction year. Across the thirteen states that PJM serves, the annual cost of securing this capacity rose from $2.2 billion in 2024-25 to over $16 billion in 2025-26."
+  },
+  {
+   "type": "p",
+   "en": "Households pay more, and factories wait longer to get connected. More industries will move to places with spare power, and older coal and gas plants will stay open for longer. This may lead to governments limiting how much grid capacity datacenters can take. Policymakers might have to choose between competing uses for scarce electricity in the foreseeable future. Protecting industrial jobs and household energy costs may take priority over another large AI datacenter."
+  },
+  {
+   "type": "h",
+   "en": "It All Boils Down To Site Selection"
+  },
+  {
+   "type": "p",
+   "en": "AI infrastructure has a timing problem. Utilities are asked to make power investments that may last thirty years, but the AI hardware they serve becomes outdated in five. That builds the case for utilizing existing powered sites. The difficult infrastructure is already there, be it an old thermal plant, refinery, or even an underused industrial site. What matters is the substation, permits, and the existing grid connection with spare power. The site’s place in the grid connection queue is worth much more than the land on which it is based."
+  },
+  {
+   "type": "p",
+   "en": "IEA’s numbers show that upgrades to existing power lines—combined with regulatory changes—could unlock 1,200 to 1,600 GW of projects already waiting for grid access, without building entirely new transmission lines. It must be noted that while this is great news, that capacity is scattered across many locations, making it hard to find in national-level data. Uncovering such data requires direct site-by-site screening, but that hard work needs to be done regardless. In fact, it determines exactly where you sit in the queue for securing power."
+  },
+  {
+   "type": "p",
+   "en": "Denis Alkhazov is founder and managing partner of Teravolt, an AI infrastructure company developing next-generation datacenter projects from concept to commissioning, where he leads strategy, key partnerships, and capital allocation. He has over two decades of experience structuring and operating technology and asset-heavy businesses in complex jurisdictions, alongside ultra-high-net-worth individuals and industrial partners."
+  }
+ ],
+ "tail": []
+}

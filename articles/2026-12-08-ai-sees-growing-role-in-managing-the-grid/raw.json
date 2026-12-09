@@ -1,0 +1,243 @@
+{
+ "id": 815363,
+ "date": "2026-12-08T17:07:10",
+ "date_gmt": "2026-12-08T22:07:10",
+ "guid": {
+  "rendered": "https://cacm.acm.org/?p=815363"
+ },
+ "modified": "2026-12-08T17:07:10",
+ "modified_gmt": "2026-12-08T22:07:10",
+ "slug": "ai-sees-growing-role-in-managing-the-grid",
+ "status": "publish",
+ "type": "post",
+ "link": "https://cacm.acm.org/news/ai-sees-growing-role-in-managing-the-grid/",
+ "title": {
+  "rendered": "AI Sees Growing Role in Managing the Grid"
+ },
+ "content": {
+  "rendered": "\n<p class=\"wp-block-paragraph\">Few inventions rival the complexity of the <a href=\"https://en.wikipedia.org/wiki/Electrical_grid\">electrical grid</a>. Industrial control systems, software, sensors, and automated relays balance generation and demand for a vast network of power plants that push electricity across hundreds of thousands of miles of transmission lines to substations, and eventually to homes and businesses. At the edge of the network, <a href=\"https://www.eia.gov/tools/faqs/faq.php?id=108&amp;t=3\">nearly 120 million smart meters</a> collect terabytes of data every day.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Together, this infrastructure keeps everything from coffee pots to datacenters operating. Yet most of the data the meters generate <a href=\"https://senapttrading.com/blog/smart-meter-data-is-piling-up-faster-than-utilities-can-use-it\">disappears into a black hole</a>. Meanwhile, aging equipment, volatile demand from datacenter buildouts, and intense weather are straining systems—and diminishing reliability. The average U.S. customer experienced <a href=\"https://www.eia.gov/todayinenergy/detail.php?id=66744\">11 hours of outages</a> in 2024, nearly double the annual average of the previous decade.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Experts agree that <a href=\"https://www.nytimes.com/interactive/2026/04/27/opinion/electricity-power-grid-infrastructure.html\">modernizing the grid</a> is critical, but they are also tapping another tool: AI. The technology can “turn a high volume of information into actionable decisions that are secure, safe, reliable and economically viable,” said <a href=\"https://ece.utexas.edu/people/faculty/hao-zhu\">Hao Zhu</a>, an associate professor of electrical and computer engineering at the University of Texas at Austin. Today, utilities use machine learning to forecast load and generation, and AI aids in asset management and predictive maintenance. Soon, LLMs and AI agents could automate complex engineering tasks.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>Power Plays</strong></h3>\n\n\n\n<p class=\"wp-block-paragraph\">Grid management is challenging because demand fluctuates by the minute, and extreme weather events can stress a grid <a href=\"https://limos.engin.umich.edu/deitabase/2024/12/27/2021-texas-power-grid-failure/\">past the point of safe operation</a>. Add the unpredictability of renewable power sources and a slew of <a href=\"https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers\">datacenters going online</a>, and utilities find themselves rebalancing supply in real time. Any error can trigger cascading failures.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“In some cases, such as forecasting, AI has been used for decades, while other use cases are more nascent,” said <a href=\"https://www.linkedin.com/in/jeremyrenshaw/\">Jeremy Renshaw</a>, executive director of AI and quantum at the Electric Power Research Institute (EPRI). Among more than fifty organizations in the power sector, 91% have experimented with generative AI but only 7% reported advanced or expert-level maturity—and nearly half remain in the early stages, he noted.</p>\n\n\n\n<p class=\"wp-block-paragraph\">At present, AI’s role remains limited. “The traditional grid is built on classical control policies and architectural guarantees that prioritize reliability and stability above all else, keeping the system running safely for the last century. AI currently resides primarily in the decision-support and forecasting phase rather than in autonomous control,” said <a href=\"https://adamwierman.com/\">Adam Wierman</a>, Carl F. Braun Professor of Computing and Mathematical Sciences at Caltech.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Grid operators are hesitant to turn over control to black-box AI because many AI systems lack formal reliability guarantees and not every failure mode is easy to define. Machine learning models aren’t built for precision, said <a href=\"https://priyadonti.com/\">Priya Donti</a>, an assistant professor of electrical engineering and computer science at the Massachusetts Institute of Technology. The power flowing into any node must equal the power flowing out, “not approximately, but literally exactly,” she said. “That’s a very small target for the output of your machine learning model to hit.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">The problem extends beyond trust. Models are rooted in historical data. “As grid conditions stray too far outside of the training data, the model has to do more extrapolation,” Renshaw said. EPRI found that reinforcement learning models would sometimes beat humans within a specific grid layout but lost ground as operators added or subtracted components. “The grid is in constant flux with new homes, businesses, generation, and equipment being connected or disconnected,” he said.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>AI Charges Ahead</strong></h3>\n\n\n\n<p class=\"wp-block-paragraph\">Even with these obstacles, AI’s future on the grid looks bright. A key is to make systems more trustworthy. One promising method involves learning-augmented algorithms. “This line of research provides a vital bridge,” Wierman said. By combining black-box predictions and traditional control algorithms, a system can take aggressive actions when the underlying AI advice is accurate. It can also revert to baseline guarantees when the AI encounters unfamiliar conditions.</p>\n\n\n\n<p class=\"wp-block-paragraph\">At present, these next-generation algorithms reside mostly in research labs—though the same concept helps optimize video streaming, cloud scheduling, and energy storage systems. Another strategy is to use hybrid AI models that include embedded physics-based constraints. This approach could also help operators overcome skepticism about purely data-driven AI. Hybrid methods “bring us much closer to a paradigm where learned models can be trusted with safety-critical infrastructure,” Wierman said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">In fact, Donti’s group is focused on this exact issue. It is developing “custom neural network layers that represent the <a href=\"https://arxiv.org/abs/2608.25095\">physics of the power grid</a>,” she said. The tactic has a distinct advantage: the physics of how power flows through the grid is well understood. As a result, it’s possible to hard-code those equations directly into the model so its outputs automatically obey them.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Ironically, the same datacenters that increasingly strain the grid could also help stabilize it. Unlike conventional industrial loads that only power down or turn off, distributed datacenters could offer “space-time load flexibility,” Wierman said. It’s possible to shift computing jobs to different grid nodes or delay non-urgent training workloads.</p>\n\n\n\n<p class=\"wp-block-paragraph\">AI could play another critical role: speeding up grid connections. Utilities typically must sort through a tangle of interconnection requests—and most have minimal staff to optimize performance. Generative AI could supercharge the task. For instance, Alphabet’s <a href=\"https://x.company/projects/tapestry/\">Tapestry</a> uses AI to screen interconnection requests from power developers. “The question is how can we run these interconnection studies in a shorter amount of time,” Zhu said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Renshaw sees AI rewiring the grid over decades. Over the short term, he said, most of the value will come from automation and information retrieval. Further out, he expects more “human-in-the-loop” systems that allow AI agents to assume a more prominent role. Eventually, he predicts that self-healing grids and greater AI autonomy could emerge. This could lead to fully automated microgrids and power systems.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>Gridding for Change</strong></h3>\n\n\n\n<p class=\"wp-block-paragraph\">Algorithms alone won’t flip the switch on the next-generation grid. Academic researchers currently rely on large volumes of synthetic data that can’t capture everything happening on a real grid, Donti said. The field needs better data, <a href=\"https://arxiv.org/abs/2510.22048\">test beds</a>, and measurement tools. Recently, grid operators have displayed a willingness to work with her research group to explore more advanced systems, something she doubts would have happened five years ago.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The bigger lesson, Donti said, is that an AI-powered grid requires more than general-purpose AI tools. Intelligence must be designed into the grid from the start. As the stakes rise and demand for electricity grows, she is optimistic that grid operators will adapt. “The whole power industry is under pressure,” she said.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><em><strong>Samuel Greengard</strong> is an author and journalist based in West Linn, OR, USA.</em></p>\n",
+  "protected": false
+ },
+ "excerpt": {
+  "rendered": "<p>The same datacenters that strain the grid could also help stabilize it by using AI to manage assets and space-time load across the network.</p>",
+  "protected": false
+ },
+ "author": 14,
+ "featured_media": 816474,
+ "comment_status": "open",
+ "ping_status": "0",
+ "sticky": false,
+ "template": "",
+ "format": "standard",
+ "meta": {
+  "cacm_featured_image_credit": "",
+  "cacm_show_featured_image_credit": 0,
+  "byline": {
+   "profiles": [
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 148,
+      "post_id": 297
+     }
+    }
+   ]
+  },
+  "cacm_mu_open_graph_description": "",
+  "cacm_mu_open_graph_image": 0,
+  "cacm_mu_open_graph_title": "",
+  "cacm_acm_queue_branding_active": 0,
+  "cacm_plugin_open_graph_description": "",
+  "cacm_plugin_open_graph_image": 0,
+  "cacm_plugin_open_graph_title": "",
+  "video_embed_code": "",
+  "display_on_video_page": false,
+  "lede": "<p>Utilities use machine learning to forecast load and generation, while AI aids in asset management and predictive maintenance.</p>",
+  "table_of_contents": "",
+  "cacm_plugin_article_dl_pub_date": "",
+  "cacm_plugin_article_dl_url": "",
+  "cacm_plugin_article_pdf_url": "",
+  "cacm_plugin_article_copyright_text": "<p>&copy; 2026 ACM 0001-0782/26/12</p>",
+  "related_reading_search_string": "",
+  "related_reading_posts": [],
+  "_jetpack_newsletter_access": "",
+  "_jetpack_dont_email_post_to_subs": false,
+  "_jetpack_newsletter_tier_id": 0,
+  "_jetpack_memberships_contains_paywalled_content": false,
+  "_jetpack_hide_featured_image": false,
+  "_jetpack_featured_image_duplicate_dismissed": 0,
+  "_jetpack_feature_clip_id": 0,
+  "_jetpack_memberships_contains_paid_content": false,
+  "footnotes": "",
+  "jetpack_post_was_ever_published": false
+ },
+ "categories": [
+  20,
+  6,
+  7,
+  2
+ ],
+ "tags": [],
+ "issue": [],
+ "section": [
+  72
+ ],
+ "content-type": [],
+ "byline": [
+  148
+ ],
+ "class_list": [
+  "post-815363",
+  "post",
+  "type-post",
+  "status-publish",
+  "format-standard",
+  "has-post-thumbnail",
+  "hentry",
+  "category-artificial-intelligence-machine-learning",
+  "category-computing-applications",
+  "category-data-and-information",
+  "category-systems-and-networking",
+  "section-news"
+ ],
+ "parsely": {
+  "version": "1.1.0",
+  "canonical_url": "https://acm.org/news/ai-sees-growing-role-in-managing-the-grid/",
+  "meta": {
+   "@context": "https://schema.org",
+   "@type": "NewsArticle",
+   "headline": "AI Sees Growing Role in Managing the Grid",
+   "url": "http://cacm.acm.org/news/ai-sees-growing-role-in-managing-the-grid/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://cacm.acm.org/news/ai-sees-growing-role-in-managing-the-grid/"
+   },
+   "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/120826.News_.AI-Sees-Growing-S.jpg?w=150&h=150&crop=1",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/12/120826.News_.AI-Sees-Growing-S.jpg"
+   },
+   "articleSection": "Artificial Intelligence and Machine Learning",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Samuel Greengard",
+     "url": "https://cacm.acm.org/author/samuel-greengard/"
+    }
+   ],
+   "creator": [
+    "Samuel Greengard"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Communications of the ACM",
+    "logo": ""
+   },
+   "keywords": [],
+   "dateCreated": "2026-12-08T22:07:10Z",
+   "datePublished": "2026-12-08T22:07:10Z",
+   "dateModified": "2026-12-08T22:07:10Z"
+  },
+  "rendered": "<script type=\"application/ld+json\" class=\"wp-parsely-metadata\">{\"@context\":\"https:\\/\\/schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"AI Sees Growing Role in Managing the Grid\",\"url\":\"http:\\/\\/cacm.acm.org\\/news\\/ai-sees-growing-role-in-managing-the-grid\\/\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http:\\/\\/cacm.acm.org\\/news\\/ai-sees-growing-role-in-managing-the-grid\\/\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120826.News_.AI-Sees-Growing-S.jpg?w=150&h=150&crop=1\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120826.News_.AI-Sees-Growing-S.jpg\"},\"articleSection\":\"Artificial Intelligence and Machine Learning\",\"author\":[{\"@type\":\"Person\",\"name\":\"Samuel Greengard\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/samuel-greengard\\/\"}],\"creator\":[\"Samuel Greengard\"],\"publisher\":{\"@type\":\"Organization\",\"name\":\"Communications of the ACM\",\"logo\":\"\"},\"keywords\":[],\"dateCreated\":\"2026-12-08T22:07:10Z\",\"datePublished\":\"2026-12-08T22:07:10Z\",\"dateModified\":\"2026-12-08T22:07:10Z\"}</script>",
+  "tracker_url": "https://cdn.parsely.com/keys/acm.org/p.js"
+ },
+ "authors": "Samuel Greengard",
+ "jetpack_sharing_enabled": true,
+ "jetpack_featured_media_url": "https://cacm.acm.org/wp-content/uploads/2026/12/120826.News_.AI-Sees-Growing-S.jpg",
+ "_links": {
+  "self": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815363",
+    "targetHints": {
+     "allow": [
+      "GET"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/types/post"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/users/14"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/comments?post=815363"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 6,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815363/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 816475,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815363/revisions/816475"
+   }
+  ],
+  "wp:featuredmedia": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media/816474"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media?parent=815363"
+   }
+  ],
+  "wp:term": [
+   {
+    "taxonomy": "category",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/categories?post=815363"
+   },
+   {
+    "taxonomy": "post_tag",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/tags?post=815363"
+   },
+   {
+    "taxonomy": "issue",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/issue?post=815363"
+   },
+   {
+    "taxonomy": "section",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/section?post=815363"
+   },
+   {
+    "taxonomy": "content-type",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/content-type?post=815363"
+   },
+   {
+    "taxonomy": "byline",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/byline?post=815363"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}
