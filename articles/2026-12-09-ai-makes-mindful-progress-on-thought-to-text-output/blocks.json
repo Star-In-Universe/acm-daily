@@ -1,0 +1,83 @@
+{
+ "title": "AI Makes Mindful Progress on Thought-to-Text Output",
+ "lede": "LLMs and agentic AI are powering advances in thought-capturing technologies and raising privacy concerns.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "Mind-reading AI has traditionally been rooted in the realms of science fiction, yet technologies that can capture thoughts and convert them to text are increasingly a reality. Advances in large language models (LLMs) are helping researchers to decode human brain activity via non-invasive methods and transform it into words and sentences. Sending an email by thought alone remains fantastical for now, but as developments heat up, experts are calling for new safety and privacy guardrails to be put in place."
+  },
+  {
+   "type": "h",
+   "en": "Decoding the Amazing Brain"
+  },
+  {
+   "type": "p",
+   "en": "Tomoyasu Horikawa, a researcher at the NTT Communication Science Laboratories in Kyoto, Japan, is fascinated by how the human brain construes meaning from subjective experience using multifaceted neural and semantic processes. His Mind Captioning thought-to-text method combines an understanding of such phenomena with computational methods; it generates text by decoding the rich semantic representations a brain produces when a person looks at an image or object."
+  },
+  {
+   "type": "p",
+   "en": "Mind Captioning uses a two-stage process. First, a person’s brain activity is measured using functional magnetic resonance imaging, or fMRI, while they watch multiple short videos. A decoder is then trained by mapping captured brain activity onto crowdsourced textual descriptions of the videos’ content; the activity is pre-processed by an LLM to interpret meaning by extracting semantic features, such as high-dimensional internal representations."
+  },
+  {
+   "type": "p",
+   "en": "Said Horikawa, “Once trained, the decoder can estimate the semantic features represented in new brain activity, including activity recorded while the participant watches a previously unseen video or recalls one through mental imagery.”"
+  },
+  {
+   "type": "p",
+   "en": "In the second stage, decoded features are transformed into text. Said Horikawa, “Testing every possible sequence of words would be impossible. Instead, we begin from an uninformative sentence and gradually optimize it.”"
+  },
+  {
+   "type": "p",
+   "en": "Under this approach, a masked language model hides and replaces words, suggests plausible substitutes, and keeps candidates whose semantic features best match those decoded from brain activity: it is a cycle of mask, unmask, compare, and select. As Horikawa explained, “The result is therefore not a verbatim transcript of a person’s thoughts, but a linguistic interpretation of semantic information decoded from their brain activity.”"
+  },
+  {
+   "type": "p",
+   "en": "Whatever language a person speaks, their brain responds to visual stimuli by generating multi-layered representations that are akin to a universal language. Horikawa has been working with native Japanese speakers; as English captions were used to train the decoder, the system generated English descriptions. Results could be output in any language, Horikawa said. “We were decoding visual and semantic information that was not inherently tied to a particular language and then translating it into English.”"
+  },
+  {
+   "type": "p",
+   "en": "Horikawa stressed that Mind Captioning is not ready for everyday use; it is a “proof of principle” for clinical applications that relies on large fMRI scanners and extensive data collection. Yet the work points to a future where a person’s intention could be translated into representations that AI could convert into an action. “This interaction may feel more like direct thought-to-action, even if language and AI remain intermediate layers behind the scenes,” Horikawa said."
+  },
+  {
+   "type": "p",
+   "en": "Aware of concerns that technologies could covertly read people’s minds, Horikawa stressed that current systems are far from having such an ability. “They require active cooperation, extensive data collection from each participant, and highly controlled experimental conditions,” he said. However, Horikawa called for safeguards around informed consent, privacy, and user control to be put in place now, while the technologies are in their early stages. “These protections should be built into the development of the technology, rather than added only after practical applications become possible,” he said."
+  },
+  {
+   "type": "p",
+   "en": "Researchers and technology companies alike are innovating in the thought-to-text space. A team from Dalian University of Technology in China has proposed Brain Concept-to-Sentence Retrieval (BCSR), a novel task for decoding intent from fragmented EEG signals, and a “structure-aware retrieval model” called SparkRetriever that matches EEG concepts with natural language sentences. Meanwhile, Meta has released Brain2Qwerty v2, an end-to-end pipeline for real-time sentence decoding based on non-invasive brain recordings, and Anthropic has introduced Natural Language Autoencoders, an unsupervised method for transforming Claude’s numerical processes into natural language, enabling users to understand its ‘thoughts’."
+  },
+  {
+   "type": "h",
+   "en": "Real-World Applications and Future Dilemmas"
+  },
+  {
+   "type": "p",
+   "en": "Translating brain signals into other kinds of output is not a new challenge, but advances in LLMs have “opened up a lot of new avenues,” said Abhijit Mishra, an expert in conversational AI and NLP at the University of Texas at Austin. With colleagues, Mishra has introduced a method called Thought2Text that combines instruction-tuned LLMs with decoded EEG (electroencephalogram) signals for text generation."
+  },
+  {
+   "type": "p",
+   "en": "Like Horikawa, Mishra’s research focuses on generating text from visual stimuli that is “language agnostic.” When a person looks at an image or object, EEG (electroencephalogram) data can be recorded as micro-voltage, electrical signals. Mishra and his colleagues translated these into a form an LLM can understand and process by mapping them onto embeddings, or vector representations. Said Mishra, “The meaning representation of the vector is something that a human cannot decode. It’s still heavily numeric in nature.”"
+  },
+  {
+   "type": "p",
+   "en": "The team trained an EEG encoder for visual feature extraction, then primed and fine-tuned an LLM with image and EEG embeddings to enable the generation of descriptions. “We projected the embeddings extracted from the brain signals to the same space as text,” Mishra said. “For an LLM, it’s nothing new. It has learned to process text embeddings.”"
+  },
+  {
+   "type": "p",
+   "en": "Evolving agentic AI capabilities and in-context learning are noted advances for Mishra’s work. He said he is keen to “democratize” the field and build simpler systems where retrieved examples of existing EEG signals with text descriptions can be used as in-context learning. With his UT Austin colleagues, he has recently introduced SENSE (Semantic Neural Sparse Extraction), a privacy-preserving framework for translating EEG data into text without the need for LLM fine-tuning, and SYNAPSE (Symbolic Neural Alignment for Precise Semantic Extraction), a framework for reducing semantic drift and biological “noise” in EEG recordings."
+  },
+  {
+   "type": "p",
+   "en": "For now, Mishra and Horikawa envisage real-world applications of their work in the clinical domain such as helping non-verbal people to communicate; diagnosing conditions such as Alzheimer’s or epilepsy; and supporting clinical psychology and neuroscience. Mishra said he is aware that some people may find developments in the field “a little discomforting,” and emphasized the importance of privacy and ethics going forwards. “Even though we’re talking about translating brain signals into text to help solve clinical problems, it comes with responsible usage because we’re talking about personal data,” he said."
+  },
+  {
+   "type": "p",
+   "en": "Finding a balance between AI-enabled thought-capturing technologies and how they will be applied is a thought in process."
+  },
+  {
+   "type": "p",
+   "en": "Karen Emslie is a location-independent freelance journalist and essayist."
+  }
+ ],
+ "tail": []
+}

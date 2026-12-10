@@ -1,0 +1,245 @@
+{
+ "id": 815733,
+ "date": "2026-12-09T17:08:28",
+ "date_gmt": "2026-12-09T22:08:28",
+ "guid": {
+  "rendered": "https://cacm.acm.org/?p=815733"
+ },
+ "modified": "2026-12-09T17:08:28",
+ "modified_gmt": "2026-12-09T22:08:28",
+ "slug": "ai-makes-mindful-progress-on-thought-to-text-output",
+ "status": "publish",
+ "type": "post",
+ "link": "https://cacm.acm.org/news/ai-makes-mindful-progress-on-thought-to-text-output/",
+ "title": {
+  "rendered": "AI Makes Mindful Progress on Thought-to-Text Output"
+ },
+ "content": {
+  "rendered": "\n<p class=\"wp-block-paragraph\">Mind-reading AI has traditionally been rooted in the realms of science fiction, yet technologies that can capture thoughts and convert them to text are increasingly a reality. Advances in large language models (LLMs) are helping researchers to decode human brain activity via non-invasive methods and transform it into words and sentences. Sending an email by thought alone remains fantastical for now, but as developments heat up, experts are calling for new safety and privacy guardrails to be put in place.</p>\n\n\n\n<h3 class=\"wp-block-heading\">Decoding the Amazing Brain</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Tomoyasu Horikawa, a researcher at the NTT Communication Science Laboratories in Kyoto, Japan, is fascinated by how the human brain construes meaning from subjective experience using multifaceted neural and semantic processes. His <a href=\"https://mindcaptioning.org/\">Mind Captioning</a> thought-to-text method combines an understanding of such phenomena with computational methods; it generates text by decoding the rich semantic representations a brain produces when a person looks at an image or object.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Mind Captioning uses a two-stage process. First, a person’s brain activity is measured using functional magnetic resonance imaging, or fMRI, while they watch multiple short videos. A decoder is then trained by mapping captured brain activity onto crowdsourced textual descriptions of the videos’ content; the activity is pre-processed by an LLM to interpret meaning by extracting semantic features, such as high-dimensional internal representations.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Said Horikawa, “Once trained, the decoder can estimate the semantic features represented in new brain activity, including activity recorded while the participant watches a previously unseen video or recalls one through mental imagery.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">In the second stage, decoded features are transformed into text. Said Horikawa, “Testing every possible sequence of words would be impossible. Instead, we begin from an uninformative sentence and gradually optimize it.”&nbsp;</p>\n\n\n\n<p class=\"wp-block-paragraph\">Under this approach, a masked language model hides and replaces words, suggests plausible substitutes, and keeps candidates whose semantic features best match those decoded from brain activity: it is a cycle of mask, unmask, compare, and select. As Horikawa explained, “The result is therefore not a verbatim transcript of a person’s thoughts, but a linguistic interpretation of semantic information decoded from their brain activity.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">Whatever language a person speaks, their brain responds to visual stimuli by generating multi-layered representations that are akin to a universal language. Horikawa has been working with native Japanese speakers; as English captions were used to train the decoder, the system generated English descriptions. Results could be output in any language, Horikawa said. “We were decoding visual and semantic information that was not inherently tied to a particular language and then translating it into English.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">Horikawa stressed that Mind Captioning is not ready for everyday use; it is a “proof of principle” for clinical applications that relies on large fMRI scanners and extensive data collection. Yet the work points to a future where a person’s intention could be translated into representations that AI could convert into an action. “This interaction may feel more like direct thought-to-action, even if language and AI remain intermediate layers behind the scenes,” Horikawa said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Aware of concerns that technologies could covertly read people’s minds, Horikawa stressed that current systems are far from having such an ability. “They require active cooperation, extensive data collection from each participant, and highly controlled experimental conditions,” he said. However, Horikawa called for safeguards around informed consent, privacy, and user control to be put in place now, while the technologies are in their early stages. “These protections should be built into the development of the technology, rather than added only after practical applications become possible,” he said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Researchers and technology companies alike are innovating in the thought-to-text space. A team from Dalian University of Technology in China has proposed Brain Concept-to-Sentence Retrieval (BCSR), a novel task for decoding intent from fragmented EEG signals, and a “structure-aware retrieval model” called SparkRetriever that matches EEG concepts with natural language sentences. Meanwhile, Meta has released <a href=\"https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/\">Brain2Qwerty v2</a>, an end-to-end pipeline for real-time sentence decoding based on non-invasive brain recordings, and Anthropic has introduced <a href=\"https://transformer-circuits.pub/2026/nla/index.html\">Natural Language Autoencoders</a>, an unsupervised method for transforming Claude’s numerical processes into natural language, enabling users to understand its ‘thoughts’.</p>\n\n\n\n<h3 class=\"wp-block-heading\">Real-World Applications and Future Dilemmas</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Translating brain signals into other kinds of output is not a new challenge, but advances in LLMs have “opened up a lot of new avenues,” said Abhijit Mishra, an expert in conversational AI and NLP at the University of Texas at Austin. With colleagues, Mishra has introduced a method called <a href=\"https://aclanthology.org/2025.findings-naacl.207.pdf\">Thought2Text</a> that combines instruction-tuned LLMs with decoded EEG (electroencephalogram) signals for text generation.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Like Horikawa, Mishra’s research focuses on generating text from visual stimuli that is “language agnostic.” When a person looks at an image or object, EEG (electroencephalogram) data can be recorded as micro-voltage, electrical signals. Mishra and his colleagues translated these into a form an LLM can understand and process by mapping them onto embeddings, or vector representations. Said Mishra, “The meaning representation of the vector is something that a human cannot decode. It&#8217;s still heavily numeric in nature.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">The team trained an EEG encoder for visual feature extraction, then primed and fine-tuned an LLM with image and EEG embeddings to enable the generation of descriptions. “We projected the embeddings extracted from the brain signals to the same space as text,&#8221; Mishra said. &#8220;For an LLM, it&#8217;s nothing new. It has learned to process text embeddings.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">Evolving agentic AI capabilities and in-context learning are noted advances for Mishra’s work. He said he is keen to “democratize” the field and build simpler systems where retrieved examples of existing EEG signals with text descriptions can be used as in-context learning. With his UT Austin colleagues, he has recently introduced <a href=\"https://arxiv.org/abs/2603.17109\">SENSE</a> (Semantic Neural Sparse Extraction), a privacy-preserving framework for translating EEG data into text without the need for LLM fine-tuning, and <a href=\"https://arxiv.org/html/2605.27790v1\">SYNAPSE</a> (Symbolic Neural Alignment for Precise Semantic Extraction), a framework for reducing semantic drift and biological “noise” in EEG recordings.</p>\n\n\n\n<p class=\"wp-block-paragraph\">For now, Mishra and Horikawa envisage real-world applications of their work in the clinical domain such as helping non-verbal people to communicate; diagnosing conditions such as Alzheimer&#8217;s or epilepsy; and supporting clinical psychology and neuroscience. Mishra said he is aware that some people may find developments in the field “a little discomforting,” and emphasized the importance of privacy and ethics going forwards. “Even though we&#8217;re talking about translating brain signals into text to help solve clinical problems, it comes with responsible usage because we&#8217;re talking about personal data,” he said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Finding a balance between AI-enabled thought-capturing technologies and how they will be applied is a thought in process.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong><em>Karen Emslie</em></strong> <em>is a location-independent freelance journalist and essayist.</em></p>\n",
+  "protected": false
+ },
+ "excerpt": {
+  "rendered": "<p>Technologies that can capture thoughts and convert them into text are increasingly a reality.&nbsp;</p>",
+  "protected": false
+ },
+ "author": 14,
+ "featured_media": 816553,
+ "comment_status": "open",
+ "ping_status": "0",
+ "sticky": false,
+ "template": "",
+ "format": "standard",
+ "meta": {
+  "cacm_featured_image_credit": "",
+  "cacm_show_featured_image_credit": 1,
+  "byline": {
+   "profiles": [
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 16534,
+      "post_id": 108400
+     }
+    }
+   ]
+  },
+  "cacm_mu_open_graph_description": "",
+  "cacm_mu_open_graph_image": 0,
+  "cacm_mu_open_graph_title": "",
+  "cacm_acm_queue_branding_active": 0,
+  "cacm_plugin_open_graph_description": "",
+  "cacm_plugin_open_graph_image": 0,
+  "cacm_plugin_open_graph_title": "",
+  "video_embed_code": "",
+  "display_on_video_page": false,
+  "lede": "<p>LLMs and agentic AI are powering advances in thought-capturing technologies and raising privacy concerns.</p>",
+  "table_of_contents": "",
+  "cacm_plugin_article_dl_pub_date": "",
+  "cacm_plugin_article_dl_url": "",
+  "cacm_plugin_article_pdf_url": "",
+  "cacm_plugin_article_copyright_text": "<p>&copy; 2026 ACM 0001-0782/26/12</p>",
+  "related_reading_search_string": "",
+  "related_reading_posts": [],
+  "_jetpack_newsletter_access": "",
+  "_jetpack_dont_email_post_to_subs": false,
+  "_jetpack_newsletter_tier_id": 0,
+  "_jetpack_memberships_contains_paywalled_content": false,
+  "_jetpack_hide_featured_image": false,
+  "_jetpack_featured_image_duplicate_dismissed": 0,
+  "_jetpack_feature_clip_id": 0,
+  "_jetpack_memberships_contains_paid_content": false,
+  "footnotes": "",
+  "jetpack_post_was_ever_published": false
+ },
+ "categories": [
+  20,
+  6,
+  21,
+  3,
+  10
+ ],
+ "tags": [],
+ "issue": [],
+ "section": [
+  72
+ ],
+ "content-type": [],
+ "byline": [
+  16534
+ ],
+ "class_list": [
+  "post-815733",
+  "post",
+  "type-post",
+  "status-publish",
+  "format-standard",
+  "has-post-thumbnail",
+  "hentry",
+  "category-artificial-intelligence-machine-learning",
+  "category-computing-applications",
+  "category-hci",
+  "category-society",
+  "category-theory",
+  "section-news"
+ ],
+ "parsely": {
+  "version": "1.1.0",
+  "canonical_url": "https://acm.org/news/ai-makes-mindful-progress-on-thought-to-text-output/",
+  "meta": {
+   "@context": "https://schema.org",
+   "@type": "NewsArticle",
+   "headline": "AI Makes Mindful Progress on Thought-to-Text Output",
+   "url": "http://cacm.acm.org/news/ai-makes-mindful-progress-on-thought-to-text-output/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://cacm.acm.org/news/ai-makes-mindful-progress-on-thought-to-text-output/"
+   },
+   "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/120926.News_.AI-Makes-Mindful-G.jpg?w=150&h=150&crop=1",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/12/120926.News_.AI-Makes-Mindful-G.jpg"
+   },
+   "articleSection": "Artificial Intelligence and Machine Learning",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Karen Emslie",
+     "url": "https://cacm.acm.org/author/karen-emslie/"
+    }
+   ],
+   "creator": [
+    "Karen Emslie"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Communications of the ACM",
+    "logo": ""
+   },
+   "keywords": [],
+   "dateCreated": "2026-12-09T22:08:28Z",
+   "datePublished": "2026-12-09T22:08:28Z",
+   "dateModified": "2026-12-09T22:08:28Z"
+  },
+  "rendered": "<script type=\"application/ld+json\" class=\"wp-parsely-metadata\">{\"@context\":\"https:\\/\\/schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"AI Makes Mindful Progress on Thought-to-Text Output\",\"url\":\"http:\\/\\/cacm.acm.org\\/news\\/ai-makes-mindful-progress-on-thought-to-text-output\\/\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http:\\/\\/cacm.acm.org\\/news\\/ai-makes-mindful-progress-on-thought-to-text-output\\/\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120926.News_.AI-Makes-Mindful-G.jpg?w=150&h=150&crop=1\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120926.News_.AI-Makes-Mindful-G.jpg\"},\"articleSection\":\"Artificial Intelligence and Machine Learning\",\"author\":[{\"@type\":\"Person\",\"name\":\"Karen Emslie\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/karen-emslie\\/\"}],\"creator\":[\"Karen Emslie\"],\"publisher\":{\"@type\":\"Organization\",\"name\":\"Communications of the ACM\",\"logo\":\"\"},\"keywords\":[],\"dateCreated\":\"2026-12-09T22:08:28Z\",\"datePublished\":\"2026-12-09T22:08:28Z\",\"dateModified\":\"2026-12-09T22:08:28Z\"}</script>",
+  "tracker_url": "https://cdn.parsely.com/keys/acm.org/p.js"
+ },
+ "authors": "Karen Emslie",
+ "jetpack_sharing_enabled": true,
+ "jetpack_featured_media_url": "https://cacm.acm.org/wp-content/uploads/2026/12/120926.News_.AI-Makes-Mindful-G.jpg",
+ "_links": {
+  "self": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815733",
+    "targetHints": {
+     "allow": [
+      "GET"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/types/post"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/users/14"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/comments?post=815733"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 19,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815733/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 816552,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815733/revisions/816552"
+   }
+  ],
+  "wp:featuredmedia": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media/816553"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media?parent=815733"
+   }
+  ],
+  "wp:term": [
+   {
+    "taxonomy": "category",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/categories?post=815733"
+   },
+   {
+    "taxonomy": "post_tag",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/tags?post=815733"
+   },
+   {
+    "taxonomy": "issue",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/issue?post=815733"
+   },
+   {
+    "taxonomy": "section",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/section?post=815733"
+   },
+   {
+    "taxonomy": "content-type",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/content-type?post=815733"
+   },
+   {
+    "taxonomy": "byline",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/byline?post=815733"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}

@@ -543,7 +543,23 @@
       "date": "2026-12-08T09:24:52",
       "link": "https://cacm.acm.org/blogcacm/the-pilot-is-the-easy-part/",
       "section": "Blog@CACM"
+    },
+    {
+      "id": 815733,
+      "pushed_at": "2026-12-10T22:54:39+08:00",
+      "title": "AI Makes Mindful Progress on Thought-to-Text Output",
+      "date": "2026-12-09T17:08:28",
+      "link": "https://cacm.acm.org/news/ai-makes-mindful-progress-on-thought-to-text-output/",
+      "section": "News"
+    },
+    {
+      "id": 815365,
+      "pushed_at": "2026-12-10T22:54:39+08:00",
+      "title": "How the Growing Adoption of Open-Weight LLM Models Impacts AI-Enabled Coding",
+      "date": "2026-12-09T14:04:30",
+      "link": "https://cacm.acm.org/news/how-the-growing-adoption-of-open-weight-llm-models-impacts-ai-enabled-coding/",
+      "section": "News"
     }
   ],
-  "last_check": "2026-12-09T20:05:05+08:00"
+  "last_check": "2026-12-10T22:54:12+08:00"
 }

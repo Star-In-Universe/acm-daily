@@ -1,0 +1,100 @@
+{
+ "title_zh": "AI 读心术：思维转文本的审慎进展",
+ "lede_zh": "大语言模型推动思维转文本技术，隐私安全引关注。",
+ "summary": "思维转文本技术正从科幻走向现实，大语言模型（LLM）的进步使研究人员能够通过非侵入式方法解码大脑活动并转化为文字。日本NTT的Horikawa开发了Mind Captioning方法，利用fMRI记录大脑活动，通过两阶段过程生成文本：先训练解码器将大脑活动映射到语义特征，再用掩码语言模型优化句子。该方法在日语母语者中测试，但能输出英语描述，展示了跨语言的语义解码能力。美国德克萨斯大学奥斯汀分校的Mishra团队则提出Thought2Text，结合指令微调的LLM与EEG信号生成文本，并推出隐私保护框架SENSE和减少语义漂移的SYNAPSE。此外，中国大连理工大学提出BCSR任务和SparkRetriever模型，Meta发布Brain2Qwerty v2，Anthropic推出自然语言自编码器。这些技术目前仍处于原理验证阶段，依赖大型设备和大量数据，但专家呼吁在开发早期就建立知情同意、隐私和用户控制等保障措施，以平衡临床应用的潜力与隐私风险。",
+ "points": [
+  "Horikawa的Mind Captioning利用fMRI和LLM，通过两阶段过程将大脑活动解码为文本，输出并非逐字转录而是语义解释。",
+  "Mishra的Thought2Text结合EEG信号与指令微调LLM，将脑电嵌入映射到文本空间，并推出隐私保护框架SENSE和减少语义漂移的SYNAPSE。",
+  "中国大连理工大学提出BCSR任务和SparkRetriever模型，用于从碎片化EEG信号中解码意图；Meta发布Brain2Qwerty v2实时句子解码管道；Anthropic推出自然语言自编码器解释Claude的数值过程。",
+  "当前技术依赖主动合作、大量数据收集和受控实验条件，尚不具备隐蔽读心能力，但专家呼吁在开发早期嵌入知情同意、隐私和用户控制等保护措施。",
+  "潜在应用集中在临床领域，如帮助非语言患者沟通、诊断阿尔茨海默病或癫痫，以及支持临床心理学和神经科学研究。"
+ ],
+ "terms": [
+  {
+   "en": "large language models (LLMs)",
+   "zh": "大语言模型"
+  },
+  {
+   "en": "functional magnetic resonance imaging (fMRI)",
+   "zh": "功能性磁共振成像"
+  },
+  {
+   "en": "electroencephalogram (EEG)",
+   "zh": "脑电图"
+  },
+  {
+   "en": "Mind Captioning",
+   "zh": "思维字幕"
+  },
+  {
+   "en": "Thought2Text",
+   "zh": "思维转文本"
+  },
+  {
+   "en": "agentic AI",
+   "zh": "代理式人工智能"
+  },
+  {
+   "en": "masked language model",
+   "zh": "掩码语言模型"
+  },
+  {
+   "en": "embeddings",
+   "zh": "嵌入"
+  },
+  {
+   "en": "in-context learning",
+   "zh": "上下文学习"
+  },
+  {
+   "en": "semantic drift",
+   "zh": "语义漂移"
+  }
+ ],
+ "mindmap": {
+  "title": "思维转文本\n技术进展与挑战",
+  "branches": [
+   {
+    "title": "背景与问题",
+    "children": [
+     "思维转文本技术从科幻走向现实",
+     "LLM推动非侵入式大脑活动解码",
+     "隐私和安全保障措施亟待建立"
+    ]
+   },
+   {
+    "title": "核心方法与机制",
+    "children": [
+     "Mind Captioning：fMRI+LLM两阶段解码",
+     "Thought2Text：EEG+指令微调LLM生成文本",
+     "BCSR、Brain2Qwerty v2等创新方法涌现"
+    ]
+   },
+   {
+    "title": "证据与案例",
+    "children": [
+     "Horikawa用日语母语者测试，输出英语描述",
+     "Mishra将EEG嵌入映射到文本空间",
+     "SENSE和SYNAPSE框架提升隐私与精度"
+    ]
+   },
+   {
+    "title": "影响与争议",
+    "children": [
+     "临床潜力：辅助沟通、诊断疾病",
+     "隐私担忧：个人数据与知情同意",
+     "专家呼吁开发早期嵌入保护措施"
+    ]
+   },
+   {
+    "title": "结论与展望",
+    "children": [
+     "技术仍处原理验证阶段",
+     "需平衡创新与伦理责任",
+     "未来或实现直接思维到行动"
+    ]
+   }
+  ]
+ },
+ "skip": []
+}

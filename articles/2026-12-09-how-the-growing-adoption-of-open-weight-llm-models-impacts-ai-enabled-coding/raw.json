@@ -1,0 +1,239 @@
+{
+ "id": 815365,
+ "date": "2026-12-09T14:04:30",
+ "date_gmt": "2026-12-09T19:04:30",
+ "guid": {
+  "rendered": "https://cacm.acm.org/?p=815365"
+ },
+ "modified": "2026-12-09T14:04:30",
+ "modified_gmt": "2026-12-09T19:04:30",
+ "slug": "how-the-growing-adoption-of-open-weight-llm-models-impacts-ai-enabled-coding",
+ "status": "publish",
+ "type": "post",
+ "link": "https://cacm.acm.org/news/how-the-growing-adoption-of-open-weight-llm-models-impacts-ai-enabled-coding/",
+ "title": {
+  "rendered": "How the Growing Adoption of Open-Weight LLM Models Impacts AI-Enabled Coding"
+ },
+ "content": {
+  "rendered": "\n<p class=\"wp-block-paragraph\">As organizations double down on AI-enabled coding, frontier coding tools such as Claude Code and Codex CI tools from Anthropic and OpenAI are consuming a larger and larger portion of their software development budgets. In fact,&nbsp;Uber capped developer spending&nbsp;after exhausting its annual AI budget in four months,<sup><a href=\"#seven\">7</a></sup> while&nbsp;Microsoft cancelled Claude Code licenses&nbsp;in favor of transitioning developers to GitHub Copilot.<sup><a href=\"#six\">6</a></sup></p>\n\n\n\n<p class=\"wp-block-paragraph\">That’s where open-weight LLM models and tools come in. These models, which include DeepSeek Harness, Kimi Code CLI, and Muse Glimmer, allow organizations to run models and their corresponding tools on their own systems and avoid surprise bills.<sup><a href=\"#five\">5</a></sup> Frontier lab-coding tools and enterprise plans moved from bundled-usage seat plans towards token-metered between late 2025 and mid-2026, which increased costs for many organizations.<sup><a href=\"#eight\">8</a></sup></p>\n\n\n\n<p class=\"wp-block-paragraph\">Open-weight models offer organizations, teams, and developers many advantages, along with some drawbacks. The advantages include lower costs, the ability to mix and match both open-weight and closed models, greater control, and the ability to train models on proprietary internal data. The drawbacks include the up-front technical work of getting a model running, the ongoing maintenance involved in upkeep and troubleshooting, and the responsibility for security and safety. </p>\n\n\n\n<p class=\"wp-block-paragraph\">“The obvious difference between open-weight and closed-weight models is the cost. Closed-weight models typically are run by commercial companies like OpenAI and Anthropic, and they charge a pretty high price per token,” said Toby Li, assistant professor in the Department of Computer Science and Engineering at the University of Notre Dame. “Open-weight models take more effort to set up—you have to find the hardware, set it up, and configure everything, which poses a significant technical barrier as well as the amount of time involved.”</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>The ABCs of Closed Weight, Open Weight, Open Source Models</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">In large language models, weights represent a model’s knowledge derived from training data, according to Stanford University Human-Centered Artificial Intelligence.<sup><a href=\"#nine\">9</a></sup> In a closed LLM model, weights are proprietary and are not disclosed to the user.<sup><a href=\"#three\">3</a></sup> In open-weight LLMs, weights are published so users can download, run, study, and modify them for their own needs.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Open weight differs from open source, although the two terms are sometimes used interchangeably. Open source models disclose the training data behind the model, which is not the case for most open weight or closed frontier LLMs.<sup><a href=\"#two\">2</a></sup> Currently, there are few open source models.</p>\n\n\n\n<p class=\"wp-block-paragraph\">An expansion of and access to open source models would catalyze innovation, said James Landay, Denning Director of the Stanford Institute for Human-Centered AI. “Any time you can see something and modify and understand something, that’s going to lead to more people with the skills to try new things,” he continued. “Right now, the number of people with the skills to build these models and understand them is in the hundreds or low thousands. Even with medium-sized models, open source is something that will lead to more knowledge spread across more people and therefore more new ideas and innovation.”</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Mixing and Matching Frontier and Open-Weight Models</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">As the performance of open-weight models improves, more developers, teams, and organizations are mixing and matching open-weight and frontier models to optimize their software development lifecycle.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“The capability gap has narrowed dramatically on the coding tasks that matter most in practice: code completion, bug fixing, and test generation, where open-weight models are now good enough that the binding constraint is usually integration and tooling, not raw model quality,” said Karan Dhir, principal AI product manager at a large biotechnology company. “The gap persists at the frontier: the hardest reasoning-heavy coding tasks still favor the largest closed models.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">For Anas Bahraoui, founder of ReviewIQ, an AI code review platform, mixing and matching makes sense in terms of what actually works for a specific product. “Closed models like Claude or Gemini are convenient because you can get very strong performance without managing the infrastructure yourself,” he said. “But you are also accepting a dependency on someone else’s API, pricing, limits, and data policies.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">“Open-weight models give you more control,” Bahraoui added. “You can decide where the model runs, keep sensitive code or data inside your own environment, and optimize around your own cost and latency requirements. The downside is obvious: now more of the infrastructure becomes your problem.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">As more developers, teams, and organizations turn to agentic AI-assisted coding, cost becomes a dominant factor in the decision between open-weight models and closed frontier models because agentic AI-assisted coding can use up to 1,000 times more tokens than code chats, according to a Microsoft and Stanford University-affiliated study.<sup><a href=\"#one\">1</a></sup> Open models can cost less than half the price of frontier coding models in agentic AI coding, according to a Faros study.<sup><a href=\"#four\">4</a></sup></p>\n\n\n\n<p class=\"wp-block-paragraph\">At the same time, self-hosting an open-weight model comes with costs such as the buying or leasing the sophisticated computer chips to run the model, as well as the cost of the engineers to set up, operate, and maintain the system internally.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Leveraging Open-Weight and Frontier LLMs for Coding Success</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">As open-weight models gain sophistication and frontier models get more expensive, developers, teams, and organizations are leveraging both types of models to enhance their software development lifecycles.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“One thing strategy developers are adopting is to use the most capable models, like Claude Fable, to do the planning around a project and break the task into smaller pieces,” said Li. “They come up with a plan of the steps they need to take to get a task done, then the open-weight models do the actual heavy lifting.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">“As the open-weight models get more and more capable, the bottleneck is less whether the model can write correct code that compiles because they can get it right nine of out ten or ninety-nine out of one-hundred times,” he added. “The problem turns more on interaction; how do you ensure what the code generated actually reflects what the developer actually wants and how do the interactions help developers to reflect on their interaction with the model to figure out what are the constraints that they want as a specification for the code. That part is where a more-capable model can be really useful.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">Yermek Ibrayev, CEO at Nxivo, an AI phone receptionist for small businesses, prefers open-weight models for narrow, well-specified work such as retrieval, extraction, classification, and short tool calls. “For long-multi-file work, the frontier closed models are still clearly ahead, and that’s where we use them,” he said.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>References</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"one\"></a>1. Bai, L., Huang, Z., Wang, X., Sun, J. et al. How Do AI Agents Spend Your Money? Analyzing and Predicting Token Consumption in Agentic Coding Tasks. <em>Microsoft Research</em> (April 2026); <a href=\"https://www.microsoft.com/en-us/research/publication/how-do-ai-agents-spend-your-money-analyzing-and-predicting-token-consumption-in-agentic-coding-tasks/\">https://www.microsoft.com/en-us/research/publication/how-do-ai-agents-spend-your-money-analyzing-and-predicting-token-consumption-in-agentic-coding-tasks/</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"two\"></a>2. Chavez-Mattos, L. Open-Weight AI Models vs. Closed Frontier Models: How to Choose for Your Agent Stack, <em>MindStudio.a</em>i (July 2, 2026); <a href=\"https://www.mindstudio.ai/blog/open-weight-vs-closed-frontier-models-agent-stack\">https://www.mindstudio.ai/blog/open-weight-vs-closed-frontier-models-agent-stack</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"three\"></a>3. Dhaliwal, P. Open-Weight vs Closed Frontier AI Models: Which Should You Use? <em>CodeConductor.ai</em> (Sept. 11, 2026); <a href=\"https://codeconductor.ai/blog/open-weight-vs-closed-frontier-ai-models/\">https://codeconductor.ai/blog/open-weight-vs-closed-frontier-ai-models/</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"four\"></a>4. Meldiner, R. Open Source vs. Frontier Models: Which are Best for Coding? <em>Faros</em> (June 25, 2026); <a href=\"https://www.faros.ai/blog/open-models-vs-frontier-models\">https://www.faros.ai/blog/open-models-vs-frontier-models</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"five\"></a>5. The State of Open Source AI. Mozilla.com (September 2026); <a href=\"https://stateofopensource.ai\">https://stateofopensource.ai</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"six\"></a>6. Okemwa, K. Microsoft cancels Claude Code licenses, shifting developers to GitHub Copilot CLI—a move likely driven by financial motives. <em>Windowscentral.com</em> (May 15, 2026); <a href=\"https://www.windowscentral.com/microsoft/microsoft-cancels-claude-code-licenses-shifting-developers-to-github-copilot-cli-a-move-likely-driven-by-financial-motives\">https://www.windowscentral.com/microsoft/microsoft-cancels-claude-code-licenses-shifting-developers-to-github-copilot-cli-a-move-likely-driven-by-financial-motives</a></p>\n\n\n\n<p class=\"wp-block-paragraph\">7. Uber Caps AI Coding Costs After Exhausting Annual Budget, <em>Pymnts.com</em> (June 26, 2026); <a href=\"https://www.pymnts.com/news/artificial-intelligence/2026/uber-caps-ai-coding-costs-after-using-up-annual-budget/\">https://www.pymnts.com/news/artificial-intelligence/2026/uber-caps-ai-coding-costs-after-using-up-annual-budget/</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"eight\"></a>8. Saran, C. Gartner: AI Coding Agents Will Cost More Than Real Developers, <em>ComputerWeekly.com</em> (June 24, 2026); <a href=\"https://www.computerweekly.com/news/366645054/Gartner-AI-coding-agents-will-cost-more-than-real-developers\">https://www.computerweekly.com/news/366645054/Gartner-AI-coding-agents-will-cost-more-than-real-developers</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"nine\"></a>9. What are Weights? Stanford University Human-Centered intelligence; <a href=\"https://hai.stanford.edu/ai-definitions/what-are-weights\">https://hai.stanford.edu/ai-definitions/what-are-weights</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><em><strong>Amy Buttell</strong> is a Silver Spring, MD-based technology, legal, and business journalist, content creator, writer, and ghostwriter.</em></p>\n",
+  "protected": false
+ },
+ "excerpt": {
+  "rendered": "<p>Cost is a dominant factor in the decision to use open-weight models or a closed frontier model.</p>",
+  "protected": false
+ },
+ "author": 14,
+ "featured_media": 816528,
+ "comment_status": "open",
+ "ping_status": "0",
+ "sticky": false,
+ "template": "",
+ "format": "standard",
+ "meta": {
+  "cacm_featured_image_credit": "",
+  "cacm_show_featured_image_credit": 0,
+  "byline": {
+   "profiles": [
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 20075,
+      "post_id": 776044
+     }
+    }
+   ]
+  },
+  "cacm_mu_open_graph_description": "",
+  "cacm_mu_open_graph_image": 0,
+  "cacm_mu_open_graph_title": "",
+  "cacm_acm_queue_branding_active": 0,
+  "cacm_plugin_open_graph_description": "",
+  "cacm_plugin_open_graph_image": 0,
+  "cacm_plugin_open_graph_title": "",
+  "video_embed_code": "",
+  "display_on_video_page": false,
+  "lede": "<p>Open-weight models offer organizations, teams, and developers many advantages, along with some drawbacks related to security and upkeep.</p>",
+  "table_of_contents": "",
+  "cacm_plugin_article_dl_pub_date": "",
+  "cacm_plugin_article_dl_url": "",
+  "cacm_plugin_article_pdf_url": "",
+  "cacm_plugin_article_copyright_text": "<p>&copy; 2026 ACM 0001-0782/26/12</p>",
+  "related_reading_search_string": "",
+  "related_reading_posts": [],
+  "_jetpack_newsletter_access": "",
+  "_jetpack_dont_email_post_to_subs": false,
+  "_jetpack_newsletter_tier_id": 0,
+  "_jetpack_memberships_contains_paywalled_content": false,
+  "_jetpack_hide_featured_image": false,
+  "_jetpack_featured_image_duplicate_dismissed": 0,
+  "_jetpack_feature_clip_id": 0,
+  "_jetpack_memberships_contains_paid_content": false,
+  "footnotes": "",
+  "jetpack_post_was_ever_published": false
+ },
+ "categories": [
+  20,
+  9
+ ],
+ "tags": [],
+ "issue": [],
+ "section": [
+  72
+ ],
+ "content-type": [],
+ "byline": [
+  20075
+ ],
+ "class_list": [
+  "post-815365",
+  "post",
+  "type-post",
+  "status-publish",
+  "format-standard",
+  "has-post-thumbnail",
+  "hentry",
+  "category-artificial-intelligence-machine-learning",
+  "category-software-engineering-and-programming-languages",
+  "section-news"
+ ],
+ "parsely": {
+  "version": "1.1.0",
+  "canonical_url": "https://acm.org/news/how-the-growing-adoption-of-open-weight-llm-models-impacts-ai-enabled-coding/",
+  "meta": {
+   "@context": "https://schema.org",
+   "@type": "NewsArticle",
+   "headline": "How the Growing Adoption of Open-Weight LLM Models Impacts AI-Enabled Coding",
+   "url": "http://cacm.acm.org/news/how-the-growing-adoption-of-open-weight-llm-models-impacts-ai-enabled-coding/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://cacm.acm.org/news/how-the-growing-adoption-of-open-weight-llm-models-impacts-ai-enabled-coding/"
+   },
+   "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/120926.News_.How-the-Growing-G.jpg?w=150&h=150&crop=1",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/12/120926.News_.How-the-Growing-G.jpg"
+   },
+   "articleSection": "Artificial Intelligence and Machine Learning",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Amy Buttell",
+     "url": "https://cacm.acm.org/author/amy-buttell/"
+    }
+   ],
+   "creator": [
+    "Amy Buttell"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Communications of the ACM",
+    "logo": ""
+   },
+   "keywords": [],
+   "dateCreated": "2026-12-09T19:04:30Z",
+   "datePublished": "2026-12-09T19:04:30Z",
+   "dateModified": "2026-12-09T19:04:30Z"
+  },
+  "rendered": "<script type=\"application/ld+json\" class=\"wp-parsely-metadata\">{\"@context\":\"https:\\/\\/schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"How the Growing Adoption of Open-Weight LLM Models Impacts AI-Enabled Coding\",\"url\":\"http:\\/\\/cacm.acm.org\\/news\\/how-the-growing-adoption-of-open-weight-llm-models-impacts-ai-enabled-coding\\/\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http:\\/\\/cacm.acm.org\\/news\\/how-the-growing-adoption-of-open-weight-llm-models-impacts-ai-enabled-coding\\/\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120926.News_.How-the-Growing-G.jpg?w=150&h=150&crop=1\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120926.News_.How-the-Growing-G.jpg\"},\"articleSection\":\"Artificial Intelligence and Machine Learning\",\"author\":[{\"@type\":\"Person\",\"name\":\"Amy Buttell\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/amy-buttell\\/\"}],\"creator\":[\"Amy Buttell\"],\"publisher\":{\"@type\":\"Organization\",\"name\":\"Communications of the ACM\",\"logo\":\"\"},\"keywords\":[],\"dateCreated\":\"2026-12-09T19:04:30Z\",\"datePublished\":\"2026-12-09T19:04:30Z\",\"dateModified\":\"2026-12-09T19:04:30Z\"}</script>",
+  "tracker_url": "https://cdn.parsely.com/keys/acm.org/p.js"
+ },
+ "authors": "Amy Buttell",
+ "jetpack_sharing_enabled": true,
+ "jetpack_featured_media_url": "https://cacm.acm.org/wp-content/uploads/2026/12/120926.News_.How-the-Growing-G.jpg",
+ "_links": {
+  "self": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815365",
+    "targetHints": {
+     "allow": [
+      "GET"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/types/post"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/users/14"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/comments?post=815365"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 19,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815365/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 816527,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/815365/revisions/816527"
+   }
+  ],
+  "wp:featuredmedia": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media/816528"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media?parent=815365"
+   }
+  ],
+  "wp:term": [
+   {
+    "taxonomy": "category",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/categories?post=815365"
+   },
+   {
+    "taxonomy": "post_tag",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/tags?post=815365"
+   },
+   {
+    "taxonomy": "issue",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/issue?post=815365"
+   },
+   {
+    "taxonomy": "section",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/section?post=815365"
+   },
+   {
+    "taxonomy": "content-type",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/content-type?post=815365"
+   },
+   {
+    "taxonomy": "byline",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/byline?post=815365"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}
