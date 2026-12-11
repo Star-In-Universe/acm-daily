@@ -559,7 +559,23 @@
       "date": "2026-12-09T14:04:30",
       "link": "https://cacm.acm.org/news/how-the-growing-adoption-of-open-weight-llm-models-impacts-ai-enabled-coding/",
       "section": "News"
+    },
+    {
+      "id": 816021,
+      "pushed_at": "2026-12-11T23:54:15+08:00",
+      "title": "Evaluations Should be Treated As Estimators",
+      "date": "2026-12-10T17:10:49",
+      "link": "https://cacm.acm.org/blogcacm/evaluations-should-be-treated-as-estimators/",
+      "section": "Blog@CACM"
+    },
+    {
+      "id": 816010,
+      "pushed_at": "2026-12-11T23:54:15+08:00",
+      "title": "Algorithms Keep Gig Workers in Motion",
+      "date": "2026-12-10T13:52:42",
+      "link": "https://cacm.acm.org/news/algorithms-keep-gig-workers-in-motion/",
+      "section": "News"
     }
   ],
-  "last_check": "2026-12-10T22:54:12+08:00"
+  "last_check": "2026-12-11T23:53:44+08:00"
 }

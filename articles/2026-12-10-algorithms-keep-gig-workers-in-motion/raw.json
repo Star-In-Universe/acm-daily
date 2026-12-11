@@ -1,0 +1,241 @@
+{
+ "id": 816010,
+ "date": "2026-12-10T13:52:42",
+ "date_gmt": "2026-12-10T18:52:42",
+ "guid": {
+  "rendered": "https://cacm.acm.org/?p=816010"
+ },
+ "modified": "2026-12-10T13:52:42",
+ "modified_gmt": "2026-12-10T18:52:42",
+ "slug": "algorithms-keep-gig-workers-in-motion",
+ "status": "publish",
+ "type": "post",
+ "link": "https://cacm.acm.org/news/algorithms-keep-gig-workers-in-motion/",
+ "title": {
+  "rendered": "Algorithms Keep Gig Workers in Motion"
+ },
+ "content": {
+  "rendered": "\n<p class=\"wp-block-paragraph\">The battle over workers’ rights is as old as labor itself. Yet as the gig economy accelerates and growing numbers of drivers, warehouse pickers, and content creators depend on an algorithm to drive their livelihood, they increasingly are looking for hacks and cheat sheets to level the playing field.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Contract laborers are building informal knowledge networks to decode black-box systems. At places like Reddit, Discord, Facebook, and in WhatsApp groups, they are swapping tips about which offers pay best, how to grab a break without being penalized, and how to keep their numbers up. They’re also turning to apps like <a href=\"https://gridwise.io/\">Gridwise</a> and <a href=\"https://www.ubercheats.info/\">UberCheats</a> to log miles and dollars en route to checking the company’s math.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“These platforms govern their income, which governs their lives,” said Sarah Florini, program director and associate professor of film and media studies at Arizona State University. Even a small trick can salvage a driver’s dinner rush or help a picker meet quota, and a well-timed post can amplify a creator’s views. Whether those workarounds add up to anything larger is less clear.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The open question, said EunJeong Cheon, assistant professor in the School of Information Studies at Syracuse University, is whether the know-how that workers trade online remains “a set of individual survival tactics,” or becomes “a foundation for workers to have a real say in how these systems are designed and governed.”</p>\n\n\n\n<h3 class=\"wp-block-heading\">A Question of Balance</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Workers have always found ways to push back against employers—from grumbling and petitions to slowdowns and outright strikes. What has changed in the app economy is that they now face a vague adversary: an algorithm. It sets pay, assigns tasks, and metes out penalties—typically with no human in the loop.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Gig workers and warehouse pickers must constantly guess what the rules are—and how they shape pay. In the case of drivers, if they turn down too many “undesirable” rides or choose only certain types of trips, the algorithm may penalize them. “There is information asymmetry built into platform work,” said Lindy Hernandez, a Ph.D. student at Penn State University who studied how gig drivers manage their work. “They don’t fully know what’s going on.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">Consider: when researchers examined Uber drivers in Colorado, they found that reality and perceptions were far apart. Drivers guessed that the company took a 55% cut but believed that 21.1% would be fair. Yet pay records showed the actual <a href=\"https://dl.acm.org/doi/10.1145/3769680\">average rate was 33%</a>—far less than what they feared. “This gap demonstrates that drivers had no transparency into how these pay systems worked,” said Dana Calacci, assistant professor in the College of Information Sciences and Technology at Penn State University.</p>\n\n\n\n<h3 class=\"wp-block-heading\">Moving Targets</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Even when workers figure out parts of the system, much remains hidden. Cheon, who <a href=\"https://dl.acm.org/doi/10.1145/3757409\">studied workers</a> in Amazon fulfillment centers, found that while individuals there generally have a “solid sense” of what the system measures, “what they lack is the full picture of how those numbers are judged and used.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">They also remain at the mercy of the algorithm. “Often the algorithm changes quite quickly, so as soon as the workers figure out how it works, they have to adapt again,” Florini said. The stakes can be high. For instance, when YouTube abruptly changed how it shared ad revenue in 2017, some creators lost <a href=\"https://bit.ly/4A0EEXx\">upwards of 90% of their income</a> overnight, she noted. In many cases, these individuals found themselves scrambling to make ends meet.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Platforms also actively steer behavior. A <em>New York Times</em> <a href=\"https://nyti.ms/4zlMKu4\">investigation</a> found that Uber used techniques drawn from video games and behavioral science to keep drivers on the road longer. Platforms “gamify it to try and get you to work a little bit longer,” Florini said. Creators, meanwhile, are pushed to post on a schedule the platform sets but never discloses. If they fall short, their posts may fall into the void. “The platform manipulates them,” she said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Workers also must cope with flaws and errors, Cheon said. In warehouse settings, “Nearly every worker described malfunctions, such as being suddenly logged out of a scanner, or conveyor breakdowns that hurt their rates through no fault of their own. When that happens, it’s the worker who has to explain the discrepancy to a manager,” she said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Frequently, workers simply absorb the costs of systems that favor the platform provider. “As more decisions about work are automated, I worry that workers will be expected to do even more to compensate for systems they have little power to change,” said Xinning Gui, assistant professor in the College of Information Sciences and Technology at Penn State University.</p>\n\n\n\n<h3 class=\"wp-block-heading\">Power in Numbers</h3>\n\n\n\n<p class=\"wp-block-paragraph\">As workers look to gain an advantage, subreddits, Discord channels, and Facebook groups become places to exchange both data analysis and folklore. Workers on every type of platform pore over data to see what tickles the algorithm: time of day, lighting, a trending topic. When something suddenly seems off, they check in with one another to find out whether the platform has changed something or if the algorithm has gone astray, Florini said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Over time, these hunches—and ensuing exchanges between workers—can grow into definable strategies. Workers often hunt for gaps in how a system measures them, hoping to buy a few seconds of rest. But the tricks that make the job more bearable also make them faster, Cheon said. The catch: once workers meet or exceed their targets, employers can move the goalposts, so a hack meant to ease the pressure ends up adding to it.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Other tactics focus on pay. For example, one Amazon Flex driver found that the pay on delivery shifts, which Amazon calls “blocks,” didn’t reliably predict how far a route would go. So, the driver adopted a $75 minimum to cover the risk of being sent far away. In some cases, “a strategy that appears to work doesn’t necessarily confirm the explanation behind it,” Gui said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Pooled data can also give workers leverage. For example, in Colorado, a drivers’ union tapped into data that Calacci’s team crowdsourced to help pass one of the first <a href=\"https://leg.colorado.gov/bills/sb24-075\">rideshare transparency laws</a> in the U.S. In Seattle, <a href=\"https://www.driversunionwa.org/deactivation\">Drivers Union</a>, a Teamsters affiliate, uses individual and pooled data to challenge deactivations and check whether rideshare platforms are abiding by local rules and laws. And in New York City, a settlement <a href=\"https://on.nyc.gov/4ikJGqJ\">between the city and DoorDash</a> allows workers to share pay data so the city can enforce minimum-pay standards. The crowdsourced monitoring system is being developed by Calacci’s group, the <a href=\"https://wao.cs.princeton.edu/\">Workers’ Algorithm Observatory</a>.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The changes in New York didn’t happen by accident. Investigators found that DoorDash had excluded certain trips and on-call times from its pay calculations, a practice completely hidden from workers. The company, which described the errors as “unintentional,” agreed to fork over $131.5 million in back pay and penalties.</p>\n\n\n\n<p class=\"wp-block-paragraph\">In the end, perhaps only one thing is clear: while gig workers and content creators frequently feel that the algorithm has the advantage, most aren’t about to give up. “People underestimate how savvy these workers are, and how much energy they put into understanding these platforms,” Florini said. “They are constantly trying to figure out new ways to penetrate the opacity.”</p>\n\n\n\n<p class=\"wp-block-paragraph\"><em><strong>Samuel Greengard </strong>is an author and journalist based in West Linn, OR, USA.</em></p>\n",
+  "protected": false
+ },
+ "excerpt": {
+  "rendered": "<p>Laborers in the gig economy work hard to keep up with evolving guidelines that can restrict their earnings.</p>",
+  "protected": false
+ },
+ "author": 14,
+ "featured_media": 816588,
+ "comment_status": "open",
+ "ping_status": "0",
+ "sticky": false,
+ "template": "",
+ "format": "standard",
+ "meta": {
+  "cacm_featured_image_credit": "",
+  "cacm_show_featured_image_credit": 0,
+  "byline": {
+   "profiles": [
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 148,
+      "post_id": 297
+     }
+    }
+   ]
+  },
+  "cacm_mu_open_graph_description": "",
+  "cacm_mu_open_graph_image": 0,
+  "cacm_mu_open_graph_title": "",
+  "cacm_acm_queue_branding_active": 0,
+  "cacm_plugin_open_graph_description": "",
+  "cacm_plugin_open_graph_image": 0,
+  "cacm_plugin_open_graph_title": "",
+  "video_embed_code": "",
+  "display_on_video_page": false,
+  "lede": "<p>Contract workers push back against their inscrutable boss: an algorithm.&nbsp;</p>",
+  "table_of_contents": "",
+  "cacm_plugin_article_dl_pub_date": "",
+  "cacm_plugin_article_dl_url": "",
+  "cacm_plugin_article_pdf_url": "",
+  "cacm_plugin_article_copyright_text": "<p>&copy; 2026 ACM 0001-0782/26/12</p>",
+  "related_reading_search_string": "",
+  "related_reading_posts": [],
+  "_jetpack_newsletter_access": "",
+  "_jetpack_dont_email_post_to_subs": false,
+  "_jetpack_newsletter_tier_id": 0,
+  "_jetpack_memberships_contains_paywalled_content": false,
+  "_jetpack_hide_featured_image": false,
+  "_jetpack_featured_image_duplicate_dismissed": 0,
+  "_jetpack_feature_clip_id": 0,
+  "_jetpack_memberships_contains_paid_content": false,
+  "footnotes": "",
+  "jetpack_post_was_ever_published": false
+ },
+ "categories": [
+  20,
+  7,
+  3
+ ],
+ "tags": [],
+ "issue": [],
+ "section": [
+  72
+ ],
+ "content-type": [],
+ "byline": [
+  148
+ ],
+ "class_list": [
+  "post-816010",
+  "post",
+  "type-post",
+  "status-publish",
+  "format-standard",
+  "has-post-thumbnail",
+  "hentry",
+  "category-artificial-intelligence-machine-learning",
+  "category-data-and-information",
+  "category-society",
+  "section-news"
+ ],
+ "parsely": {
+  "version": "1.1.0",
+  "canonical_url": "https://acm.org/news/algorithms-keep-gig-workers-in-motion/",
+  "meta": {
+   "@context": "https://schema.org",
+   "@type": "NewsArticle",
+   "headline": "Algorithms Keep Gig Workers in Motion",
+   "url": "http://cacm.acm.org/news/algorithms-keep-gig-workers-in-motion/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://cacm.acm.org/news/algorithms-keep-gig-workers-in-motion/"
+   },
+   "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/121026.News_.Algorithms-Keep-Gig-G.jpg?w=150&h=150&crop=1",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/12/121026.News_.Algorithms-Keep-Gig-G.jpg"
+   },
+   "articleSection": "Artificial Intelligence and Machine Learning",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Samuel Greengard",
+     "url": "https://cacm.acm.org/author/samuel-greengard/"
+    }
+   ],
+   "creator": [
+    "Samuel Greengard"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Communications of the ACM",
+    "logo": ""
+   },
+   "keywords": [],
+   "dateCreated": "2026-12-10T18:52:42Z",
+   "datePublished": "2026-12-10T18:52:42Z",
+   "dateModified": "2026-12-10T18:52:42Z"
+  },
+  "rendered": "<script type=\"application/ld+json\" class=\"wp-parsely-metadata\">{\"@context\":\"https:\\/\\/schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"Algorithms Keep Gig Workers in Motion\",\"url\":\"http:\\/\\/cacm.acm.org\\/news\\/algorithms-keep-gig-workers-in-motion\\/\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http:\\/\\/cacm.acm.org\\/news\\/algorithms-keep-gig-workers-in-motion\\/\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/121026.News_.Algorithms-Keep-Gig-G.jpg?w=150&h=150&crop=1\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/121026.News_.Algorithms-Keep-Gig-G.jpg\"},\"articleSection\":\"Artificial Intelligence and Machine Learning\",\"author\":[{\"@type\":\"Person\",\"name\":\"Samuel Greengard\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/samuel-greengard\\/\"}],\"creator\":[\"Samuel Greengard\"],\"publisher\":{\"@type\":\"Organization\",\"name\":\"Communications of the ACM\",\"logo\":\"\"},\"keywords\":[],\"dateCreated\":\"2026-12-10T18:52:42Z\",\"datePublished\":\"2026-12-10T18:52:42Z\",\"dateModified\":\"2026-12-10T18:52:42Z\"}</script>",
+  "tracker_url": "https://cdn.parsely.com/keys/acm.org/p.js"
+ },
+ "authors": "Samuel Greengard",
+ "jetpack_sharing_enabled": true,
+ "jetpack_featured_media_url": "https://cacm.acm.org/wp-content/uploads/2026/12/121026.News_.Algorithms-Keep-Gig-G.jpg",
+ "_links": {
+  "self": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816010",
+    "targetHints": {
+     "allow": [
+      "GET"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/types/post"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/users/14"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/comments?post=816010"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 16,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816010/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 816587,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816010/revisions/816587"
+   }
+  ],
+  "wp:featuredmedia": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media/816588"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media?parent=816010"
+   }
+  ],
+  "wp:term": [
+   {
+    "taxonomy": "category",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/categories?post=816010"
+   },
+   {
+    "taxonomy": "post_tag",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/tags?post=816010"
+   },
+   {
+    "taxonomy": "issue",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/issue?post=816010"
+   },
+   {
+    "taxonomy": "section",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/section?post=816010"
+   },
+   {
+    "taxonomy": "content-type",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/content-type?post=816010"
+   },
+   {
+    "taxonomy": "byline",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/byline?post=816010"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "title": "Evaluations Should be Treated As Estimators",
+ "lede": "Working with machine learning measurement systems raises questions of whether A/B testing is always the ground truth.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "Every machine learning team goes through the cycle of iterative model improvements. A candidate model is proposed, and the offline metrics look promising. The hold-out loss decreases, a benchmark metric goes up, and slice error rate holds steady. But only when the online A/B test results show the guardrail metric changing negatively does the model go back to the drawing board."
+  },
+  {
+   "type": "p",
+   "en": "Working on machine learning measurement systems has made me question whether the A/B test is always ground truth. Multiple times, I have sat through launch reviews where the offline metrics and online experiments have disagreed, and the conversation runs in circles. Often neither offline metrics nor A/B online experiments are “broken;” rather, they are operating under a different set of hidden assumptions. In the end, the real issue is that all layers of the evaluation stack are estimators with their own statistical biases, variance, and blind spots."
+  },
+  {
+   "type": "h",
+   "en": "Benchmarks as Noisy Proxies"
+  },
+  {
+   "type": "p",
+   "en": "A better approach is to treat all evaluations (offline loss, benchmark metric, and the online experiment) as estimators. Each one approximates real-world goals like helpfulness and long-term user value from noisy and biased proxies. This shift in how evaluation is viewed can be directly noted in the research community, where in March 2026, NeurIPS renamed the “Datasets and Benchmarks” track to “Evaluations & Datasets” to reflect the evolution that “evaluation itself becomes an object of scientific study.” The track chairs now ask the dataset authors to state “under what assumptions those claims are valid, and what limitations constrain them.”"
+  },
+  {
+   "type": "p",
+   "en": "Benchmarks often carry the central risk of construct validity, i.e., a failure to measure what matters. This can be seen in NeurIPS 2025, Bean et al., a review of 445 large language model (LLM) benchmarks across leading venues of ML and NLP research. Among benchmarks with definitions, roughly half (47.8%) of them evaluate abstract phenomena such as “reasoning” or “harmlessness” without providing a clear or uncontested definition and only half justify whether the tasks really measure what they represent. Further, fewer than 10% utilize complete real-world tasks, and only 16% state the statistical tests or uncertainty estimates to compare results."
+  },
+  {
+   "type": "h",
+   "en": "Even A/B Tests Can Pick the Wrong Winner"
+  },
+  {
+   "type": "p",
+   "en": "It is widely accepted that offline evaluations are noisy and biased, and online A/B testing provides a more reliable representation of real-world performance. Yet, a KDD 2026 paper by Konishi et al. shows that this intuition can break down when comparing two similar algorithms, under finite A/B traffic, where the sampling variance outweighs the offline bias. In their experiments, the standard A/B sample-mean comparison selected the wrong winner 27.5% of the time, compared to 9% for offline inverse propensity scoring (IPS). Each arm in the A/B test runs on an independent split of users, so sampling noise does not cancel out. Meanwhile, offline evaluation uses shared offline data inducing a positive correlation, cancelling out the sampling noise. It shows that an A/B test should be treated as a statistical estimator subject to bias and variance, instead of ground truth."
+  },
+  {
+   "type": "p",
+   "en": "Production systems routinely strain statistical assumptions, as Larsen et al. survey in a 2024 review in The American Statistician. They mention multiple recurring fault lines in online controlled experiments: heterogeneous treatment effects, wherein subgroups respond differently from the overall treatment effect; short-term results that diverge from long-term outcomes; optional stopping that inflates error rates; and Stable Unit Treatment Value Assumption (SUTVA) violation through user leakage or interference. For example, if a ride-hailing app tests a new pricing change with treated riders booking more rides, fewer drivers are now available for the control group."
+  },
+  {
+   "type": "h",
+   "en": "Four Habits for More Trustworthy Evaluations"
+  },
+  {
+   "type": "p",
+   "en": "In launch reviews that I have been a part of, treating evaluations as estimators changes the conversation from “which metric is right?” to “which assumption broke?” Here are four practical guidelines I find useful:"
+  },
+  {
+   "type": "li",
+   "en": "Create an assumption spec for all metrics: Before interpreting any benchmark, make a note of the target real-world quantity, observable proxy, assumptions linking them, and invalidations."
+  },
+  {
+   "type": "li",
+   "en": "Require uncertainty bounds and health checks by default: Report statistical tests and uncertainty bounds for offline benchmarks, and gate online experiments with health checks like A/A testing."
+  },
+  {
+   "type": "li",
+   "en": "Measure benchmark validity before optimization: Run a construct-validity check (using Bean et al.’s checklist) validating real usage that cannot be overfit."
+  },
+  {
+   "type": "li",
+   "en": "Use offline-online disagreement as a diagnostic: If the offline evaluation diverges from online testing, validate and understand where the assumption was broken (offline proxy bias, interference, or other factors)."
+  },
+  {
+   "type": "p",
+   "en": "To make this concrete, consider a scenario: a ranking model update lowers the hold-out loss and lifts the click-through-rate over seven days in an online A/B experiment. But the guardrail metric of repeat visits is going down. Laying out the assumption spec for each estimator makes this disagreement legible:"
+  },
+  {
+   "type": "p",
+   "en": "With the assumptions outlined in the table, the team leaves with concrete next steps, such as increasing the experiment window, validating whether the repeat visits are noisy or has statistical significance, and testing whether the model is rewarding short-term behavior over long-term value."
+  },
+  {
+   "type": "p",
+   "en": "Model evaluation is a leaky abstraction over the systems and people it serves. As machine learning models become more pervasive, their evaluative claims are as important as the model architecture. Benchmarks are imperfect, and A/B tests have blind spots, but neither flaw is a reason to abandon them. Rather, we should be treating evaluation as an estimator instead of ground truth and stating any assumptions made along the way."
+  },
+  {
+   "type": "p",
+   "en": "Disclosure: I used Grammarly and Gemini to fix grammatical errors and rephrasing only."
+  }
+ ],
+ "tail": [
+  "## References",
+  "1. Bean, A.M. et al. Measuring what Matters: Construct Validity in Large Language Model Benchmarks. In Proceedings of the 39th Conference on Neural Information Processing Systems (NeurIPS 2025), Datasets and Benchmarks Track; https://arxiv.org/abs/2511.04703",
+  "2. Larsen, N., Stallrich, J., Sengupta, S., Deng, A. et al. Statistical Challenges in Online Controlled Experiments: A Review of A/B Testing Methodology. The American Statistician 78, 2 (2024), 135–149; https://arxiv.org/abs/2212.11366",
+  "3. Konishi, K., Ushiku, M., and Saito, Y. A More Accurate Algorithm Comparison through A/B Testing using Offline Evaluation Methods. In Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD ’26); https://arxiv.org/abs/2607.01958",
+  "4. Palla, K., Schrouff, J., Drouin, A., Wu, L., et al. Introducing the Evaluations & Datasets Track at NeurIPS 2026. NeurIPS Blog (Mar. 23, 2026); https://blog.neurips.cc/2026/03/23/introducing-the-evaluations-datasets-track-at-neurips-2026/",
+  "Ankush Mishra is a Machine Learning Engineer at Google. The views expressed in this post are his own and do not represent those of his employer."
+ ]
+}
