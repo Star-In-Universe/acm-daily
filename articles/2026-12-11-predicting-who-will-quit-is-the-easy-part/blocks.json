@@ -1,0 +1,93 @@
+{
+ "title": "Predicting Who Will Quit Is the Easy Part",
+ "lede": "Employee retention models pose difficulties for small firms.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "In a company of 25 people, a list of employees at high risk of leaving is not a statistic. It is three or four names, and the manager reading it will see those people at work the next morning. That one fact changes most of what matters about a machine learning model for employee retention, and very little of it shows up in the accuracy table."
+  },
+  {
+   "type": "p",
+   "en": "Earlier this year, I co-authored a conference paper with commerce and computer science researchers in India on predicting employee attrition in small-scale enterprises. The study combined HR records with commerce data such as sales contribution and workload, trained ensemble models to give each employee a risk score, and attached suggested actions to the score: mentoring, an incentive adjustment, flexible hours. Small firms rarely have an HR analytics function, so the appeal is easy to see. What I want to look at here is the part a paper like that does not reach, which is what happens once the score is in the hands of the owner of a small manufacturing unit."
+  },
+  {
+   "type": "h",
+   "en": "Small Data Means Named People"
+  },
+  {
+   "type": "p",
+   "en": "In a large enterprise, attrition analytics tend to reach managers as aggregates: turnover by department, by tenure band, by site. Individual scores, where they exist at all, sit behind access controls, and a people-analytics team. A small firm has none of that distance. The person who reads the score also decides the bonus, assigns the shifts, and works at the next bench. Anonymization is weaker than it looks, too. In a team of eight, “Second-year sales staff with low satisfaction scores” may describe exactly one person."
+  },
+  {
+   "type": "p",
+   "en": "So the first design questions are not about the model. Who can see an individual score? Is it displayed at all, or only used to suggest where the owner should spend time? Does the employee know the score exists? A system that answers these badly can do harm even when every prediction it makes is correct."
+  },
+  {
+   "type": "h",
+   "en": "Acting on the Prediction Changes What It Predicts"
+  },
+  {
+   "type": "p",
+   "en": "A retention model exists to be acted on. If it flags someone as high-risk and the manager responds with a conversation, a raise, or a new role, the person may well stay. Was the prediction wrong, or did it work? The data alone cannot say. Perdomo and colleagues call predictions that influence the outcome they are meant to predict performative, and they show why routine retraining in that setting keeps chasing a moving target."
+  },
+  {
+   "type": "p",
+   "en": "This bites any design that retrains on its own history, as ours did, adding records in each cycle. After a few rounds, the labels describe what happened under the interventions, not what would have happened without them, and the model can learn that high-risk employees tend to stay because the firm kept stepping in. The fixes are practical rather than clever. Record every action taken because of a score as data, next to the outcome. Model that action explicitly instead of letting it leak into the labels. Judge the system by retention over time, not by how well it predicts its own past."
+  },
+  {
+   "type": "p",
+   "en": "The inputs move as well. Some of the strongest features in models like this come from employee surveys, job satisfaction above all. Once people learn that the survey feeds a flight-risk score, some of them will answer it differently. From then on the model is measuring how employees want to be seen, which is a different thing."
+  },
+  {
+   "type": "h",
+   "en": "The Recommendation is the Decision"
+  },
+  {
+   "type": "p",
+   "en": "The part of the pipeline that looks most like a convenience is the part I would treat most carefully. “High risk, low satisfaction: introduce recognition” reads like decision support. In a small firm it tends to become the decision. It also carries a fairness problem the model cannot see. If incentives follow predicted flight risk, the steady employees who never look like leaving learn that looking like leaving is how you get a raise."
+  },
+  {
+   "type": "p",
+   "en": "Regulators have reached a similar view. The EU AI Act classifies AI systems used to make decisions affecting the terms of work relationships, or to monitor and evaluate workers’ performance and behavior, as high-risk. Few small firms with a retention dashboard would describe themselves as deploying a high-risk AI system. Whether or not the law reaches a particular firm, the point stands. A person owns that recommendation, and the logic that turns a score into an action is a policy. It should be written down, reviewed, and open to challenge, not buried as a lookup table in the software."
+  },
+  {
+   "type": "h",
+   "en": "Questions I Would Ask Before Switching One On"
+  },
+  {
+   "type": "li",
+   "en": "Who will see individual scores, and could anyone with access pick out a person from the aggregates?"
+  },
+  {
+   "type": "li",
+   "en": "Will employees be told the system exists and what data it uses?"
+  },
+  {
+   "type": "li",
+   "en": "Is every action taken because of a score recorded, so the next model can be evaluated honestly?"
+  },
+  {
+   "type": "li",
+   "en": "Who decides what follows a score, and how can an employee question it?"
+  },
+  {
+   "type": "li",
+   "en": "A year from now, how will you know whether retention improved, rather than whether the model agreed with itself?"
+  },
+  {
+   "type": "p",
+   "en": "None of this is an argument against the technology. Small firms lose a great deal when a skilled person leaves, and a model that surfaces early signals can help an owner pay attention in time. But the accuracy table is the easy part. The prediction is about someone the owner knows, acting on it changes it, and the suggested action is a management decision. Those are design problems, and they deserve as much care as the model."
+  },
+  {
+   "type": "p",
+   "en": "Disclosure: The author used an AI writing tool in drafting this post, has reviewed the text, and agrees with its conclusions."
+  }
+ ],
+ "tail": [
+  "References",
+  "1. Brindha Devi, E., Sanjeevan, B., Shalini, C., Babu, M. et al. Artificial intelligence with human resource management and commerce methods in small-scale industrial sectors. In Proceedings of the 2026 International Conference on Green Technologies and Sustainable Solutions (GTSS). IEEE (2026), 1068–1074; https://doi.org/10.1109/GTSS68743.2026.11679637",
+  "2. Perdomo, J.C., Zrnic, T., Mendler-Dünner, C., and Hardt, M. Performative prediction. In Proceedings of the 37th International Conference on Machine Learning. PMLR 119 (2020), 7599–7609; https://proceedings.mlr.press/v119/perdomo20a.html",
+  "3. Regulation (EU) 2024/1689 of the European Parliament and of the Council (Artificial Intelligence Act), Annex III, point 4(b). Official Journal of the European Union (2024); https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+  "Madhavan Babu is a senior cloud and data engineering practitioner with more than 24 years of experience designing and modernizing enterprise cloud, data, and AI platforms across regulated industries. He is an IEEE Senior Member, an ACM Professional Member, and a peer reviewer for ACM Transactions on Internet Technology."
+ ]
+}

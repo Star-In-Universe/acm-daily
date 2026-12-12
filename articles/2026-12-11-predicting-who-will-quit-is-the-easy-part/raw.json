@@ -1,0 +1,243 @@
+{
+ "id": 816110,
+ "date": "2026-12-11T15:53:20",
+ "date_gmt": "2026-12-11T20:53:20",
+ "guid": {
+  "rendered": "https://cacm.acm.org/?p=816110"
+ },
+ "modified": "2026-12-11T15:53:20",
+ "modified_gmt": "2026-12-11T20:53:20",
+ "slug": "predicting-who-will-quit-is-the-easy-part",
+ "status": "publish",
+ "type": "post",
+ "link": "https://cacm.acm.org/blogcacm/predicting-who-will-quit-is-the-easy-part/",
+ "title": {
+  "rendered": "Predicting Who Will Quit Is the Easy Part"
+ },
+ "content": {
+  "rendered": "\n<p class=\"wp-block-paragraph\">In a company of 25 people, a list of employees at high risk of leaving is not a statistic. It is three or four names, and the manager reading it will see those people at work the next morning. That one fact changes most of what matters about a machine learning model for employee retention, and very little of it shows up in the accuracy table.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Earlier this year, I co-authored a conference paper with commerce and computer science researchers in India on predicting employee attrition in small-scale enterprises.<sup><a href=\"#one\">1</a></sup> The study combined HR records with commerce data such as sales contribution and workload, trained ensemble models to give each employee a risk score, and attached suggested actions to the score: mentoring, an incentive adjustment, flexible hours. Small firms rarely have an HR analytics function, so the appeal is easy to see. What I want to look at here is the part a paper like that does not reach, which is what happens once the score is in the hands of the owner of a small manufacturing unit.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>Small Data Means Named People</strong></h3>\n\n\n\n<p class=\"wp-block-paragraph\">In a large enterprise, attrition analytics tend to reach managers as aggregates: turnover by department, by tenure band, by site. Individual scores, where they exist at all, sit behind access controls, and a people-analytics team. A small firm has none of that distance. The person who reads the score also decides the bonus, assigns the shifts, and works at the next bench. Anonymization is weaker than it looks, too. In a team of eight, “Second-year sales staff with low satisfaction scores” may describe exactly one person.</p>\n\n\n\n<p class=\"wp-block-paragraph\">So the first design questions are not about the model. Who can see an individual score? Is it displayed at all, or only used to suggest where the owner should spend time? Does the employee know the score exists? A system that answers these badly can do harm even when every prediction it makes is correct.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>Acting on the Prediction Changes What It Predicts</strong></h3>\n\n\n\n<p class=\"wp-block-paragraph\">A retention model exists to be acted on. If it flags someone as high-risk and the manager responds with a conversation, a raise, or a new role, the person may well stay. Was the prediction wrong, or did it work? The data alone cannot say. Perdomo and colleagues call predictions that influence the outcome they are meant to predict performative, and they show why routine retraining in that setting keeps chasing a moving target.<sup><a href=\"#two\">2</a></sup></p>\n\n\n\n<p class=\"wp-block-paragraph\">This bites any design that retrains on its own history, as ours did, adding records in each cycle. After a few rounds, the labels describe what happened under the interventions, not what would have happened without them, and the model can learn that high-risk employees tend to stay because the firm kept stepping in. The fixes are practical rather than clever. Record every action taken because of a score as data, next to the outcome. Model that action explicitly instead of letting it leak into the labels. Judge the system by retention over time, not by how well it predicts its own past.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The inputs move as well. Some of the strongest features in models like this come from employee surveys, job satisfaction above all. Once people learn that the survey feeds a flight-risk score, some of them will answer it differently. From then on the model is measuring how employees want to be seen, which is a different thing.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>The Recommendation is the Decision</strong></h3>\n\n\n\n<p class=\"wp-block-paragraph\">The part of the pipeline that looks most like a convenience is the part I would treat most carefully. “High risk, low satisfaction: introduce recognition” reads like decision support. In a small firm it tends to become the decision. It also carries a fairness problem the model cannot see. If incentives follow predicted flight risk, the steady employees who never look like leaving learn that looking like leaving is how you get a raise.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Regulators have reached a similar view. The EU AI Act classifies AI systems used to make decisions affecting the terms of work relationships, or to monitor and evaluate workers’ performance and behavior, as high-risk.<sup><a href=\"#three\">3</a></sup> Few small firms with a retention dashboard would describe themselves as deploying a high-risk AI system. Whether or not the law reaches a particular firm, the point stands. A person owns that recommendation, and the logic that turns a score into an action is a policy. It should be written down, reviewed, and open to challenge, not buried as a lookup table in the software.</p>\n\n\n\n<h3 class=\"wp-block-heading\"><strong>Questions I Would Ask Before Switching One On</strong></h3>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Who will see individual scores, and could anyone with access pick out a person from the aggregates?</li>\n\n\n\n<li>Will employees be told the system exists and what data it uses?</li>\n\n\n\n<li>Is every action taken because of a score recorded, so the next model can be evaluated honestly?</li>\n\n\n\n<li>Who decides what follows a score, and how can an employee question it?</li>\n\n\n\n<li>A year from now, how will you know whether retention improved, rather than whether the model agreed with itself?</li>\n</ul>\n\n\n\n<p class=\"wp-block-paragraph\">None of this is an argument against the technology. Small firms lose a great deal when a skilled person leaves, and a model that surfaces early signals can help an owner pay attention in time. But the accuracy table is the easy part. The prediction is about someone the owner knows, acting on it changes it, and the suggested action is a management decision. Those are design problems, and they deserve as much care as the model.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Disclosure</strong>: The author used an AI writing tool in drafting this post, has reviewed the text, and agrees with its conclusions.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>References</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">1.&nbsp;Brindha Devi, E., Sanjeevan, B., Shalini, C., Babu, M. et al. Artificial intelligence with human resource management and commerce methods in small-scale industrial sectors. In <em>Proceedings of the 2026 International Conference on Green Technologies and Sustainable Solutions</em> (<em>GTSS</em>). IEEE (2026), 1068–1074; <a href=\"https://doi.org/10.1109/GTSS68743.2026.11679637\">https://doi.org/10.1109/GTSS68743.2026.11679637</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"two\"></a>2.&nbsp;Perdomo, J.C., Zrnic, T., Mendler-Dünner, C., and Hardt, M. Performative prediction. In <em>Proceedings of the 37th International Conference on Machine Learning</em>. PMLR 119 (2020), 7599–7609; <a href=\"https://proceedings.mlr.press/v119/perdomo20a.html\">https://proceedings.mlr.press/v119/perdomo20a.html</a></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a id=\"three\"></a>3.&nbsp;Regulation (EU) 2024/1689 of the European Parliament and of the Council (Artificial Intelligence Act), Annex III, point 4(b). Official Journal of the European Union (2024); <a href=\"https://eur-lex.europa.eu/eli/reg/2024/1689/oj\">https://eur-lex.europa.eu/eli/reg/2024/1689/oj</a></p>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"350\" height=\"350\" src=\"https://cacm.acm.org/wp-content/uploads/2026/08/Madhavan-Babu.081826.BLOG-350.jpg?w=350\" alt=\"Madhavan Babu\" class=\"wp-image-811660\" srcset=\"https://cacm.acm.org/wp-content/uploads/2026/08/Madhavan-Babu.081826.BLOG-350.jpg 350w, https://cacm.acm.org/wp-content/uploads/2026/08/Madhavan-Babu.081826.BLOG-350.jpg?resize=150,150 150w, https://cacm.acm.org/wp-content/uploads/2026/08/Madhavan-Babu.081826.BLOG-350.jpg?resize=300,300 300w\" sizes=\"auto, (max-width: 350px) 100vw, 350px\" /></figure>\n\n\n\n<p class=\"wp-block-paragraph\"><em><strong>Madhavan Babu </strong>is a senior cloud and data engineering practitioner with more than 24 years of experience designing and modernizing enterprise cloud, data, and AI platforms across regulated industries. He is an IEEE Senior Member, an ACM Professional Member, and a peer reviewer for </em>ACM Transactions on Internet Technology.</p>\n",
+  "protected": false
+ },
+ "excerpt": {
+  "rendered": "<p>Systems that give employees a risk score can do harm even when every prediction they make is correct.</p>",
+  "protected": false
+ },
+ "author": 14,
+ "featured_media": 816658,
+ "comment_status": "open",
+ "ping_status": "0",
+ "sticky": false,
+ "template": "",
+ "format": "standard",
+ "meta": {
+  "cacm_featured_image_credit": "",
+  "cacm_show_featured_image_credit": 0,
+  "byline": {
+   "profiles": [
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 20475,
+      "post_id": 811424
+     }
+    }
+   ]
+  },
+  "cacm_mu_open_graph_description": "",
+  "cacm_mu_open_graph_image": 0,
+  "cacm_mu_open_graph_title": "",
+  "cacm_acm_queue_branding_active": 0,
+  "cacm_plugin_open_graph_description": "",
+  "cacm_plugin_open_graph_image": 0,
+  "cacm_plugin_open_graph_title": "",
+  "video_embed_code": "",
+  "display_on_video_page": false,
+  "lede": "<p>Employee retention models pose difficulties for small firms.&nbsp;</p>",
+  "table_of_contents": "",
+  "cacm_plugin_article_dl_pub_date": "",
+  "cacm_plugin_article_dl_url": "",
+  "cacm_plugin_article_pdf_url": "",
+  "cacm_plugin_article_copyright_text": "<p>&copy; 2026 Copyright held by the owner/author(s).</p>",
+  "related_reading_search_string": "",
+  "related_reading_posts": [],
+  "_jetpack_newsletter_access": "",
+  "_jetpack_dont_email_post_to_subs": false,
+  "_jetpack_newsletter_tier_id": 0,
+  "_jetpack_memberships_contains_paywalled_content": false,
+  "_jetpack_hide_featured_image": false,
+  "_jetpack_featured_image_duplicate_dismissed": 0,
+  "_jetpack_feature_clip_id": 0,
+  "_jetpack_memberships_contains_paid_content": false,
+  "footnotes": "",
+  "jetpack_post_was_ever_published": false
+ },
+ "categories": [
+  20,
+  4,
+  7,
+  8
+ ],
+ "tags": [],
+ "issue": [],
+ "section": [
+  164
+ ],
+ "content-type": [],
+ "byline": [
+  20475
+ ],
+ "class_list": [
+  "post-816110",
+  "post",
+  "type-post",
+  "status-publish",
+  "format-standard",
+  "has-post-thumbnail",
+  "hentry",
+  "category-artificial-intelligence-machine-learning",
+  "category-computing-profession",
+  "category-data-and-information",
+  "category-security-and-privacy",
+  "section-blogcacm"
+ ],
+ "parsely": {
+  "version": "1.1.0",
+  "canonical_url": "https://acm.org/blogcacm/predicting-who-will-quit-is-the-easy-part/",
+  "meta": {
+   "@context": "https://schema.org",
+   "@type": "NewsArticle",
+   "headline": "Predicting Who Will Quit Is the Easy Part",
+   "url": "http://cacm.acm.org/blogcacm/predicting-who-will-quit-is-the-easy-part/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://cacm.acm.org/blogcacm/predicting-who-will-quit-is-the-easy-part/"
+   },
+   "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/121126.BLOG_.Predicting-Who-G.jpg?w=150&h=150&crop=1",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/12/121126.BLOG_.Predicting-Who-G.jpg"
+   },
+   "articleSection": "Artificial Intelligence and Machine Learning",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Madhavan Babu",
+     "url": "https://cacm.acm.org/author/madhavan-babu/"
+    }
+   ],
+   "creator": [
+    "Madhavan Babu"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Communications of the ACM",
+    "logo": ""
+   },
+   "keywords": [],
+   "dateCreated": "2026-12-11T20:53:20Z",
+   "datePublished": "2026-12-11T20:53:20Z",
+   "dateModified": "2026-12-11T20:53:20Z"
+  },
+  "rendered": "<script type=\"application/ld+json\" class=\"wp-parsely-metadata\">{\"@context\":\"https:\\/\\/schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"Predicting Who Will Quit Is the Easy Part\",\"url\":\"http:\\/\\/cacm.acm.org\\/blogcacm\\/predicting-who-will-quit-is-the-easy-part\\/\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http:\\/\\/cacm.acm.org\\/blogcacm\\/predicting-who-will-quit-is-the-easy-part\\/\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/121126.BLOG_.Predicting-Who-G.jpg?w=150&h=150&crop=1\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/121126.BLOG_.Predicting-Who-G.jpg\"},\"articleSection\":\"Artificial Intelligence and Machine Learning\",\"author\":[{\"@type\":\"Person\",\"name\":\"Madhavan Babu\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/madhavan-babu\\/\"}],\"creator\":[\"Madhavan Babu\"],\"publisher\":{\"@type\":\"Organization\",\"name\":\"Communications of the ACM\",\"logo\":\"\"},\"keywords\":[],\"dateCreated\":\"2026-12-11T20:53:20Z\",\"datePublished\":\"2026-12-11T20:53:20Z\",\"dateModified\":\"2026-12-11T20:53:20Z\"}</script>",
+  "tracker_url": "https://cdn.parsely.com/keys/acm.org/p.js"
+ },
+ "authors": "Madhavan Babu",
+ "jetpack_sharing_enabled": true,
+ "jetpack_featured_media_url": "https://cacm.acm.org/wp-content/uploads/2026/12/121126.BLOG_.Predicting-Who-G.jpg",
+ "_links": {
+  "self": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816110",
+    "targetHints": {
+     "allow": [
+      "GET"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/types/post"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/users/14"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/comments?post=816110"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 7,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816110/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 816665,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816110/revisions/816665"
+   }
+  ],
+  "wp:featuredmedia": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media/816658"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media?parent=816110"
+   }
+  ],
+  "wp:term": [
+   {
+    "taxonomy": "category",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/categories?post=816110"
+   },
+   {
+    "taxonomy": "post_tag",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/tags?post=816110"
+   },
+   {
+    "taxonomy": "issue",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/issue?post=816110"
+   },
+   {
+    "taxonomy": "section",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/section?post=816110"
+   },
+   {
+    "taxonomy": "content-type",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/content-type?post=816110"
+   },
+   {
+    "taxonomy": "byline",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/byline?post=816110"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}

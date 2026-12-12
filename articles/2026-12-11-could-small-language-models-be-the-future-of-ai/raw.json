@@ -1,0 +1,243 @@
+{
+ "id": 816146,
+ "date": "2026-12-11T16:56:00",
+ "date_gmt": "2026-12-11T21:56:00",
+ "guid": {
+  "rendered": "https://cacm.acm.org/?p=816146"
+ },
+ "modified": "2026-12-11T16:56:00",
+ "modified_gmt": "2026-12-11T21:56:00",
+ "slug": "could-small-language-models-be-the-future-of-ai",
+ "status": "publish",
+ "type": "post",
+ "link": "https://cacm.acm.org/news/could-small-language-models-be-the-future-of-ai/",
+ "title": {
+  "rendered": "Could Small Language Models be the Future of AI?"
+ },
+ "content": {
+  "rendered": "\n<p class=\"wp-block-paragraph\">The adoption of AI and of AI agents has been striking and may still be in the early stages. And while it makes work and other pursuits easier, there are also concerns. Training and running LLMs that power frontier AI systems depends on advanced chips and parallel computing. The infrastructure is hosted in datacenters that use up <a href=\"https://dl.acm.org/doi/full/10.1145/3703788\">a huge amount of energy</a> and land. </p>\n\n\n\n<p class=\"wp-block-paragraph\">“Creating more scalable ways to actually put these technologies in people&#8217;s hands is becoming an imperative,” says Jon Saad-Falcon, a joint computer science Ph.D. and MBA student at Stanford University in California.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Researchers have therefore been investigating whether small language models (SLMs) could be better suited to handling the same tasks as LLMs. Although the definition of an SLM can vary, it is widely considered to be a model with less than 10 billion parameters that can be run locally on devices such as laptops or smartphones, without requiring the use of datacenters. LLMs have often been used by default, but SLMs could save on resources if they can do a job just as well.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Since 2023, big tech companies have been distilling their LLMs into more compact versions. In a study published last year, Saad-Falcon and his colleagues looked at how 20 smaller, local models from different hardware families, such as Google’s Gemma3 and IBM’s Granite4, performed on one million different types of queries such as chats, general reasoning tasks, and coding compared to state-of-the-art LLMs. The team also developed a metric called <a href=\"https://arxiv.org/pdf/2511.07885\">intelligence per watt</a>, which is accuracy divided by the power used while answering a query, to quantify the skill of a model versus its efficiency.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The researchers found the smaller models could competently answer over 88% of prompts and reasoning queries while consuming far fewer resources than LLMs. Saad-Falcon said he was surprised by the scale of the margin when these queries were routed to SLMs. Larger models handled items the smaller models couldn’t, such as complex math and coding problems.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“I didn&#8217;t expect to see 60% to 80% savings when it came to dollar cost, energy, power, these kinds of things,” Saad-Falcon said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Saad-Falcon said these findings could motivate companies to deploy SLMs more widely. There are other advantages too: running them locally is better for safety, because it is easier to implement guardrails, observe reasoning processes, and monitor their steps on a task. Smaller models also are better suited for fine-tuning since broad datasets are not needed, allowing them to be tailored to an enterprise or demographic by using a much smaller amount of high-quality, targeted data, he said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">SLMs also could allow people in developing countries to access AI, which often is not possible due to poor Internet connections and apps not being available in the local language. The World Bank is <a href=\"https://live.worldbank.org/en/event/2026/annual-meetings-small-ai-big-jobs\">encouraging the use of small AI</a> that can run locally on mobile phones in these regions to accelerate economic development, in ways including supporting small businesses and boosting productivity.</p>\n\n\n\n<p class=\"wp-block-paragraph\">SLMs also can take on some of the tasks given to AI agents, which are typically more complex than those handled by chatbots. In a recent position paper, Celine Lin, an associate professor in the School of Computer Science at the Georgia Institute of Technology, Atlanta, and colleagues argue that SLMs <a href=\"https://arxiv.org/html/2506.02153v3\">are the future</a> of agentic AI. They are often powerful enough and a more economical option than LLMs since there is no cost per token if a model is run locally. And although LLMs are better at general conversation, AI agents typically perform repetitive tasks that don’t require extensive chatting.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“In many personal assistant tasks, most of us would just ask for daily help, let&#8217;s say to buy something online, plan a trip, or reply to an email,” said Lin. “For such real-world queries, small language models will do.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">Making use of different-sized models on a case-by-case basis is already a strategy. Since last year, many queries sent to widely-used chatbots and AI agents are now being routed to the most appropriate model depending on their level of difficulty and whether specialized knowledge is required, such as a legal question that would be best handled by a smaller model dedicated to law.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“There will be more and more specialized small language models for different domains and different tasks,” said Lin. “Even within one domain, you can specialize [a model] to handle patent applications or some accident or lawsuit issues.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">More difficult AI agent tasks could be handled by a team of SLMs instead of an LLM. Developing <a href=\"https://cacm.acm.org/news/bigger-not-necessarily-better/\">larger models</a> with more parameters that are trained using more data and compute has been a go-to strategy. But <a href=\"https://bit.ly/47S03X9\">recent work</a> by Lin and her colleagues suggests that figuring out how to best coordinate several smaller, specialized models could be a more efficient approach that has been shown to match, or even exceed, the expertise of a bigger model. Lin said many AI agents with specific roles, such as reasoning or tool calling, could work in parallel.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“If we have multiple agents solving independent sub-tasks, it can also help speed up [a task] and make good use of the compute resource,” she said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lin and her colleagues now are focusing on making SLMs even more capable and efficient. In one of their projects, they are trying to come up with novel architecture for SLMs that could improve their performance without changing their size. They also are looking at ways of reducing the cost of AI agents while maintaining the same capabilities. With such advancements, the future of AI may not be tied to more and more datacenters.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“I think SLMs will get better in many different ways,” said Lin. They &#8220;will be even more pervasive and [there will be] more smart ways to use them.”</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong><em>Sandrine Ceurstemont</em></strong> <em>is a freelance science writer based in London, U.K.</em></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a href=\"#_ftnref3\" id=\"_ftn3\">[</a></p>\n",
+  "protected": false
+ },
+ "excerpt": {
+  "rendered": "<p>Researchers found that smaller models could answer over 88% of prompts and reasoning queries while consuming fewer resources than LLMs.</p>",
+  "protected": false
+ },
+ "author": 14,
+ "featured_media": 816677,
+ "comment_status": "open",
+ "ping_status": "0",
+ "sticky": false,
+ "template": "",
+ "format": "standard",
+ "meta": {
+  "cacm_featured_image_credit": "",
+  "cacm_show_featured_image_credit": 0,
+  "byline": {
+   "profiles": [
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 16541,
+      "post_id": 108556
+     }
+    }
+   ]
+  },
+  "cacm_mu_open_graph_description": "",
+  "cacm_mu_open_graph_image": 0,
+  "cacm_mu_open_graph_title": "",
+  "cacm_acm_queue_branding_active": 0,
+  "cacm_plugin_open_graph_description": "",
+  "cacm_plugin_open_graph_image": 0,
+  "cacm_plugin_open_graph_title": "",
+  "video_embed_code": "",
+  "display_on_video_page": false,
+  "lede": "<p>Small domain-specific models can be run locally or offline, and are more private and energy-efficient than LLMs for many applications.</p>",
+  "table_of_contents": "",
+  "cacm_plugin_article_dl_pub_date": "",
+  "cacm_plugin_article_dl_url": "",
+  "cacm_plugin_article_pdf_url": "",
+  "cacm_plugin_article_copyright_text": "<p>&copy; 2026 ACM 0001-0782/26/12</p>",
+  "related_reading_search_string": "",
+  "related_reading_posts": [],
+  "_jetpack_newsletter_access": "",
+  "_jetpack_dont_email_post_to_subs": false,
+  "_jetpack_newsletter_tier_id": 0,
+  "_jetpack_memberships_contains_paywalled_content": false,
+  "_jetpack_hide_featured_image": false,
+  "_jetpack_featured_image_duplicate_dismissed": 0,
+  "_jetpack_feature_clip_id": 0,
+  "_jetpack_memberships_contains_paid_content": false,
+  "footnotes": "",
+  "jetpack_post_was_ever_published": false
+ },
+ "categories": [
+  20,
+  6,
+  7,
+  9
+ ],
+ "tags": [],
+ "issue": [],
+ "section": [
+  72
+ ],
+ "content-type": [],
+ "byline": [
+  16541
+ ],
+ "class_list": [
+  "post-816146",
+  "post",
+  "type-post",
+  "status-publish",
+  "format-standard",
+  "has-post-thumbnail",
+  "hentry",
+  "category-artificial-intelligence-machine-learning",
+  "category-computing-applications",
+  "category-data-and-information",
+  "category-software-engineering-and-programming-languages",
+  "section-news"
+ ],
+ "parsely": {
+  "version": "1.1.0",
+  "canonical_url": "https://acm.org/news/could-small-language-models-be-the-future-of-ai/",
+  "meta": {
+   "@context": "https://schema.org",
+   "@type": "NewsArticle",
+   "headline": "Could Small Language Models be the Future of AI?",
+   "url": "http://cacm.acm.org/news/could-small-language-models-be-the-future-of-ai/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://cacm.acm.org/news/could-small-language-models-be-the-future-of-ai/"
+   },
+   "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/121126.News_.Could-Small-S.jpg?w=150&h=150&crop=1",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/12/121126.News_.Could-Small-S.jpg"
+   },
+   "articleSection": "Artificial Intelligence and Machine Learning",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Sandrine Ceurstemont",
+     "url": "https://cacm.acm.org/author/sandrine-ceurstemont/"
+    }
+   ],
+   "creator": [
+    "Sandrine Ceurstemont"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Communications of the ACM",
+    "logo": ""
+   },
+   "keywords": [],
+   "dateCreated": "2026-12-11T21:56:00Z",
+   "datePublished": "2026-12-11T21:56:00Z",
+   "dateModified": "2026-12-11T21:56:00Z"
+  },
+  "rendered": "<script type=\"application/ld+json\" class=\"wp-parsely-metadata\">{\"@context\":\"https:\\/\\/schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"Could Small Language Models be the Future of AI?\",\"url\":\"http:\\/\\/cacm.acm.org\\/news\\/could-small-language-models-be-the-future-of-ai\\/\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http:\\/\\/cacm.acm.org\\/news\\/could-small-language-models-be-the-future-of-ai\\/\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/121126.News_.Could-Small-S.jpg?w=150&h=150&crop=1\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/121126.News_.Could-Small-S.jpg\"},\"articleSection\":\"Artificial Intelligence and Machine Learning\",\"author\":[{\"@type\":\"Person\",\"name\":\"Sandrine Ceurstemont\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/sandrine-ceurstemont\\/\"}],\"creator\":[\"Sandrine Ceurstemont\"],\"publisher\":{\"@type\":\"Organization\",\"name\":\"Communications of the ACM\",\"logo\":\"\"},\"keywords\":[],\"dateCreated\":\"2026-12-11T21:56:00Z\",\"datePublished\":\"2026-12-11T21:56:00Z\",\"dateModified\":\"2026-12-11T21:56:00Z\"}</script>",
+  "tracker_url": "https://cdn.parsely.com/keys/acm.org/p.js"
+ },
+ "authors": "Sandrine Ceurstemont",
+ "jetpack_sharing_enabled": true,
+ "jetpack_featured_media_url": "https://cacm.acm.org/wp-content/uploads/2026/12/121126.News_.Could-Small-S.jpg",
+ "_links": {
+  "self": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816146",
+    "targetHints": {
+     "allow": [
+      "GET"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/types/post"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/users/14"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/comments?post=816146"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 17,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816146/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 816678,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816146/revisions/816678"
+   }
+  ],
+  "wp:featuredmedia": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media/816677"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media?parent=816146"
+   }
+  ],
+  "wp:term": [
+   {
+    "taxonomy": "category",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/categories?post=816146"
+   },
+   {
+    "taxonomy": "post_tag",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/tags?post=816146"
+   },
+   {
+    "taxonomy": "issue",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/issue?post=816146"
+   },
+   {
+    "taxonomy": "section",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/section?post=816146"
+   },
+   {
+    "taxonomy": "content-type",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/content-type?post=816146"
+   },
+   {
+    "taxonomy": "byline",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/byline?post=816146"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}

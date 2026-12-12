@@ -1,0 +1,75 @@
+{
+ "title": "Could Small Language Models be the Future of AI?",
+ "lede": "Small domain-specific models can be run locally or offline, and are more private and energy-efficient than LLMs for many applications.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "The adoption of AI and of AI agents has been striking and may still be in the early stages. And while it makes work and other pursuits easier, there are also concerns. Training and running LLMs that power frontier AI systems depends on advanced chips and parallel computing. The infrastructure is hosted in datacenters that use up a huge amount of energy and land."
+  },
+  {
+   "type": "p",
+   "en": "“Creating more scalable ways to actually put these technologies in people’s hands is becoming an imperative,” says Jon Saad-Falcon, a joint computer science Ph.D. and MBA student at Stanford University in California."
+  },
+  {
+   "type": "p",
+   "en": "Researchers have therefore been investigating whether small language models (SLMs) could be better suited to handling the same tasks as LLMs. Although the definition of an SLM can vary, it is widely considered to be a model with less than 10 billion parameters that can be run locally on devices such as laptops or smartphones, without requiring the use of datacenters. LLMs have often been used by default, but SLMs could save on resources if they can do a job just as well."
+  },
+  {
+   "type": "p",
+   "en": "Since 2023, big tech companies have been distilling their LLMs into more compact versions. In a study published last year, Saad-Falcon and his colleagues looked at how 20 smaller, local models from different hardware families, such as Google’s Gemma3 and IBM’s Granite4, performed on one million different types of queries such as chats, general reasoning tasks, and coding compared to state-of-the-art LLMs. The team also developed a metric called intelligence per watt, which is accuracy divided by the power used while answering a query, to quantify the skill of a model versus its efficiency."
+  },
+  {
+   "type": "p",
+   "en": "The researchers found the smaller models could competently answer over 88% of prompts and reasoning queries while consuming far fewer resources than LLMs. Saad-Falcon said he was surprised by the scale of the margin when these queries were routed to SLMs. Larger models handled items the smaller models couldn’t, such as complex math and coding problems."
+  },
+  {
+   "type": "p",
+   "en": "“I didn’t expect to see 60% to 80% savings when it came to dollar cost, energy, power, these kinds of things,” Saad-Falcon said."
+  },
+  {
+   "type": "p",
+   "en": "Saad-Falcon said these findings could motivate companies to deploy SLMs more widely. There are other advantages too: running them locally is better for safety, because it is easier to implement guardrails, observe reasoning processes, and monitor their steps on a task. Smaller models also are better suited for fine-tuning since broad datasets are not needed, allowing them to be tailored to an enterprise or demographic by using a much smaller amount of high-quality, targeted data, he said."
+  },
+  {
+   "type": "p",
+   "en": "SLMs also could allow people in developing countries to access AI, which often is not possible due to poor Internet connections and apps not being available in the local language. The World Bank is encouraging the use of small AI that can run locally on mobile phones in these regions to accelerate economic development, in ways including supporting small businesses and boosting productivity."
+  },
+  {
+   "type": "p",
+   "en": "SLMs also can take on some of the tasks given to AI agents, which are typically more complex than those handled by chatbots. In a recent position paper, Celine Lin, an associate professor in the School of Computer Science at the Georgia Institute of Technology, Atlanta, and colleagues argue that SLMs are the future of agentic AI. They are often powerful enough and a more economical option than LLMs since there is no cost per token if a model is run locally. And although LLMs are better at general conversation, AI agents typically perform repetitive tasks that don’t require extensive chatting."
+  },
+  {
+   "type": "p",
+   "en": "“In many personal assistant tasks, most of us would just ask for daily help, let’s say to buy something online, plan a trip, or reply to an email,” said Lin. “For such real-world queries, small language models will do.”"
+  },
+  {
+   "type": "p",
+   "en": "Making use of different-sized models on a case-by-case basis is already a strategy. Since last year, many queries sent to widely-used chatbots and AI agents are now being routed to the most appropriate model depending on their level of difficulty and whether specialized knowledge is required, such as a legal question that would be best handled by a smaller model dedicated to law."
+  },
+  {
+   "type": "p",
+   "en": "“There will be more and more specialized small language models for different domains and different tasks,” said Lin. “Even within one domain, you can specialize [a model] to handle patent applications or some accident or lawsuit issues.”"
+  },
+  {
+   "type": "p",
+   "en": "More difficult AI agent tasks could be handled by a team of SLMs instead of an LLM. Developing larger models with more parameters that are trained using more data and compute has been a go-to strategy. But recent work by Lin and her colleagues suggests that figuring out how to best coordinate several smaller, specialized models could be a more efficient approach that has been shown to match, or even exceed, the expertise of a bigger model. Lin said many AI agents with specific roles, such as reasoning or tool calling, could work in parallel."
+  },
+  {
+   "type": "p",
+   "en": "“If we have multiple agents solving independent sub-tasks, it can also help speed up [a task] and make good use of the compute resource,” she said."
+  },
+  {
+   "type": "p",
+   "en": "Lin and her colleagues now are focusing on making SLMs even more capable and efficient. In one of their projects, they are trying to come up with novel architecture for SLMs that could improve their performance without changing their size. They also are looking at ways of reducing the cost of AI agents while maintaining the same capabilities. With such advancements, the future of AI may not be tied to more and more datacenters."
+  },
+  {
+   "type": "p",
+   "en": "“I think SLMs will get better in many different ways,” said Lin. They “will be even more pervasive and [there will be] more smart ways to use them.”"
+  },
+  {
+   "type": "p",
+   "en": "Sandrine Ceurstemont is a freelance science writer based in London, U.K."
+  }
+ ],
+ "tail": []
+}
