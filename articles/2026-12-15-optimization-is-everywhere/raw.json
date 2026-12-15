@@ -1,0 +1,241 @@
+{
+ "id": 816369,
+ "date": "2026-12-15T12:45:30",
+ "date_gmt": "2026-12-15T17:45:30",
+ "guid": {
+  "rendered": "https://cacm.acm.org/?p=816369"
+ },
+ "modified": "2026-12-15T12:45:30",
+ "modified_gmt": "2026-12-15T17:45:30",
+ "slug": "optimization-is-everywhere",
+ "status": "publish",
+ "type": "post",
+ "link": "https://cacm.acm.org/news/optimization-is-everywhere/",
+ "title": {
+  "rendered": "&#8216;Optimization is Everywhere&#8217;"
+ },
+ "content": {
+  "rendered": "\n<p class=\"wp-block-paragraph\"><a href=\"https://en.wikipedia.org/wiki/Yurii_Nesterov\">Yurii Nesterov</a> began his studies in applied mathematics at Moscow State University in the early 1970s. At that time, restrictions imposed by the Soviet government severely limited contacts between Russian researchers and their counterparts abroad. Nevertheless, Moscow “was a very special place” for scientific research, Nesterov recalled. A magnet for many of the best brains in a nation of 250 million people, the city offered a wide variety of seminars on the latest advances. “You didn’t need to go to a conference or fly to another town,&#8221; said Nesterov. “You just took a bus.&#8221;</p>\n\n\n\n<p class=\"wp-block-paragraph\">He began working with two researchers who would become major figures in the nascent field of optimization, <a href=\"https://www.isye.gatech.edu/users/arkadi-nemirovski\">Arkadi Nemirovski</a> and <a href=\"https://www.ipu.ru/en/node/74437\">Boris Polyak</a>. “It was just the beginning of complexity theory, which opened many interesting questions that people hadn’t asked before,&#8221; Nesterov said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">One such question was whether the method of gradient descent could be improved. Developed more than a century earlier by Augustin-Louis Cauchy, gradient descent was the only known method with global complexity bounds for solving optimization problems.&nbsp;In his 1984 Ph.D. thesis, written under Polyak’s direction, Nesterov formulated what has come to be called the Nesterov Accelerated Gradient (NAG) method, which runs provably faster than gradient descent.&nbsp;Building on the complexity results of Nemirovski and <a href=\"https://de.wikipedia.org/wiki/Dawid_Borissowitsch_Judin\">David Yudin</a>, Nesterov proved that, among methods that use only gradient information, his is the best possible.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Nesterov’s work initially had little impact because his method was not suited to the kinds of problems people were trying to solve in the 1980s and 1990s.&nbsp;So it remained something of a curiosity until the early 2000s, when researchers realized that NAG greatly sped up training of neural networks. Today, Nesterov’s name is a household word in artificial intelligence, where NAG and its variants are ubiquitous.</p>\n\n\n\n<p class=\"wp-block-paragraph\">While NAG sat on the shelf awaiting application, Nesterov worked as a researcher at the Central Economic Mathematical Institute of the Russian Academy of Sciences and became a leader in optimization. On moving to Belgium in 1993, he found himself once again among economists when he joined the Center for Operations Research and Econometrics at the University of Louvain. He retired from that position in 2023.  Currently he is a professor at the Chinese University of Hong Kong in Shenzhen and the Shenzhen Loop Area Institute.</p>\n\n\n\n<p class=\"wp-block-paragraph\">In addition to research inspired by practical applications, Nesterov’s oeuvre contains deep theoretical contributions to the mathematics of optimization, in which he has provided new frameworks for solutions and proved theorems about their power and limitations. Last summer, the International Mathematical Union awarded him the <a href=\"https://www.mathunion.org/imu-awards/carl-friedrich-gauss-prize/carl-friedrich-gauss-prize-2026\">Carl Friedrich Gauss Prize</a>, an international math award that honors contributions to applied mathematics.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Nesterov recently discussed some of his views on artificial intelligence. What follows is an edited transcript of the conversation.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>The optimization method you developed in your 1984 Ph.D. thesis is today crucial in training neural networks. What was your reaction when you found out about this use of your work? Were you surprised?</strong><strong></strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">I cannot say that I was surprised, because what is the alternative? Just gradient descent, just primitive methods. It was clear that there should be something better. I was just lucky that this happened in my lifetime. I waited over twenty years [for my method to be used], and it could have been forty! Now there are variants of this method that also work well.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Mathematics has been hit by an AI tsunami, with many AI proofs of theorems that mathematicians have been interested in. How do you see this development? Is this the end of human mathematics?</strong><strong></strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">No, it is not the end of human mathematics. To me, this is the end of the standard style of research in mathematics.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Recently, more than 350 mathematics problems were solved by artificial intelligence. They were important open problems, a source of inspiration and a way to educate the new generation of mathematicians. It looks like there will be no more topics for research grants, no more topics for receiving the Fields Medal! Many things just evaporated. This happened very suddenly. Nobody was ready for that.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>It seems the AI revolution is happening faster in mathematics than in exact sciences like physics and chemistry. Is that your impression, and if so why is that the case?</strong><strong></strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">I cannot say that there is an AI revolution in mathematics. What we have is a catastrophe.</p>\n\n\n\n<p class=\"wp-block-paragraph\">In other sciences, this has not happened yet. Last week, I was at the WLF [World Laureates Forum] in Shanghai, where people from different domains exchanged their impressions about artificial intelligence. People from experimental sciences are very happy with AI. It helps them in planning experiments, so things that used to take them years, they can now do in weeks.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Everything is changing very quickly, but at least at this moment, AI is very good for experimental sciences. It is dangerous for theoretical sciences, and mathematics is suffering first because it is the most theoretical science. Other theoretical fields, or theoretical parts of other fields, will also suffer but in less painful forms.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>You have said that the cost of the energy needed to train a human brain from age zero to twenty is measured in the thousands of dollars, not even in the tens of thousands. Yet training a neural network is far more expensive. Can you say something about where inefficiencies in this training might lie?</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">The main problem is that, up to now, there are no convex variants of neural networks.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Nobody knows exactly why neural networks work and when they work. People try various things, but they publish only the successful stories. The stories of failures are not published. Therefore, we simply don’t know how many unsuccessful attempts of applying neural networks there are, and I suspect there are many of them. People repeat the same failures without knowing that they have been tried one-hundred times before.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The situation is even worse. When people have success, they try to commercialize immediately, so their work becomes a commercial secret. This is really a problem. The science doesn’t work properly.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>You said there are no convex variants of neural networks.&nbsp;What does that mean?</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">Convexity is a natural notion in modeling. If you have two possible actions, two possible solutions, then convexity means that all intermediate variants are also possible. It is not a yes-or-no question; it is not “to be or not to be.” With convexity, all compromise solutions are feasible. This is a comfortable situation for humans, and it is a comfortable situation for solution methods also. This is what convexity means; avoiding a discrete answer.</p>\n\n\n\n<p class=\"wp-block-paragraph\">From optimization theory, we know that only convex problems can be solved efficiently by numerical methods. For all other problems, it is a question of luck whether we can solve them or not. In many situations, people start with a non-convex model and only after some additional research manage to find the convex model. This is the endpoint of the modeling. After that we can apply numerical methods, think about the efficiency of the method, and so on. We can go forward. For neural networks, a convex model has not been found.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>In lectures you have spoken about how AI will lead to computational versions of the exact sciences, like physics and chemistry, and also computational versions of inexact sciences, like history and economics.</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">For the exact sciences, we can imagine what the computational versions would be. We need to develop the corresponding models. It is very surprising how few models we have in the inexact sciences—almost nothing, actually. Everything is defined by explanations in words. To use artificial intelligence, we need models, we need numbers, we need algorithms. Therefore, the level of mathematization of all these sciences should increase.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>In physics and chemistry, many models exist.</strong><strong></strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">Yes. This is the reason we call them exact sciences. Exact sciences can predict the future; inexact sciences can only explain the past. We expect that, with the introduction of artificial intelligence, the predictive possibilities of the inexact sciences will be much higher. All of us would like to have economics be much more predictable than it is now.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>But there are models in economics, like John Nash</strong><strong>’</strong><strong>s work in game theory.</strong><strong></strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">Yes. The problem is that there are many models, and all of them give different results. All the economists are arguing about the future. It is still an inexact science. It is not like in physics, where you have the Newton model, Newton’s Laws. They are accepted by everybody. In economics we don’t have anything like this.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Actually, we shouldn’t call them Newton’s Laws or laws of physics. They are just the properties of the model that was proposed by Newton. I think nature knows nothing of our laws of nature. They are just properties of the models.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Philosophy is different from science in that it investigates the internal nature of things and of</strong> <strong>processes. It</strong><strong>’</strong><strong>s hard to imagine a computational version of philosophy, but you have proposed that it should be optimization. Can you explain what you mean by that?</strong><strong></strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">I mean that optimization would replace philosophy.&nbsp;Philosophy would not work with artificial intelligence because AI understands only numbers, and philosophy works with ideas.</p>\n\n\n\n<p class=\"wp-block-paragraph\">All models are optimization models and use optimization methods. Behind our behavior, behind the nature of things, there are optimization principles. In economics, we say that people need to find optimal strategies. In physics, there are minimal energy and minimal distance principles, like the principle that light travels along the shortest distance. The propagation of viruses in society or on the Internet follow optimization principles, and so on. Optimization is everywhere.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong><em>Allyn Jackson</em></strong> <em>is a journalist specializing in mathematics and science</em>;<em> she is based in Germany.</em></p>\n",
+  "protected": false
+ },
+ "excerpt": {
+  "rendered": "<p>AI &#8220;is dangerous for theoretical sciences, and mathematics is suffering first because it is the most theoretical science.&#8221;</p>",
+  "protected": false
+ },
+ "author": 14,
+ "featured_media": 816826,
+ "comment_status": "open",
+ "ping_status": "0",
+ "sticky": false,
+ "template": "",
+ "format": "standard",
+ "meta": {
+  "cacm_featured_image_credit": "",
+  "cacm_show_featured_image_credit": 1,
+  "byline": {
+   "profiles": [
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 16001,
+      "post_id": 101999
+     }
+    }
+   ]
+  },
+  "cacm_mu_open_graph_description": "",
+  "cacm_mu_open_graph_image": 0,
+  "cacm_mu_open_graph_title": "",
+  "cacm_acm_queue_branding_active": 0,
+  "cacm_plugin_open_graph_description": "",
+  "cacm_plugin_open_graph_image": 0,
+  "cacm_plugin_open_graph_title": "",
+  "video_embed_code": "",
+  "display_on_video_page": false,
+  "lede": "<p>Mathematician Yurii Nesterov discusses AI's effect on mathematics research, its impact on inexact sciences,&nbsp;and the downside of commercializing neural networks.</p>",
+  "table_of_contents": "",
+  "cacm_plugin_article_dl_pub_date": "",
+  "cacm_plugin_article_dl_url": "",
+  "cacm_plugin_article_pdf_url": "",
+  "cacm_plugin_article_copyright_text": "<p>&copy; 2026 ACM 0001-0782/26/12</p>",
+  "related_reading_search_string": "",
+  "related_reading_posts": [],
+  "_jetpack_newsletter_access": "",
+  "_jetpack_dont_email_post_to_subs": false,
+  "_jetpack_newsletter_tier_id": 0,
+  "_jetpack_memberships_contains_paywalled_content": false,
+  "_jetpack_hide_featured_image": false,
+  "_jetpack_featured_image_duplicate_dismissed": 0,
+  "_jetpack_feature_clip_id": 0,
+  "_jetpack_memberships_contains_paid_content": false,
+  "footnotes": "",
+  "jetpack_post_was_ever_published": false
+ },
+ "categories": [
+  20,
+  7,
+  19347
+ ],
+ "tags": [],
+ "issue": [],
+ "section": [
+  72
+ ],
+ "content-type": [],
+ "byline": [
+  16001
+ ],
+ "class_list": [
+  "post-816369",
+  "post",
+  "type-post",
+  "status-publish",
+  "format-standard",
+  "has-post-thumbnail",
+  "hentry",
+  "category-artificial-intelligence-machine-learning",
+  "category-data-and-information",
+  "category-philosophy-of-computing",
+  "section-news"
+ ],
+ "parsely": {
+  "version": "1.1.0",
+  "canonical_url": "https://acm.org/news/optimization-is-everywhere/",
+  "meta": {
+   "@context": "https://schema.org",
+   "@type": "NewsArticle",
+   "headline": "&#8216;Optimization is Everywhere&#8217;",
+   "url": "http://cacm.acm.org/news/optimization-is-everywhere/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://cacm.acm.org/news/optimization-is-everywhere/"
+   },
+   "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/121526.News_.Yurii-Nesterov-c.Simons.jpg?w=150&h=150&crop=1",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/12/121526.News_.Yurii-Nesterov-c.Simons.jpg"
+   },
+   "articleSection": "Artificial Intelligence and Machine Learning",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Allyn Jackson",
+     "url": "https://cacm.acm.org/author/allyn-jackson/"
+    }
+   ],
+   "creator": [
+    "Allyn Jackson"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Communications of the ACM",
+    "logo": ""
+   },
+   "keywords": [],
+   "dateCreated": "2026-12-15T17:45:30Z",
+   "datePublished": "2026-12-15T17:45:30Z",
+   "dateModified": "2026-12-15T17:45:30Z"
+  },
+  "rendered": "<script type=\"application/ld+json\" class=\"wp-parsely-metadata\">{\"@context\":\"https:\\/\\/schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"&#8216;Optimization is Everywhere&#8217;\",\"url\":\"http:\\/\\/cacm.acm.org\\/news\\/optimization-is-everywhere\\/\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http:\\/\\/cacm.acm.org\\/news\\/optimization-is-everywhere\\/\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/121526.News_.Yurii-Nesterov-c.Simons.jpg?w=150&h=150&crop=1\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/121526.News_.Yurii-Nesterov-c.Simons.jpg\"},\"articleSection\":\"Artificial Intelligence and Machine Learning\",\"author\":[{\"@type\":\"Person\",\"name\":\"Allyn Jackson\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/allyn-jackson\\/\"}],\"creator\":[\"Allyn Jackson\"],\"publisher\":{\"@type\":\"Organization\",\"name\":\"Communications of the ACM\",\"logo\":\"\"},\"keywords\":[],\"dateCreated\":\"2026-12-15T17:45:30Z\",\"datePublished\":\"2026-12-15T17:45:30Z\",\"dateModified\":\"2026-12-15T17:45:30Z\"}</script>",
+  "tracker_url": "https://cdn.parsely.com/keys/acm.org/p.js"
+ },
+ "authors": "Allyn Jackson",
+ "jetpack_sharing_enabled": true,
+ "jetpack_featured_media_url": "https://cacm.acm.org/wp-content/uploads/2026/12/121526.News_.Yurii-Nesterov-c.Simons.jpg",
+ "_links": {
+  "self": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816369",
+    "targetHints": {
+     "allow": [
+      "GET"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/types/post"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/users/14"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/comments?post=816369"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 9,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816369/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 816825,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816369/revisions/816825"
+   }
+  ],
+  "wp:featuredmedia": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media/816826"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media?parent=816369"
+   }
+  ],
+  "wp:term": [
+   {
+    "taxonomy": "category",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/categories?post=816369"
+   },
+   {
+    "taxonomy": "post_tag",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/tags?post=816369"
+   },
+   {
+    "taxonomy": "issue",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/issue?post=816369"
+   },
+   {
+    "taxonomy": "section",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/section?post=816369"
+   },
+   {
+    "taxonomy": "content-type",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/content-type?post=816369"
+   },
+   {
+    "taxonomy": "byline",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/byline?post=816369"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}

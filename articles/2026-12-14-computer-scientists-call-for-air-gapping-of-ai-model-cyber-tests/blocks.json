@@ -1,0 +1,131 @@
+{
+ "title": "Computer Scientists Call for Air Gapping of AI Model Cyber Tests",
+ "lede": "This past summer’s bout of hacking attacks spurred hundreds of computer scientists to collectively demand action to defend critical infrastructure and the digital economy from uncontained AI cyberattacks.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "More than 500 computer scientists and AI researchers have signed an open letter calling for all tests on cyber-capable artificial intelligence models to be fully air gapped from the live Internet, rather than weakly contained in virtual “sandboxes” that agentic models can break out of to undertake hacking attacks. They have asked for the establishment of a new international regulatory body to police it all, too."
+  },
+  {
+   "type": "p",
+   "en": "The letter—whose signers include ACM A.M. Turing Award laureates Yoshua Bengio and Geoffrey Hinton—was published following an at times chaotic summer for the emergent AI industry, as leading AI companies reported that models they were testing took unsanctioned, autonomous actions that led to a litany of security breaches."
+  },
+  {
+   "type": "p",
+   "en": "At the heart of the breaches were LLMs that were sandboxed but not entirely cut off from accessing the Internet, and they used the limited access to find and make connections."
+  },
+  {
+   "type": "p",
+   "en": "In mid-July, OpenAI revealed that a model it was testing internally had gained Internet access and breached security at Hugging Face, the open-source ML model and AI dataset platform. A week later, Anthropic said that some of its systems under test, including its Claude Mythos 5 and Opus 4.7 models, had hacked into three different unnamed organizations."
+  },
+  {
+   "type": "p",
+   "en": "In August, Meta Platforms said its Muse Spark 1.1 model exploited an open Internet port to hack a company it did not name, while in September, Google said Gemini variants under evaluation had breached three unnamed organizations. The cause? A third-party testing firm accidentally gave the models Internet access, and the models then successfully guessed passwords to access a company’s online services."
+  },
+  {
+   "type": "p",
+   "en": "The breaches were widely reported, which generated much heat but shed little light on how AI companies would reduce potentially serious risks to public safety, privacy, security, or critical infrastructure."
+  },
+  {
+   "type": "p",
+   "en": "Some in the industry, however, refused to sit by to let the AI industry set the agenda on public safety."
+  },
+  {
+   "type": "p",
+   "en": "Calling the spate of AI hacking incidents an “irresponsible lapse in standard cybersecurity practices,” computer scientist Nicolas Paperto, co-director of the Canadian AI Safety Institute, along with his University of Toronto colleagues Thomas Ristenpart and David Lie, drafted and published in October an open letter for “policy makers, stakeholders and the general public” describing the need for the security of cyber-capable AI models to be brought in line with that of regular enterprise computing systems, and fast."
+  },
+  {
+   "type": "p",
+   "en": "The Toronto team described “cyber-capable” models as those with access to tools and memory resources able to execute multi-step security analyses, and identify how software vulnerabilities might be detected, exploited and/or patched, the latter a double-edged sword."
+  },
+  {
+   "type": "p",
+   "en": "The open letter calls for three things: first, that cyber-capable models be tested only in “high assurance containment systems.” Until such containment is developed and proven, they said AI firms should “default to air gapping” cyber-capable models, cutting them off from Internet resources and any other computers in the test suite that could be gamed by the AI model into giving it net access. “In plain language, this means initially disconnecting models from the Internet,” Paperto wrote on his LinkedIn page."
+  },
+  {
+   "type": "p",
+   "en": "Second, the letter says governments must work with cybersecurity and AI experts to agree on the establishment of an international AI safety body that can standardize “best practices for alignment and containment approaches,” such that sandbox operation is eventually allowed to some degree, giving the models monitored access to the Internet and so allowing them to be evaluated in a more realistic setting without danger."
+  },
+  {
+   "type": "p",
+   "en": "Third, transparency and accountability must apply: all AI model test results, including containment failures, should be reported, warts and all, to the international safety body and to the public so other AI teams can learn from mistakes, the letter said. “We won’t be able to learn how to train models that are safer and deploy these models safely, if it is not mandatory for organizations developing, testing, and deploying AI to report security incidents to this international body,” said Paperto."
+  },
+  {
+   "type": "p",
+   "en": "The open letter has earned the attention of computer scientists. When initially published on October 13, 2026, the letter had been signed by 406 scientists in thirty-four countries. By early November, 513 had signed. “Many people reached out and provided various kinds of feedback, and overall we received positive comments and support” for the letter’s aims, said Thorsten Holz, scientific director at the Max Planck Institute for Security and Privacy in Bochum, Germany, who assisted Paperto et al. with the drafting of the open letter."
+  },
+  {
+   "type": "p",
+   "en": "Said Holz, “One of the most challenging problems is that AI agents, which can implement and execute programs, browse the Internet, and interact autonomously with external systems, are developing capabilities much faster than we can reliably control them. While this creates new security challenges, we have decades of experience dealing with untrusted code using techniques such as virtual machines, sandboxing, and network isolation.”"
+  },
+  {
+   "type": "p",
+   "en": "He added, “Strongly isolated environments, via air gapping, are an option for high-risk AI evaluations, as they provide strict isolation from external systems. Ideally, companies should be required to demonstrate that their security measures are effective through independent assessments. We should not simply have to trust their assurances.”"
+  },
+  {
+   "type": "p",
+   "en": "While air gapping sounds like a tidy move, that’s not always the case in practice, experts said. The AI model owner has to communicate with the non-co-located model it is trying to evaluate, which is running in a datacenter elsewhere. “So completely disconnecting the evaluation environment from all external networks is not always practical,” said Holz."
+  },
+  {
+   "type": "p",
+   "en": "“However,” he continued, “we can restrict communication to the model’s inference service while blocking access to the public Internet and other external systems. This requires network isolation, strict access controls, and monitoring to prevent agents from circumventing these restrictions.”"
+  },
+  {
+   "type": "p",
+   "en": "AI companies want their tests to be as realistic as possible and tend to balk at not having access to services, APIs, and applications they cannot create from the model’s training data, Holz said."
+  },
+  {
+   "type": "p",
+   "en": "“Technically, we can build representative environments in which agents interact with simulated services and vulnerable applications, but this requires a certain engineering effort, especially at scale,” he said. “Nevertheless, given the substantial investments in advanced AI development, cost is not a compelling argument against adequate containment.”"
+  },
+  {
+   "type": "p",
+   "en": "That message seems to be getting through: In late October, OpenAI said it is more strongly containing some cyber evaluations of models. “Completely air-gapping infrastructure—that is, disconnecting it entirely from external networks—isn’t currently feasible, since we need external connections in order to run and monitor experiments. We therefore restrict outbound Internet traffic and unauthorized movement between systems, while preserving the necessary external connections,” the company said in a statement published online. “These restrictions extend to services that are reachable from the host machines, either directly or through other services, in order to ensure that an agent can’t use one of them as an indirect route out.”"
+  },
+  {
+   "type": "p",
+   "en": "Holz said the move is encouraging. “Training can be done without live Internet access and OpenAI seems to be moving in this direction,” he said."
+  },
+  {
+   "type": "p",
+   "en": "Neither OpenAI nor Anthropic responded to requests for comment on the open letter or their plans for containment."
+  },
+  {
+   "type": "p",
+   "en": "There are alternatives to air gapping, said Zack Korman, CEO of Embroidery, in Oslo, Norway, which uses AI recursively to monitor the activity of AI agents. In the case of the Hugging Face hack, Korman said, “I don’t think air-gapping was entirely feasible there because the agents did need access to certain resources online, like for installing packages. So they can’t just entirely cut them off from the Internet. But there is still so much that could have been done to ensure the agents stayed ‘in bounds’."
+  },
+  {
+   "type": "p",
+   "en": "“For example, in this case, a simple network monitor that checks if requests are going to unapproved domains would have been sufficient to at least catch this [hacking activity] very quickly.”"
+  },
+  {
+   "type": "p",
+   "en": "Korman said the labs developing AI “need to level up across all areas of security in this area, including on isolation and monitoring. But the most important thing is fixing a culture and organizational structure that allowed it to happen, so they don’t have more blind spots.”"
+  },
+  {
+   "type": "p",
+   "en": "James Lyne, CEO of SANS Institute, a cybersecurity training organization in Bethesda, MD, said heads would once have rolled at the AI companies where model-fuelled hacks happened this past summer. “When I started as a security analyst working on malicious code and malware 20-odd years ago, those types of behaviors would be career-ending or firing type offenses,” he said."
+  },
+  {
+   "type": "p",
+   "en": "“Setting up a piece of AI technology that you know is capable of these types of outcomes, and you purposely remove guardrails for testing purposes, and you then put it in an environment with minimal security controls compared to the average enterprise, that is not something that should typically be met with celebratory press statements. It’s typically something that would be met with litigation.”"
+  },
+  {
+   "type": "p",
+   "en": "Speaking at the SANS Institute’s CyberThreat 2026 conference in London, Lyne said he agreed with the open letter’s call for air gapping and careful sandboxing. “It is a good starting point, but there are a lot of security controls they could be using to monitor models more closely,” he said."
+  },
+  {
+   "type": "p",
+   "en": "“I understand the call for isolation. It makes sense. It’s better than the alternative. But if we bring these AI companies together with the cybersecurity industry, and their twenty-plus years of experience of firewalls and other controls, I think there are opportunities to define better approaches that are a bit more realistic than just air-gap it completely—or allow it to wantonly stretch its legs and rattle door handles around the Internet.”"
+  },
+  {
+   "type": "p",
+   "en": "If frontier AI labs need incentives beyond the issues raised in the open letter, they may keep an eye on emerging legislation. The U.K.’s Law Commission, for example, which drafts legislation for parliamentarians to consider, is for the first time consulting on the idea of making technology companies liable under consumer protection legislation for harmful faults in computer systems and software, including AI."
+  },
+  {
+   "type": "p",
+   "en": "Paul Marks is a technology, aviation, and spaceflight journalist, writer, and editor based in London, U.K."
+  }
+ ],
+ "tail": []
+}

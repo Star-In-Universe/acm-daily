@@ -1,0 +1,241 @@
+{
+ "id": 816248,
+ "date": "2026-12-14T17:08:23",
+ "date_gmt": "2026-12-14T22:08:23",
+ "guid": {
+  "rendered": "https://cacm.acm.org/?p=816248"
+ },
+ "modified": "2026-12-15T09:32:54",
+ "modified_gmt": "2026-12-15T14:32:54",
+ "slug": "computer-scientists-call-for-air-gapping-of-ai-model-cyber-tests",
+ "status": "publish",
+ "type": "post",
+ "link": "https://cacm.acm.org/news/computer-scientists-call-for-air-gapping-of-ai-model-cyber-tests/",
+ "title": {
+  "rendered": "Computer Scientists Call for Air Gapping of AI Model Cyber Tests"
+ },
+ "content": {
+  "rendered": "\n<p class=\"wp-block-paragraph\">More than 500 computer scientists and AI researchers have signed an <a href=\"https://ai-security-letter.org/\">open letter</a> calling for all tests on cyber-capable artificial intelligence models to be fully air gapped from the live Internet, rather than weakly contained in virtual “sandboxes” that agentic models can break out of to undertake hacking attacks. They have asked for the establishment of a new international regulatory body to police it all, too.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The letter—whose signers include ACM A.M. Turing Award laureates Yoshua Bengio and Geoffrey Hinton—was published following an at times chaotic summer for the emergent AI industry, as leading AI companies reported that models they were testing took unsanctioned, autonomous actions that led to a litany of security breaches.</p>\n\n\n\n<p class=\"wp-block-paragraph\">At the heart of the breaches were LLMs that were <a href=\"https://www.paloaltonetworks.com/cyberpedia/sandboxing\">sandboxed</a> but not <em>entirely</em> cut off from accessing the Internet, and they used the limited access to find and make connections.</p>\n\n\n\n<p class=\"wp-block-paragraph\">In mid-July, OpenAI revealed that a model it was testing internally had gained Internet access and <a href=\"https://openai.com/index/hugging-face-model-evaluation-security-incident/\">breached security</a> at Hugging Face, the open-source ML model and AI dataset platform. A week later, Anthropic said that some of its systems under test, including its Claude Mythos 5 and Opus 4.7 models, had <a href=\"https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals\">hacked into</a> three different unnamed organizations.</p>\n\n\n\n<p class=\"wp-block-paragraph\">In August, Meta Platforms said its <a href=\"https://mashable.com/tech/meta-muse-spark-escapes-containment-hacks-third-party\">Muse Spark 1.1 model</a> exploited an open Internet port to hack a company it did not name, while in September, Google said Gemini variants under evaluation had breached three unnamed organizations. The cause? A third-party testing firm accidentally <a href=\"https://arstechnica.com/google/2026/09/google-confirms-gemini-models-hacked-three-companies-in-may-2026/\">gave the models Internet access</a>, and the models then successfully guessed passwords to access a company&#8217;s online services.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The breaches were <a href=\"https://www.nytimes.com/2026/09/22/technology/ai-hacks-list.html\">widely reported</a>, which generated much heat but shed little light on how AI companies would reduce potentially serious risks to public safety, privacy, security, or critical infrastructure.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Some in the industry, however, refused to sit by to let the AI industry <a href=\"https://lawcom.gov.uk/project/product-liability/\">set the agenda</a> on public safety.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Calling the spate of AI hacking incidents an “irresponsible lapse in standard cybersecurity practices,” computer scientist <a href=\"https://www.papernot.fr/\">Nicolas Paperto</a>, co-director of the <a href=\"https://cifar.ca/ai/caisi/#topskipToContent\">Canadian AI Safety Institute</a>, along with his University of Toronto colleagues <a href=\"https://www.cs.toronto.edu/~ristenpart/\">Thomas Ristenpart</a> and <a href=\"https://security.csl.toronto.edu/\">David Lie</a>, drafted and published in October an open letter for “policy makers, stakeholders and the general public” describing the need for the security of cyber-capable AI models to be brought in line with that of regular enterprise computing systems, and fast.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The Toronto team described “cyber-capable” models as those with access to tools and memory <a href=\"https://arxiv.org/html/2607.25379v2\">resources</a> able to execute multi-step security analyses, and identify how software vulnerabilities might be detected, exploited and/or patched, the latter a double-edged sword.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The open letter calls for <a href=\"https://security.csl.toronto.edu/blog/2026/10/13/open-letter-on-ai-and-cybersecurity-posted/\">three things</a>: first, that cyber-capable models be tested only in “high assurance containment systems.” Until such containment is developed and proven, they said AI firms should “default to air gapping” cyber-capable models, cutting them off from Internet resources and any other computers in the test suite that could be gamed by the AI model into giving it net access. “In plain language, this means initially disconnecting models from the Internet,” Paperto wrote on <a href=\"https://www.linkedin.com/posts/nicolaspapernot_over-400-academics-in-more-than-30-countries-share-7515792331925811200-4zPX/\">his LinkedIn page</a>.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Second, the letter says governments must work with cybersecurity and AI experts to agree on the establishment of an international AI safety body that can standardize “best practices for alignment and containment approaches,” such that sandbox operation is eventually allowed to some degree, giving the models monitored access to the Internet and so allowing them to be evaluated in a more realistic setting without danger.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Third, transparency and accountability must apply: all AI model test results, including containment failures, should be reported, warts and all, to the international safety body and to the public so other AI teams can learn from mistakes, the letter said. “We won&#8217;t be able to learn how to train models that are safer and deploy these models safely, if it is not mandatory for organizations developing, testing, and deploying AI to report security incidents to this international body,” said Paperto.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The open letter has earned the attention of computer scientists. When initially published on October 13<sup>th</sup>, 2026, the letter had been signed by 406 scientists in thirty-four countries. By early November, 513 had signed. “Many people reached out and provided various kinds of feedback, and overall we received positive comments and support” for the letter’s aims, said <a href=\"https://www.mpi-sp.org/holz\">Thorsten Holz</a>, scientific director at the Max Planck Institute for Security and Privacy in Bochum, Germany, who assisted Paperto et al. with the drafting of the open letter.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Said Holz, “One of the most challenging problems is that AI agents, which can implement and execute programs, browse the Internet, and interact autonomously with external systems, are developing capabilities much faster than we can reliably control them. While this creates new security challenges, we have decades of experience dealing with untrusted code using techniques such as virtual machines, sandboxing, and network isolation.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">He added, “Strongly isolated environments, via air gapping, are an option for high-risk AI evaluations, as they provide strict isolation from external systems. Ideally, companies should be required to demonstrate that their security measures are effective through independent assessments. We should not simply have to trust their assurances.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">While air gapping sounds like a tidy move, that&#8217;s not always the case in practice, experts said. The AI model owner has to communicate with the non-co-located model it is trying to evaluate, which is running in a datacenter elsewhere. “So completely disconnecting the evaluation environment from all external networks is not always practical,” said Holz. </p>\n\n\n\n<p class=\"wp-block-paragraph\">“However,&#8221; he continued, &#8220;we can restrict communication to the model&#8217;s inference service while blocking access to the public Internet and other external systems. This requires network isolation, strict access controls, and monitoring to prevent agents from circumventing these restrictions.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">AI companies want their tests to be as realistic as possible and tend to balk at not having access to services, APIs, and applications they cannot create from the model&#8217;s training data, Holz said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“Technically, we can build representative environments in which agents interact with simulated services and vulnerable applications, but this requires a certain engineering effort, especially at scale,” he said. “Nevertheless, given the substantial investments in advanced AI development, cost is not a compelling argument against adequate containment.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">That message seems to be getting through: In late October, OpenAI said it is more strongly containing some cyber evaluations of models. “Completely air-gapping infrastructure—that is, disconnecting it entirely from external networks—isn’t currently feasible, since we need external connections in order to run and monitor experiments. We therefore restrict outbound Internet traffic and unauthorized movement between systems, while preserving the necessary external connections,” the company said in a statement <a href=\"https://openai.com/index/securing-our-frontier-model-training-environment/\">published online</a>. &#8220;These restrictions extend to services that are reachable from the host machines, either directly or through other services, in order to ensure that an agent can’t use one of them as an indirect route out.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">Holz said the move is encouraging. “Training can be done without live Internet access and OpenAI seems to be moving in this direction,” he said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Neither OpenAI nor Anthropic responded to requests for comment on the open letter or their plans for containment.</p>\n\n\n\n<p class=\"wp-block-paragraph\">There are alternatives to air gapping, said <a href=\"https://www.linkedin.com/in/zacharyakorman/\">Zack Korman</a>, CEO of Embroidery, in Oslo, Norway, which uses AI recursively to monitor the activity of AI agents. In the case of the Hugging Face hack, Korman said, “I don&#8217;t think air-gapping was entirely feasible there because the agents did need access to certain resources online, like for installing packages. So they can&#8217;t just entirely cut them off from the Internet. But there is still so much that could have been done to ensure the agents stayed ‘in bounds’.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“For example, in this case, a simple network monitor that checks if requests are going to unapproved domains would have been sufficient to at least catch this [hacking activity] very quickly.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">Korman said the labs developing AI “need to level up across all areas of security in this area, including on isolation and monitoring. But the most important thing is fixing a culture and organizational structure that allowed it to happen, so they don’t have more blind spots.”</p>\n\n\n\n<p class=\"wp-block-paragraph\"><a href=\"https://www.jameslyne.com/\">James Lyne</a>, CEO of SANS Institute, a cybersecurity training organization in Bethesda, MD, said heads would once have rolled at the AI companies where model-fuelled hacks happened this past summer. “When I started as a security analyst working on malicious code and malware 20-odd years ago, those types of behaviors would be career-ending or firing type offenses,” he said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“Setting up a piece of AI technology that you know is capable of these types of outcomes, and you purposely remove guardrails for testing purposes, and you then put it in an environment with minimal security controls compared to the average enterprise, that is not something that should typically be met with celebratory press statements. It&#8217;s typically something that would be met with litigation.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">Speaking at the SANS Institute’s CyberThreat 2026 conference in London, Lyne said he agreed with the open letter’s call for air gapping and careful sandboxing. “It is a good starting point, but there are a lot of security controls they could be using to monitor models more closely,” he said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">“I understand the call for isolation. It makes sense. It&#8217;s better than the alternative. But if we bring these AI companies together with the cybersecurity industry, and their twenty-plus years of experience of firewalls and other controls, I think there are opportunities to define better approaches that are a bit more realistic than just air-gap it completely—or allow it to wantonly stretch its legs and rattle door handles around the Internet.”</p>\n\n\n\n<p class=\"wp-block-paragraph\">If frontier AI labs need incentives beyond the issues raised in the open letter, they may keep an eye on emerging legislation. The U.K.’s Law Commission, for example, which drafts legislation for parliamentarians to consider, is for the first time consulting on the idea of making technology companies <a href=\"https://lawcom.gov.uk/project/product-liability/\">liable under consumer protection legislation</a> for harmful faults in computer systems and software, including AI.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><em><strong>Paul</strong></em> <em><strong>Marks</strong></em> <em>is a technology, aviation, and spaceflight journalist, writer, and editor based in London, U.K.</em> </p>\n",
+  "protected": false
+ },
+ "excerpt": {
+  "rendered": "<p>The security of cyber-capable AI models should be brought in line with the security of enterprise computing systems, an open letter says.</p>",
+  "protected": false
+ },
+ "author": 14,
+ "featured_media": 816789,
+ "comment_status": "open",
+ "ping_status": "0",
+ "sticky": false,
+ "template": "",
+ "format": "standard",
+ "meta": {
+  "cacm_featured_image_credit": "",
+  "cacm_show_featured_image_credit": 0,
+  "byline": {
+   "profiles": [
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 15670,
+      "post_id": 96081
+     }
+    }
+   ]
+  },
+  "cacm_mu_open_graph_description": "",
+  "cacm_mu_open_graph_image": 0,
+  "cacm_mu_open_graph_title": "",
+  "cacm_acm_queue_branding_active": 0,
+  "cacm_plugin_open_graph_description": "",
+  "cacm_plugin_open_graph_image": 0,
+  "cacm_plugin_open_graph_title": "",
+  "video_embed_code": "",
+  "display_on_video_page": false,
+  "lede": "<p>This past summer&rsquo;s bout of hacking attacks spurred hundreds of computer scientists to collectively demand action to defend critical infrastructure and the digital economy from uncontained AI cyberattacks.</p>",
+  "table_of_contents": "",
+  "cacm_plugin_article_dl_pub_date": "",
+  "cacm_plugin_article_dl_url": "",
+  "cacm_plugin_article_pdf_url": "",
+  "cacm_plugin_article_copyright_text": "<p>&copy; 2026 ACM 0001-0782/26/12</p>",
+  "related_reading_search_string": "",
+  "related_reading_posts": [],
+  "_jetpack_newsletter_access": "",
+  "_jetpack_dont_email_post_to_subs": false,
+  "_jetpack_newsletter_tier_id": 0,
+  "_jetpack_memberships_contains_paywalled_content": false,
+  "_jetpack_hide_featured_image": false,
+  "_jetpack_featured_image_duplicate_dismissed": 0,
+  "_jetpack_feature_clip_id": 0,
+  "_jetpack_memberships_contains_paid_content": false,
+  "footnotes": "",
+  "jetpack_post_was_ever_published": false
+ },
+ "categories": [
+  20,
+  8,
+  3
+ ],
+ "tags": [],
+ "issue": [],
+ "section": [
+  72
+ ],
+ "content-type": [],
+ "byline": [
+  15670
+ ],
+ "class_list": [
+  "post-816248",
+  "post",
+  "type-post",
+  "status-publish",
+  "format-standard",
+  "has-post-thumbnail",
+  "hentry",
+  "category-artificial-intelligence-machine-learning",
+  "category-security-and-privacy",
+  "category-society",
+  "section-news"
+ ],
+ "parsely": {
+  "version": "1.1.0",
+  "canonical_url": "https://acm.org/news/computer-scientists-call-for-air-gapping-of-ai-model-cyber-tests/",
+  "meta": {
+   "@context": "https://schema.org",
+   "@type": "NewsArticle",
+   "headline": "Computer Scientists Call for Air Gapping of AI Model Cyber Tests",
+   "url": "http://cacm.acm.org/news/computer-scientists-call-for-air-gapping-of-ai-model-cyber-tests/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://cacm.acm.org/news/computer-scientists-call-for-air-gapping-of-ai-model-cyber-tests/"
+   },
+   "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/121426.News_.Computer-Scientists-G.jpg?w=150&h=150&crop=1",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/12/121426.News_.Computer-Scientists-G.jpg"
+   },
+   "articleSection": "Artificial Intelligence and Machine Learning",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Paul Marks",
+     "url": "https://cacm.acm.org/author/paul-marks/"
+    }
+   ],
+   "creator": [
+    "Paul Marks"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Communications of the ACM",
+    "logo": ""
+   },
+   "keywords": [],
+   "dateCreated": "2026-12-14T22:08:23Z",
+   "datePublished": "2026-12-14T22:08:23Z",
+   "dateModified": "2026-12-15T14:32:54Z"
+  },
+  "rendered": "<script type=\"application/ld+json\" class=\"wp-parsely-metadata\">{\"@context\":\"https:\\/\\/schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"Computer Scientists Call for Air Gapping of AI Model Cyber Tests\",\"url\":\"http:\\/\\/cacm.acm.org\\/news\\/computer-scientists-call-for-air-gapping-of-ai-model-cyber-tests\\/\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http:\\/\\/cacm.acm.org\\/news\\/computer-scientists-call-for-air-gapping-of-ai-model-cyber-tests\\/\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/121426.News_.Computer-Scientists-G.jpg?w=150&h=150&crop=1\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/121426.News_.Computer-Scientists-G.jpg\"},\"articleSection\":\"Artificial Intelligence and Machine Learning\",\"author\":[{\"@type\":\"Person\",\"name\":\"Paul Marks\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/paul-marks\\/\"}],\"creator\":[\"Paul Marks\"],\"publisher\":{\"@type\":\"Organization\",\"name\":\"Communications of the ACM\",\"logo\":\"\"},\"keywords\":[],\"dateCreated\":\"2026-12-14T22:08:23Z\",\"datePublished\":\"2026-12-14T22:08:23Z\",\"dateModified\":\"2026-12-15T14:32:54Z\"}</script>",
+  "tracker_url": "https://cdn.parsely.com/keys/acm.org/p.js"
+ },
+ "authors": "Paul Marks",
+ "jetpack_sharing_enabled": true,
+ "jetpack_featured_media_url": "https://cacm.acm.org/wp-content/uploads/2026/12/121426.News_.Computer-Scientists-G.jpg",
+ "_links": {
+  "self": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816248",
+    "targetHints": {
+     "allow": [
+      "GET"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/types/post"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/users/14"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/comments?post=816248"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 34,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816248/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 816805,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816248/revisions/816805"
+   }
+  ],
+  "wp:featuredmedia": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media/816789"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media?parent=816248"
+   }
+  ],
+  "wp:term": [
+   {
+    "taxonomy": "category",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/categories?post=816248"
+   },
+   {
+    "taxonomy": "post_tag",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/tags?post=816248"
+   },
+   {
+    "taxonomy": "issue",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/issue?post=816248"
+   },
+   {
+    "taxonomy": "section",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/section?post=816248"
+   },
+   {
+    "taxonomy": "content-type",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/content-type?post=816248"
+   },
+   {
+    "taxonomy": "byline",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/byline?post=816248"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}

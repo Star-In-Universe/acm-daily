@@ -1,0 +1,108 @@
+{
+ "title": "Why Metadata Is the Real Compliance Surface",
+ "lede": "Failures can occur when a system lacks a complete, current map of where personal data lives.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "When privacy and retention controls fail in production, the root cause is often the absence of a complete, current view of where personal data lives."
+  },
+  {
+   "type": "p",
+   "en": "Building systems that answer “where does this user’s data live?” across dozens of storage systems revealed a persistent pattern. Early pipelines looked solid: ownership and purpose attributes were attached at ingestion, deletion jobs fanned out from the catalog, and audit reports came back clean. Edge cases then appeared. Residual copies remained in unregistered cold storage or secondary indexes. Derived datasets retained attributes after source records were scrubbed. In one instance, a right-to-erasure request was marked complete while a partner system continued holding the same personal information because its mapping had never been fully captured. Nothing obvious was broken. The deletion jobs ran and the logs looked clean. What failed was the metadata."
+  },
+  {
+   "type": "h",
+   "en": "When Good Controls Fail Quietly"
+  },
+  {
+   "type": "p",
+   "en": "This pattern can appear across large platforms handling high volumes of sensitive personal information. Teams invest in deletion APIs, access-control layers, retention engines, and audit pipelines, yet the failure rarely stems from a missing deletion endpoint or a slow policy engine. It stems from the system lacking a complete, current map of personal data when a request arrives."
+  },
+  {
+   "type": "p",
+   "en": "Traditional enterprise systems were never designed for this. Databases record what was written. Historical data lands in warehouses and lakes; pipelines create datasets for queries and reports. Ownership, purpose, and lifecycle interpretation still sit with people or application logic written at a point in time. Privacy and retention requirements change that dynamic. The system is now expected to answer which records belong to a person, under what purpose they were collected, and when they must be deleted or minimized—without a human reconstructing the inventory each time. That shifts the role of the data platform."
+  },
+  {
+   "type": "h",
+   "en": "From Systems of Record to Systems of Control"
+  },
+  {
+   "type": "p",
+   "en": "Once platforms must continuously answer “where does this user’s data live and under what constraints?” the data platform becomes part of the compliance process rather than just the storage layer underneath it. Simply storing data reliably is no longer enough. Something has to determine the full set of places personal data may exist. Metadata catalogs, lineage systems, feature stores, object stores, and document repositories converge on an implicit layer that determines what the system “knows” about personal data at runtime."
+  },
+  {
+   "type": "p",
+   "en": "This is the compliance surface. Traditional storage answers: What was written? This layer answers: What personal data exists right now, who owns it, under what purpose, and where must action be taken? The distinction becomes critical when systems must enforce deletion, access, and minimization rather than simply display data. The NIST Privacy Framework formalizes this via Inventory and Mapping (ID.IM-P). Continuous inventory approaches such as Teiresias show the need for scalable discovery of personal data at rest in cloud-native systems."
+  },
+  {
+   "type": "h",
+   "en": "Why Catalog Completeness Is a Systems Problem"
+  },
+  {
+   "type": "p",
+   "en": "Techniques like unified retention and general-purpose scrubbing bring the issue into focus. The platform no longer depends entirely on application-level knowledge of where data lives; it consults a catalog at runtime to decide what must be found and erased. Reliable deletion exposes deeper challenges: which systems and derived datasets to register; how to attach and keep ownership and purpose consistent as data moves; which lineage captures all copies; how to include third-party and partner stores; and what happens when sources conflict or new backends appear."
+  },
+  {
+   "type": "p",
+   "en": "These are not policy questions. They are systems questions. In practice, catalog completeness often dominates the sophistication of the scrubbing framework. A simpler deletion engine operating against a well-maintained, continuously verified inventory of personal data frequently outperforms a more elaborate engine operating on a partial or stale map. Large-scale implementations, such as Meta’s Unified Lineage System and Privacy Aware Infrastructure, illustrate the same point: lineage graphs with billions of edges are used to discover data flows and support privacy controls across heterogeneous systems. Practical frameworks for right-to-erasure at scale similarly rely on registries that map data types, purposes, systems, and deletion methods. Open standards such as OpenLineage further enable interoperable collection of lineage metadata across jobs, datasets, and runs."
+  },
+  {
+   "type": "h",
+   "en": "Metadata Drift as a Production Risk"
+  },
+  {
+   "type": "p",
+   "en": "Metadata drift is less discussed. Unlike a static schema, places personal data lives change constantly. New storage backends are added. Datasets are copied for analytics. Third-party integrations are onboarded. Retention policies are updated. If the catalog does not keep pace, the system degrades without obvious signals. The result is not catastrophic failure, but plausible yet incomplete outcomes: deletion reports that miss residual copies, access decisions made against outdated inventories, and audits that cannot be fully reconstructed."
+  },
+  {
+   "type": "p",
+   "en": "Most monitoring focuses on job success, latency, and primary pipeline freshness. Compliance systems require visibility into metadata completeness and currency. The operated system becomes the entire path from ingestion-time metadata to runtime decisions. Versioned lakehouse formats add another dimension: a logical delete does not remove data from prior snapshots, delete files, or replicas until snapshot expiry, compaction, and orphan cleanup occur. Without a catalog that tracks these locations, residual data remains accessible."
+  },
+  {
+   "type": "h",
+   "en": "The Role of Metadata in Automated Compliance Systems"
+  },
+  {
+   "type": "p",
+   "en": "The shift toward more automated and continuously operating compliance processes makes the problem sharper. These systems do not simply report on data; they act. They generate deletion keys, invoke scrubbing across backends, enforce retention, and coordinate workflows across internal and third-party systems. An incomplete catalog view can trigger incorrect actions—an incomplete deletion leaving residual personal data, outdated constraints, or an undefendable audit trail."
+  },
+  {
+   "type": "p",
+   "en": "This raises the bar. Metadata quality is no longer just about accuracy; it becomes a matter of control. To support such systems, data platforms must provide clear lineage from original personal information to every derived copy, strong consistency around ownership, purpose, and retention attributes, reliable provenance for how those attributes were assigned, and auditability of the catalog’s own completeness over time. Once those properties are required, the boundary between data infrastructure and compliance behavior effectively disappears. Microsoft Purview demonstrates central governance via a metadata catalog (Data Map) supporting automated discovery, classification, and policy enforcement. Purpose-based approaches such as Data Guard show how catalogs store semantic labels that drive fine-grained masking at access time."
+  },
+  {
+   "type": "h",
+   "en": "A Shift That’s Easy to Miss"
+  },
+  {
+   "type": "p",
+   "en": "Most attention remains on acting mechanisms. From a systems perspective, the more consequential shift may be happening elsewhere. Data platforms are evolving from systems designed to store information into systems that actively determine what personal data exists and where action must be taken. They are becoming environments where personal data is registered across heterogeneous backends; ownership, purpose, and retention are attached and maintained; and the inventory used by every control is constructed and verified. Increasingly, these decisions are made automatically, at runtime, by software."
+  },
+  {
+   "type": "h",
+   "en": "A Question for the Computing Community"
+  },
+  {
+   "type": "p",
+   "en": "If privacy and retention controls depend so heavily on the quality of the metadata they consult, then the problem we are facing is not just about building better scrubbers or policy engines. It is about building better systems to maintain a complete, current view of personal data. In practice, it is not clear that we are investing enough effort in engineering the catalog layer these controls depend on."
+  },
+  {
+   "type": "p",
+   "en": "Disclosure: AI tools were used to help organize and shape this draft; the ideas, technical analysis, and operational observations are the author’s own."
+  }
+ ],
+ "tail": [
+  "References",
+  "1. NIST. Privacy Framework, Version 1.0. 2020. (Inventory and Mapping, ID.IM-P.); https://www.nist.gov/system/files/documents/2021/05/05/NIST-Privacy-Framework-V1.0-Core-PDF.pdf",
+  "2. Jacques-Silva, G. et al. Unified Lineage System: Tracking Data Provenance at Scale. SIGMOD-Companion ’25. 2025.",
+  "3. Meta Engineering. How Meta discovers data flows via lineage at scale. 2025.",
+  "4. Sun, C., Guggenberger, N., and Shastri, S. Faults and Pitfalls in Implementing the Right to be Forgotten, Communications 69, 6. (2026).",
+  "5. Goldsteen, A. et al. Forgotten @ Scale, arXiv:1910.13784 (2019).",
+  "6. GDPR, Article 17 (Right to erasure), https://gdpr-info.eu/art-17-gdpr/",
+  "7. Grünewald, E., and Schurbert, L. Scalable Discovery and Continuous Inventory of Personal Data at Rest in Cloud Native Systems, ICSOC 2022; https://link.springer.com/chapter/10.1007/978-3-031-20984-0_36",
+  "8. OpenLineage Specification. https://openlineage.io/",
+  "9. Ahmad, S. et al. Microsoft Purview: A System for Central Governance of Data, VLDB 16, 12 (2023).",
+  "10. Tran, K. et al. Data Guard, arXiv:2502.01998 (2025).",
+  "Abhinav Jaiswal is a software engineer specializing in large-scale data processing, privacy engineering, and distributed systems."
+ ]
+}

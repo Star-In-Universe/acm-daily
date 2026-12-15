@@ -591,7 +591,39 @@
       "date": "2026-12-11T15:53:20",
       "link": "https://cacm.acm.org/blogcacm/predicting-who-will-quit-is-the-easy-part/",
       "section": "Blog@CACM"
+    },
+    {
+      "id": 816369,
+      "pushed_at": "2026-12-16T03:54:39+08:00",
+      "title": "‘Optimization is Everywhere’",
+      "date": "2026-12-15T12:45:30",
+      "link": "https://cacm.acm.org/news/optimization-is-everywhere/",
+      "section": "News"
+    },
+    {
+      "id": 816248,
+      "pushed_at": "2026-12-16T03:54:39+08:00",
+      "title": "Computer Scientists Call for Air Gapping of AI Model Cyber Tests",
+      "date": "2026-12-14T17:08:23",
+      "link": "https://cacm.acm.org/news/computer-scientists-call-for-air-gapping-of-ai-model-cyber-tests/",
+      "section": "News"
+    },
+    {
+      "id": 816138,
+      "pushed_at": "2026-12-16T03:54:39+08:00",
+      "title": "The Everyday Challenges of Verifying AI Content in Newsrooms",
+      "date": "2026-12-14T13:49:29",
+      "link": "https://cacm.acm.org/blogcacm/the-everyday-challenges-of-verifying-ai-content-in-newsrooms/",
+      "section": "Blog@CACM"
+    },
+    {
+      "id": 815064,
+      "pushed_at": "2026-12-16T03:54:39+08:00",
+      "title": "Why Metadata Is the Real Compliance Surface",
+      "date": "2026-12-14T11:47:16",
+      "link": "https://cacm.acm.org/blogcacm/why-metadata-is-the-real-compliance-surface/",
+      "section": "Blog@CACM"
     }
   ],
-  "last_check": "2026-12-14T22:58:09+08:00"
+  "last_check": "2026-12-16T03:53:46+08:00"
 }

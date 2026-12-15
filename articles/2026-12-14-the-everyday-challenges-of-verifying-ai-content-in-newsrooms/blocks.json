@@ -1,0 +1,115 @@
+{
+ "title": "The Everyday Challenges of Verifying AI Content in Newsrooms",
+ "lede": "It is critically important to recognize the increasing epistemic labor of AI verification in newsrooms.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "An image from the recent ‘Cockroach protest’ in India circulated widely on social media. Several AI detectors flagged it as AI-generated or digitally altered, yet independent video footage showed the same woman, in the same clothes, at the same place. The image had been embellished, but the event it depicted was real."
+  },
+  {
+   "type": "p",
+   "en": "As AI-generated content becomes pervasive on the Internet, it has become increasingly difficult to tell whether an image or a video is an authentic representation of a real event. How do journalists and fact-checkers navigate this uncertainty in newsrooms, where such decisions are high-stakes?"
+  },
+  {
+   "type": "p",
+   "en": "To find out, over two weeks in August 2026, we spent 20 hours at BBC Verify’s London office, observing practitioners at work and interviewing them, to closely understand their everyday practice of digital and AI content verification."
+  },
+  {
+   "type": "p",
+   "en": "The study was part of Project Provenance at Microsoft, where we are researching human-centered and trustworthy design solutions for making provenance information about digital content accessible to ordinary users. Both Microsoft and the BBC are founders and active members of the Coalition for Content Provenance and Authenticity (C2PA), an initiative that develops technical standards for documenting where content comes from and how it has been altered within the digital ecosystem."
+  },
+  {
+   "type": "p",
+   "en": "However, verifying digital content is messier and more complex as a real-world practice than technical solutions often assume. We were therefore interested in how journalists calibrate trust in fact-checking when available tools can provide unreliable results and professional judgments vary among colleagues. We were also interested to explore how the rise of generative AI is changing this practice."
+  },
+  {
+   "type": "p",
+   "en": "In total, we talked to 15 practitioners at BBC Verify including senior journalists, editors, and news producers and observed some of them at their workstations in different shifts. All these experts have considerable experience in OSINT (open-source intelligence) investigation—an established journalistic practice of using publicly available information to verify facts and report on important events worldwide."
+  },
+  {
+   "type": "h",
+   "en": "Content Verification as Everyday Practice"
+  },
+  {
+   "type": "p",
+   "en": "Each day, practitioners encounter large volumes of images and videos circulating on platforms such as Telegram, Instagram, Facebook, and X. They select what to investigate based on its news value. Verification usually begins by checking whether the content is recent, using reverse image search tools such as Google Lens or TinEye. For videos, tools like InVID help extract keyframes for closer inspection."
+  },
+  {
+   "type": "p",
+   "en": "Next, practitioners try to establish where an event may have occurred by examining visual clues such as landmarks, street signs, shadows, and weather conditions, using tools like Google Earth, satellite imagery, and OpenStreetMap. Some investigations require specialized tools, such as MarineTraffic to track ships or ADS-B Exchange to trace aircraft movements."
+  },
+  {
+   "type": "p",
+   "en": "These steps, however, are not entirely dependent on tools and rarely provide definitive answers. To establish whether an incident had really occurred, investigators piece together multiple sources of evidence. They may examine who shared the content on social media, consult independent sources or eyewitnesses where possible, and compare different views of buildings or roads to verify locations, not necessarily in a fixed order."
+  },
+  {
+   "type": "p",
+   "en": "For practitioners, content verification, therefore, is less about eliminating uncertainty than managing it on an everyday basis through an array of tools, individual and collective judgment, experience, and contextual knowledge. At BBC Verify, this work is supported by shared documentation, daily tracking grids on Dropbox, and multiple internal platforms for managing digital assets and verification status. Each investigation is independently replicated by a second reviewer, followed by editorial sign-off. While audiences see the verified stories published online or broadcast on television, much of the content investigated never reaches publication because the evidence remains insufficient."
+  },
+  {
+   "type": "h",
+   "en": "Increasing the Epistemic Labor of AI Detection and Further Verification Checks"
+  },
+  {
+   "type": "p",
+   "en": "As AI tools become more accessible, checking whether an image or video is AI-generated has emerged as a third key step in digital content verification alongside the more established checks of time and location."
+  },
+  {
+   "type": "p",
+   "en": "AI detection tools can help journalists identify potentially synthetic content, but their results are not definitive and must be considered alongside other evidence."
+  },
+  {
+   "type": "p",
+   "en": "While watermark-based tools can provide stronger evidence of AI generation when supported watermarks are present, their effectiveness depends on platform adoption and whether those signals survive subsequent editing. Provenance metadata, based on the C2PA standard, could ideally help here. Usually, content credentials attach a signed manifest to a file describing how it was created and edited, so that subsequent alterations can be detected. However, practitioners told us that they find this information missing in most cases, since this metadata is often stripped as content is downloaded, compressed, screenshotted, or shared across platforms, and many cameras and editing tools do not yet sign their outputs. Moreover, even where a manifest survives, it records that an edit has taken place but often not the type of edits. For example, ‘edited with generative AI’ may describe a minor adjustment to lighting as much as a fabricated scene."
+  },
+  {
+   "type": "p",
+   "en": "The problem that AI introduces within verification practices is epistemic in nature: it adds layers of uncertainty around what counts as evidence, and in this respect, it diverges from the earlier challenges of confirming recency and location. AI detectors can produce false positives, while the absence of provenance metadata is not necessarily evidence of manipulation. Bad actors may frame a genuine image as false to mislead people, just as an AI-generated illustration can accompany a truthful claim, like the Indian protest image."
+  },
+  {
+   "type": "p",
+   "en": "AI checks therefore are becoming an increasingly laborious and time-consuming step of digital content verification. Unable to rely entirely on available tools, journalists often look for visual inconsistencies, such as distorted hands, unusual reflections, mismatched shadows, unnatural movements, or objects disappearing between video frames. Experience plays an important role. As one expert, who spent over a decade in verification practice, told us, ‘I generate quite a lot of content for myself because I want to be able to detect patterns in each of these tools and I’ve also checked so many images and so many videos, I think my eyes are as well trained as they can be’. Yet, as AI technologies continue improving, even such well-trained judgment may struggle to keep pace, as he acknowledged: ‘I am really anxious about the future that awaits our profession’."
+  },
+  {
+   "type": "h",
+   "en": "A Global Concern and Anticipation for New Sociotechnical Preparations"
+  },
+  {
+   "type": "p",
+   "en": "Information integrity is a key to a healthy global democratic future. Among the content reaching BBC Verify, we found practitioners carefully prioritize those coming from conflict zones and sites of political unrest, such as Gaza, Ukraine, Sudan, and protests around the world. Verifying these images and videos is particularly difficult when journalists cannot access the locations or speak directly to witnesses in real time. Yet, as conflicts and political unrest continue worldwide, user-generated content (UGC) mediated through social media is becoming vital for documenting violence, and other events that might otherwise go unseen. Newsrooms worldwide have a crucial role in verifying this evidence and bringing it to public attention. However, many lack the resources, tools, and expertise to do so effectively, particularly in the Global South, where these challenges can be especially acute."
+  },
+  {
+   "type": "p",
+   "en": "Technical approaches to AI-generated content, including labeling, watermarking, and provenance standards, are important safeguards. However, they cannot on their own address the broader challenges journalists face in determining what evidence to trust. We argue it is critically important to recognize the increasing epistemic labor of AI verification in newsrooms: the situated expertise of fact-checking practitioners to judge which signals matter, when they can be trusted, and how different forms of evidence fit together."
+  },
+  {
+   "type": "p",
+   "en": "The goal for technical design solutions in AI verification, therefore, should be to address the mismatch between what technologies can establish and what journalists want to know. For example, AI detection tools should make clear that they provide signals with some uncertainty that prompts further investigation, not definitive verdicts, while provenance information should remain accessible even when content is altered or reshared across social media platforms. At the same time, such systems should distinguish between different stages of content production, from capture and minor edits such as lighting adjustments or cropping to compositing and full AI generation. Binary labels, like ‘AI or not AI’, obscure these important differences."
+  },
+  {
+   "type": "p",
+   "en": "We also see opportunities to design tools that document the checks performed, tools used, results, reviewer confidence, and unresolved questions throughout the AI verification process. Such records could support independent replication, editorial judgment, and accountability. While large newsrooms like BBC Verify may already have systems in place, these could be better integrated into everyday investigative workflows. Solutions should also expand beyond technologies. We found that practitioners regularly update internal guidelines, consult external specialists, and train themselves to recognize emerging AI techniques. For them, AI verification is an ongoing process of learning and adaptation. We therefore conclude by calling for closer collaboration between fact-checkers, technology companies, and policymakers to develop governance approaches that recognize these layers of epistemic labor, are mutually beneficial, and can be adapted to different contexts and scales."
+  },
+  {
+   "type": "p",
+   "en": "Abdullah Hasan Safir is a Ph.D. candidate at the U.K.’s University of Cambridge."
+  },
+  {
+   "type": "p",
+   "en": "Alan F. Blackwell is a professor at the U.K.’s University of Cambridge."
+  },
+  {
+   "type": "p",
+   "en": "Ramit Debnath is an associate professor at the U.K.’s University of Cambridge."
+  },
+  {
+   "type": "p",
+   "en": "Viktor Kewenig is a researcher at Microsoft Research."
+  },
+  {
+   "type": "p",
+   "en": "Abigail Sellen is a distinguished scientist at Microsoft Research Cambridge."
+  }
+ ],
+ "tail": []
+}
