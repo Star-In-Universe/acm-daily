@@ -1,0 +1,241 @@
+{
+ "id": 816806,
+ "date": "2026-12-15T16:54:56",
+ "date_gmt": "2026-12-15T21:54:56",
+ "guid": {
+  "rendered": "https://cacm.acm.org/?p=816806"
+ },
+ "modified": "2026-12-15T16:54:56",
+ "modified_gmt": "2026-12-15T21:54:56",
+ "slug": "the-post-quantum-cryptography-timeline-just-broke",
+ "status": "publish",
+ "type": "post",
+ "link": "https://cacm.acm.org/news/the-post-quantum-cryptography-timeline-just-broke/",
+ "title": {
+  "rendered": "The Post-Quantum Cryptography Timeline Just Broke"
+ },
+ "content": {
+  "rendered": "\n<p class=\"wp-block-paragraph\">The encryption standards underpinning the modern economy are in danger, according to a <a href=\"https://openai.com/index/joint-statement-post-quantum-cryptography/\">joint statement</a> issued earlier this month by eight of the world&#8217;s largest technology companies.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle urged organizations and governments to migrate &#8220;as soon as possible&#8221; to the National Institute of Standards and Technology (NIST) post-quantum cryptography (PQC) standards.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The statement followed a December 2 advisory from the U.S. National Security Agency (NSA) directing National Security Systems operators to take immediate steps toward post-quantum readiness across their digital systems.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The reason for the alarm was recent AI-assisted discoveries in math.</p>\n\n\n\n<p class=\"wp-block-paragraph\">A month earlier, in November, Anthropic published <a href=\"https://www.cbsnews.com/news/anthropic-claude-theoretical-encryption-crack-internet-security/\">four theoretical mathematics papers</a> produced with its AI model, Claude, showing a new theoretical quantum approach targeting structured lattices, which is the math underlying NIST&#8217;s post-quantum standards. Days later, federal agencies revealed that frontier AI labs had disclosed separate cryptanalytic findings from their work that affected some of the assumptions behind widely used cryptography.</p>\n\n\n\n<p class=\"wp-block-paragraph\">This comes on the back of Anthropic mathematician Levent Alpöge using an unreleased Claude model in November to produce a <a href=\"https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper.pdf\">formal proof of the Riemann hypothesis</a>, a 167-year-old unsolved problem in number theory.</p>\n\n\n\n<p class=\"wp-block-paragraph\">In short, AI is getting really, really good at math. Perhaps better than humans. And because of that, it is threatening the mathematical cryptographic methods that secure everything from your bank account to government secrets.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Government agencies and independent cryptographers stress that deployed public-key encryption does not face an immediate collapse. Still, the episode prompted Cloudflare to pull forward by two years its target to become fully post-quantum, from 2029 to the end of 2027. It also caused major jitters among companies and individuals worried that AI could break encryption as we know it.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>AI Speeds Up the Clock</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">For years, security leaders treated post-quantum migration as a distant concern. After all, “post-quantum” implies that powerful quantum computers are needed to break today’s encryption, and quantum computers are a long way from being able to do that.</p>\n\n\n\n<p class=\"wp-block-paragraph\">But frontier AI is accelerating the timeline.</p>\n\n\n\n<p class=\"wp-block-paragraph\">&#8220;AI, and in particular generative AI, has massively accelerated the time scale,&#8221; said Mathias Payer, a professor of computer science at France’s École Polytechnique Fédérale de Lausanne (EPFL). &#8220;Agentic AI can reuse the latest tricks and recombine them efficiently to search for new flaws in software as well as cryptographic schemes.&#8221;</p>\n\n\n\n<p class=\"wp-block-paragraph\">Payer explained, &#8220;The reason why AI systems are better at offense than defense (i.e., better at breaking software or cryptography than fixing it) is that to demonstrate a break you need one witness, whereas to defend you need to show that your property holds for all viable executions.&#8221;</p>\n\n\n\n<p class=\"wp-block-paragraph\">While no newly discovered attack or AI-assisted mathematical breakthrough has broken the Internet encryption deployed today, they show that the timeline for cracking classical encryption can shrink faster than security teams had planned—even without a game-changing technological development like quantum.</p>\n\n\n\n<p class=\"wp-block-paragraph\">&#8220;With the announcement that &#8216;weaknesses&#8217; have been discovered in the legacy encryption standards, we all ought to heed this call to action and light the afterburners on post-quantum cryptography migration to protect our most critical data and assets,&#8221; said Gregory Touhill, director of the CERT Division at the Carnegie Mellon University Software Engineering Institute, and the first Chief Information Security Officer (CISO) of the U.S. government.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Sarah T. Hamid, director of strategic campaigns at the Electronic Frontier Foundation (EFF), said the shift also puts everyday private communications at risk sooner than expected. &#8220;National security agencies can, and do, capture Internet data en masse to decrypt it when quantum computers later become available. What may have changed now is how long those conversations will stay private, even without advances in quantum computing. The urgency of the announcements implies that the timeline has significantly moved up,&#8221; Hamid said.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Why Migration Takes Time</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">Companies’ migrations to safer systems could take time. A lot of time. Even though NIST finalized its core post-quantum standards in August 2024, very few enterprises have yet to fully adopt them. There are a number of reasons why.</p>\n\n\n\n<p class=\"wp-block-paragraph\">First, it takes a long time for companies to update all the places where encryption lives in their systems. &#8220;Our research indicates the most difficult challenge for those making the transition to post-quantum cryptography is the complex and time-consuming process of discovering, assessing, and prioritizing your data as organizations create their cryptographic bill of materials,&#8221; Touhill said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Legacy software and hardware do not help. &#8220;Applications were not built to switch the underlying crypto schemes. They are hard baked into the applications and protocols,&#8221; Payer explained. &#8220;Migration takes time and requires rewriting large chunks of software (or hardware). Hardware has lifetimes of decades, software of years, requiring quite some planning.&#8221;</p>\n\n\n\n<p class=\"wp-block-paragraph\">Lora Vaughn, founder of Vaughn Cyber Group and a former NSA specialist, said embedded hardware is often the hardest part of the transition. &#8220;In a lot of devices, firmware signing and hardware trust are set when the device is built and can&#8217;t be changed after you buy it. Those devices have to be replaced, not just patched.&#8221;</p>\n\n\n\n<p class=\"wp-block-paragraph\">Even on the Web, Hamid noted, updating servers to protect traffic moves faster than upgrading the digital certificates browsers use to verify a site&#8217;s identity. &#8220;An older certificate can leave the site working normally, with no obvious sign that not all of its protection has been upgraded,&#8221; she said.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>What Needs to Happen Next</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">So, what do companies and organizations need to be doing about this?</p>\n\n\n\n<p class=\"wp-block-paragraph\">Experts say the first step is simply mapping where encryption lives in today’s systems.</p>\n\n\n\n<p class=\"wp-block-paragraph\">&#8220;I&#8217;m going to get on my soapbox here: inventory,&#8221; Vaughn said. &#8220;We&#8217;ve been screaming about asset inventory for decades, and almost nobody does it well. You can&#8217;t migrate what you can&#8217;t find.&#8221;</p>\n\n\n\n<p class=\"wp-block-paragraph\">Touhill said executive teams need to treat post-quantum readiness as a boardroom risk issue, protecting their most sensitive data first and checking whether third-party partners still hold critical records under vulnerable encryption.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Hamid said service providers should tell users plainly what is protected and what is not, rather than rushing upgrades that leave gaps. &#8220;None of this is a reason to weaken encryption or build a backdoor. The point of the transition is to better protect people’s private communications, not to give anyone a new way to read them,&#8221; she said.</p>\n\n\n\n<p class=\"wp-block-paragraph\">For Payer, the broader lesson is that organizations can no longer leave security behind new features on engineering roadmaps.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Whether the first real break comes from a quantum computer or an AI system probing classical math, companies that wait for that day before they start moving will already be too late.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong><em>Logan Kugler</em></strong> <em>is a technology writer specializing in artificial intelligence based in Tampa, Florida. He has been a regular contributor to </em>CACM <em>for fifteen years and has written for nearly 100 major publications.</em></p>\n",
+  "protected": false
+ },
+ "excerpt": {
+  "rendered": "<p>AI is threatening the mathematical cryptographic methods that secure everything from personal bank accounts to government secrets.</p>",
+  "protected": false
+ },
+ "author": 14,
+ "featured_media": 816932,
+ "comment_status": "open",
+ "ping_status": "0",
+ "sticky": false,
+ "template": "",
+ "format": "standard",
+ "meta": {
+  "cacm_featured_image_credit": "",
+  "cacm_show_featured_image_credit": 0,
+  "byline": {
+   "profiles": [
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 233,
+      "post_id": 516
+     }
+    }
+   ]
+  },
+  "cacm_mu_open_graph_description": "",
+  "cacm_mu_open_graph_image": 0,
+  "cacm_mu_open_graph_title": "",
+  "cacm_acm_queue_branding_active": 0,
+  "cacm_plugin_open_graph_description": "",
+  "cacm_plugin_open_graph_image": 0,
+  "cacm_plugin_open_graph_title": "",
+  "video_embed_code": "",
+  "display_on_video_page": false,
+  "lede": "<p>Companies and researchers worry that AI could break encryption as we know it.</p>",
+  "table_of_contents": "",
+  "cacm_plugin_article_dl_pub_date": "",
+  "cacm_plugin_article_dl_url": "",
+  "cacm_plugin_article_pdf_url": "",
+  "cacm_plugin_article_copyright_text": "<p>&copy; 2026 ACM 0001-0782/26/12</p>",
+  "related_reading_search_string": "",
+  "related_reading_posts": [],
+  "_jetpack_newsletter_access": "",
+  "_jetpack_dont_email_post_to_subs": false,
+  "_jetpack_newsletter_tier_id": 0,
+  "_jetpack_memberships_contains_paywalled_content": false,
+  "_jetpack_hide_featured_image": false,
+  "_jetpack_featured_image_duplicate_dismissed": 0,
+  "_jetpack_feature_clip_id": 0,
+  "_jetpack_memberships_contains_paid_content": false,
+  "footnotes": "",
+  "jetpack_post_was_ever_published": false
+ },
+ "categories": [
+  22,
+  8,
+  2
+ ],
+ "tags": [],
+ "issue": [],
+ "section": [
+  72
+ ],
+ "content-type": [],
+ "byline": [
+  233
+ ],
+ "class_list": [
+  "post-816806",
+  "post",
+  "type-post",
+  "status-publish",
+  "format-standard",
+  "has-post-thumbnail",
+  "hentry",
+  "category-architecture-and-hardware",
+  "category-security-and-privacy",
+  "category-systems-and-networking",
+  "section-news"
+ ],
+ "parsely": {
+  "version": "1.1.0",
+  "canonical_url": "https://acm.org/news/the-post-quantum-cryptography-timeline-just-broke/",
+  "meta": {
+   "@context": "https://schema.org",
+   "@type": "NewsArticle",
+   "headline": "The Post-Quantum Cryptography Timeline Just Broke",
+   "url": "http://cacm.acm.org/news/the-post-quantum-cryptography-timeline-just-broke/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://cacm.acm.org/news/the-post-quantum-cryptography-timeline-just-broke/"
+   },
+   "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/121526.News_.The-Post-Quantum-S.jpg?w=150&h=150&crop=1",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/12/121526.News_.The-Post-Quantum-S.jpg"
+   },
+   "articleSection": "Architecture and Hardware",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Logan Kugler",
+     "url": "https://cacm.acm.org/author/logan-kugler/"
+    }
+   ],
+   "creator": [
+    "Logan Kugler"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Communications of the ACM",
+    "logo": ""
+   },
+   "keywords": [],
+   "dateCreated": "2026-12-15T21:54:56Z",
+   "datePublished": "2026-12-15T21:54:56Z",
+   "dateModified": "2026-12-15T21:54:56Z"
+  },
+  "rendered": "<script type=\"application/ld+json\" class=\"wp-parsely-metadata\">{\"@context\":\"https:\\/\\/schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"The Post-Quantum Cryptography Timeline Just Broke\",\"url\":\"http:\\/\\/cacm.acm.org\\/news\\/the-post-quantum-cryptography-timeline-just-broke\\/\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http:\\/\\/cacm.acm.org\\/news\\/the-post-quantum-cryptography-timeline-just-broke\\/\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/121526.News_.The-Post-Quantum-S.jpg?w=150&h=150&crop=1\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/121526.News_.The-Post-Quantum-S.jpg\"},\"articleSection\":\"Architecture and Hardware\",\"author\":[{\"@type\":\"Person\",\"name\":\"Logan Kugler\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/logan-kugler\\/\"}],\"creator\":[\"Logan Kugler\"],\"publisher\":{\"@type\":\"Organization\",\"name\":\"Communications of the ACM\",\"logo\":\"\"},\"keywords\":[],\"dateCreated\":\"2026-12-15T21:54:56Z\",\"datePublished\":\"2026-12-15T21:54:56Z\",\"dateModified\":\"2026-12-15T21:54:56Z\"}</script>",
+  "tracker_url": "https://cdn.parsely.com/keys/acm.org/p.js"
+ },
+ "authors": "Logan Kugler",
+ "jetpack_sharing_enabled": true,
+ "jetpack_featured_media_url": "https://cacm.acm.org/wp-content/uploads/2026/12/121526.News_.The-Post-Quantum-S.jpg",
+ "_links": {
+  "self": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816806",
+    "targetHints": {
+     "allow": [
+      "GET"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/types/post"
+   }
+  ],
+  "author": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/users/14"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/comments?post=816806"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 8,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816806/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 816933,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/posts/816806/revisions/816933"
+   }
+  ],
+  "wp:featuredmedia": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media/816932"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media?parent=816806"
+   }
+  ],
+  "wp:term": [
+   {
+    "taxonomy": "category",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/categories?post=816806"
+   },
+   {
+    "taxonomy": "post_tag",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/tags?post=816806"
+   },
+   {
+    "taxonomy": "issue",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/issue?post=816806"
+   },
+   {
+    "taxonomy": "section",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/section?post=816806"
+   },
+   {
+    "taxonomy": "content-type",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/content-type?post=816806"
+   },
+   {
+    "taxonomy": "byline",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/byline?post=816806"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}

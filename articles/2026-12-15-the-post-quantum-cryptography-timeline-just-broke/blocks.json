@@ -1,0 +1,131 @@
+{
+ "title": "The Post-Quantum Cryptography Timeline Just Broke",
+ "lede": "Companies and researchers worry that AI could break encryption as we know it.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "The encryption standards underpinning the modern economy are in danger, according to a joint statement issued earlier this month by eight of the world’s largest technology companies."
+  },
+  {
+   "type": "p",
+   "en": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle urged organizations and governments to migrate “as soon as possible” to the National Institute of Standards and Technology (NIST) post-quantum cryptography (PQC) standards."
+  },
+  {
+   "type": "p",
+   "en": "The statement followed a December 2 advisory from the U.S. National Security Agency (NSA) directing National Security Systems operators to take immediate steps toward post-quantum readiness across their digital systems."
+  },
+  {
+   "type": "p",
+   "en": "The reason for the alarm was recent AI-assisted discoveries in math."
+  },
+  {
+   "type": "p",
+   "en": "A month earlier, in November, Anthropic published four theoretical mathematics papers produced with its AI model, Claude, showing a new theoretical quantum approach targeting structured lattices, which is the math underlying NIST’s post-quantum standards. Days later, federal agencies revealed that frontier AI labs had disclosed separate cryptanalytic findings from their work that affected some of the assumptions behind widely used cryptography."
+  },
+  {
+   "type": "p",
+   "en": "This comes on the back of Anthropic mathematician Levent Alpöge using an unreleased Claude model in November to produce a formal proof of the Riemann hypothesis, a 167-year-old unsolved problem in number theory."
+  },
+  {
+   "type": "p",
+   "en": "In short, AI is getting really, really good at math. Perhaps better than humans. And because of that, it is threatening the mathematical cryptographic methods that secure everything from your bank account to government secrets."
+  },
+  {
+   "type": "p",
+   "en": "Government agencies and independent cryptographers stress that deployed public-key encryption does not face an immediate collapse. Still, the episode prompted Cloudflare to pull forward by two years its target to become fully post-quantum, from 2029 to the end of 2027. It also caused major jitters among companies and individuals worried that AI could break encryption as we know it."
+  },
+  {
+   "type": "p",
+   "en": "AI Speeds Up the Clock"
+  },
+  {
+   "type": "p",
+   "en": "For years, security leaders treated post-quantum migration as a distant concern. After all, “post-quantum” implies that powerful quantum computers are needed to break today’s encryption, and quantum computers are a long way from being able to do that."
+  },
+  {
+   "type": "p",
+   "en": "But frontier AI is accelerating the timeline."
+  },
+  {
+   "type": "p",
+   "en": "“AI, and in particular generative AI, has massively accelerated the time scale,” said Mathias Payer, a professor of computer science at France’s École Polytechnique Fédérale de Lausanne (EPFL). “Agentic AI can reuse the latest tricks and recombine them efficiently to search for new flaws in software as well as cryptographic schemes.”"
+  },
+  {
+   "type": "p",
+   "en": "Payer explained, “The reason why AI systems are better at offense than defense (i.e., better at breaking software or cryptography than fixing it) is that to demonstrate a break you need one witness, whereas to defend you need to show that your property holds for all viable executions.”"
+  },
+  {
+   "type": "p",
+   "en": "While no newly discovered attack or AI-assisted mathematical breakthrough has broken the Internet encryption deployed today, they show that the timeline for cracking classical encryption can shrink faster than security teams had planned—even without a game-changing technological development like quantum."
+  },
+  {
+   "type": "p",
+   "en": "“With the announcement that ‘weaknesses’ have been discovered in the legacy encryption standards, we all ought to heed this call to action and light the afterburners on post-quantum cryptography migration to protect our most critical data and assets,” said Gregory Touhill, director of the CERT Division at the Carnegie Mellon University Software Engineering Institute, and the first Chief Information Security Officer (CISO) of the U.S. government."
+  },
+  {
+   "type": "p",
+   "en": "Sarah T. Hamid, director of strategic campaigns at the Electronic Frontier Foundation (EFF), said the shift also puts everyday private communications at risk sooner than expected. “National security agencies can, and do, capture Internet data en masse to decrypt it when quantum computers later become available. What may have changed now is how long those conversations will stay private, even without advances in quantum computing. The urgency of the announcements implies that the timeline has significantly moved up,” Hamid said."
+  },
+  {
+   "type": "p",
+   "en": "Why Migration Takes Time"
+  },
+  {
+   "type": "p",
+   "en": "Companies’ migrations to safer systems could take time. A lot of time. Even though NIST finalized its core post-quantum standards in August 2024, very few enterprises have yet to fully adopt them. There are a number of reasons why."
+  },
+  {
+   "type": "p",
+   "en": "First, it takes a long time for companies to update all the places where encryption lives in their systems. “Our research indicates the most difficult challenge for those making the transition to post-quantum cryptography is the complex and time-consuming process of discovering, assessing, and prioritizing your data as organizations create their cryptographic bill of materials,” Touhill said."
+  },
+  {
+   "type": "p",
+   "en": "Legacy software and hardware do not help. “Applications were not built to switch the underlying crypto schemes. They are hard baked into the applications and protocols,” Payer explained. “Migration takes time and requires rewriting large chunks of software (or hardware). Hardware has lifetimes of decades, software of years, requiring quite some planning.”"
+  },
+  {
+   "type": "p",
+   "en": "Lora Vaughn, founder of Vaughn Cyber Group and a former NSA specialist, said embedded hardware is often the hardest part of the transition. “In a lot of devices, firmware signing and hardware trust are set when the device is built and can’t be changed after you buy it. Those devices have to be replaced, not just patched.”"
+  },
+  {
+   "type": "p",
+   "en": "Even on the Web, Hamid noted, updating servers to protect traffic moves faster than upgrading the digital certificates browsers use to verify a site’s identity. “An older certificate can leave the site working normally, with no obvious sign that not all of its protection has been upgraded,” she said."
+  },
+  {
+   "type": "p",
+   "en": "What Needs to Happen Next"
+  },
+  {
+   "type": "p",
+   "en": "So, what do companies and organizations need to be doing about this?"
+  },
+  {
+   "type": "p",
+   "en": "Experts say the first step is simply mapping where encryption lives in today’s systems."
+  },
+  {
+   "type": "p",
+   "en": "“I’m going to get on my soapbox here: inventory,” Vaughn said. “We’ve been screaming about asset inventory for decades, and almost nobody does it well. You can’t migrate what you can’t find.”"
+  },
+  {
+   "type": "p",
+   "en": "Touhill said executive teams need to treat post-quantum readiness as a boardroom risk issue, protecting their most sensitive data first and checking whether third-party partners still hold critical records under vulnerable encryption."
+  },
+  {
+   "type": "p",
+   "en": "Hamid said service providers should tell users plainly what is protected and what is not, rather than rushing upgrades that leave gaps. “None of this is a reason to weaken encryption or build a backdoor. The point of the transition is to better protect people’s private communications, not to give anyone a new way to read them,” she said."
+  },
+  {
+   "type": "p",
+   "en": "For Payer, the broader lesson is that organizations can no longer leave security behind new features on engineering roadmaps."
+  },
+  {
+   "type": "p",
+   "en": "Whether the first real break comes from a quantum computer or an AI system probing classical math, companies that wait for that day before they start moving will already be too late."
+  },
+  {
+   "type": "p",
+   "en": "Logan Kugler is a technology writer specializing in artificial intelligence based in Tampa, Florida. He has been a regular contributor to CACM for fifteen years and has written for nearly 100 major publications."
+  }
+ ],
+ "tail": []
+}

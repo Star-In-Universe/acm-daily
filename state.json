@@ -623,7 +623,15 @@
       "date": "2026-12-14T11:47:16",
       "link": "https://cacm.acm.org/blogcacm/why-metadata-is-the-real-compliance-surface/",
       "section": "Blog@CACM"
+    },
+    {
+      "id": 816806,
+      "pushed_at": "2026-12-16T19:57:39+08:00",
+      "title": "The Post-Quantum Cryptography Timeline Just Broke",
+      "date": "2026-12-15T16:54:56",
+      "link": "https://cacm.acm.org/news/the-post-quantum-cryptography-timeline-just-broke/",
+      "section": "News"
     }
   ],
-  "last_check": "2026-12-16T03:53:46+08:00"
+  "last_check": "2026-12-16T19:57:24+08:00"
 }

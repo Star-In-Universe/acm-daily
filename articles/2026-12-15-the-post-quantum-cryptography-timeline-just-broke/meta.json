@@ -1,0 +1,87 @@
+{
+ "title_zh": "后量子密码迁移时间线提前",
+ "lede_zh": "AI数学突破促使科技巨头呼吁尽快迁移至后量子密码标准。",
+ "summary": "支撑现代经济的加密标准正面临新威胁。2025年11月，Anthropic发布由AI模型Claude生成的四篇理论数学论文，提出针对NIST后量子标准所依赖的结构化格的新量子攻击思路；随后联邦机构披露前沿AI实验室的密码分析发现影响了广泛使用密码学的部分假设。此前，Anthropic数学家Levent Alpöge用未发布的Claude模型形式化证明了167年未解的黎曼假设。八家科技巨头（亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文）联合呼吁尽快迁移至NIST后量子密码标准，NSA也发布指令要求国家系统运营商立即行动。Cloudflare将全面后量子目标从2029年提前至2027年底。专家指出，AI加速了时间线，但迁移面临资产清点、遗留软硬件、嵌入式设备固件和数字证书等障碍。结论是组织需立即清点加密资产、将后量子准备视为董事会风险，并避免削弱加密或设置后门。",
+ "points": [
+  "八家科技巨头联合呼吁尽快迁移至NIST后量子密码标准，NSA发布指令要求国家系统运营商立即行动。",
+  "Anthropic的Claude模型生成四篇论文，提出针对结构化格的新量子攻击思路，而结构化格是NIST后量子标准的基础。",
+  "Anthropic数学家Levent Alpöge用未发布Claude模型形式化证明了167年未解的黎曼假设。",
+  "Cloudflare将全面后量子目标从2029年提前至2027年底，提前两年。",
+  "专家指出AI在攻击上优于防御，因为证明破解只需一个见证，而证明安全需覆盖所有可行执行。",
+  "迁移障碍包括加密资产清点困难、遗留软硬件硬编码、嵌入式设备固件不可更改及数字证书更新滞后。"
+ ],
+ "terms": [
+  {
+   "en": "Post-Quantum Cryptography (PQC)",
+   "zh": "后量子密码"
+  },
+  {
+   "en": "National Institute of Standards and Technology (NIST)",
+   "zh": "美国国家标准与技术研究院"
+  },
+  {
+   "en": "National Security Agency (NSA)",
+   "zh": "美国国家安全局"
+  },
+  {
+   "en": "Structured Lattices",
+   "zh": "结构化格"
+  },
+  {
+   "en": "Riemann Hypothesis",
+   "zh": "黎曼假设"
+  },
+  {
+   "en": "Cryptographic Bill of Materials",
+   "zh": "密码物料清单"
+  },
+  {
+   "en": "Agentic AI",
+   "zh": "智能体AI"
+  },
+  {
+   "en": "Firmware Signing",
+   "zh": "固件签名"
+  }
+ ],
+ "mindmap": {
+  "title": "后量子密码\n时间线提前",
+  "branches": [
+   {
+    "title": "背景与触发事件",
+    "children": [
+     "八家科技巨头联合呼吁迁移",
+     "NSA发布后量子准备指令",
+     "AI数学突破引发警报"
+    ]
+   },
+   {
+    "title": "AI加速时间线",
+    "children": [
+     "Claude生成四篇格密码论文",
+     "AI形式化证明黎曼假设",
+     "AI攻击优于防御的不对称性"
+    ]
+   },
+   {
+    "title": "迁移障碍与挑战",
+    "children": [
+     "加密资产清点困难",
+     "遗留软硬件硬编码",
+     "嵌入式固件不可更改",
+     "数字证书更新滞后"
+    ]
+   },
+   {
+    "title": "行动建议与影响",
+    "children": [
+     "立即清点加密资产",
+     "后量子准备纳入董事会风险",
+     "Cloudflare目标提前两年",
+     "避免削弱加密或设后门"
+    ]
+   }
+  ]
+ },
+ "skip": []
+}
