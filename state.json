@@ -631,7 +631,15 @@
       "date": "2026-12-15T16:54:56",
       "link": "https://cacm.acm.org/news/the-post-quantum-cryptography-timeline-just-broke/",
       "section": "News"
+    },
+    {
+      "id": 815571,
+      "pushed_at": "2026-12-17T14:44:08+08:00",
+      "title": "AI Factories: It’s Time to Rethink the Cloud-HPC Divide",
+      "date": "2026-12-16T13:34:02",
+      "link": "https://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/",
+      "section": "Research"
     }
   ],
-  "last_check": "2026-12-16T19:57:24+08:00"
+  "last_check": "2026-12-17T14:43:33+08:00"
 }

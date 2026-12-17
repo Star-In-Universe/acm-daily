@@ -1,0 +1,529 @@
+{
+ "id": 815571,
+ "date": "2026-12-16T13:34:02",
+ "date_gmt": "2026-12-16T18:34:02",
+ "guid": {
+  "rendered": "https://cacm.acm.org/?post_type=digital-library&#038;p=815571"
+ },
+ "modified": "2026-12-16T13:34:02",
+ "modified_gmt": "2026-12-16T18:34:02",
+ "slug": "ai-factories-its-time-to-rethink-the-cloud-hpc-divide",
+ "status": "publish",
+ "type": "digital-library",
+ "link": "https://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/",
+ "title": {
+  "rendered": "AI Factories: It’s Time to Rethink the Cloud-HPC Divide"
+ },
+ "content": {
+  "rendered": "<article>\n<div class=\"body\" lang=\"en\">\n<section id=\"sec1\" class=\"sec\">\n<p id=\"p-1\">Artificial intelligence has become a foundational capability for science, industry, and public administration. Modern AI systems require sustained access to large-scale computation, high-throughput data pipelines, and specialized accelerators, elevating AI infrastructure itself to a strategic asset. In response, both industry and governments are investing in purpose-built systems—commonly referred to as <i>AI factories</i>—designed to industrialize the production of AI models and intelligent services.</p>\n<aside id=\"box01\" class=\"boxed-text\">\n<p id=\"p-2\">An <b>AI factory</b> is a dedicated digital infrastructure and service platform that industrializes the production and operation of AI. By integrating AI accelerators, high-speed networking and storage, data-management systems, and lifecycle software services, it enables users to transform large-scale datasets into trained models, deployed AI applications, and operational intelligent services.</p>\n</aside>\n<p id=\"p-3\">AI factories emerge at the convergence of high-performance computing (HPC) and cloud computing. Cloud platforms have enabled broad AI adoption through elastic resource provisioning, managed services, and high-level abstractions that support rapid experimentation and large-scale inference. As training workloads have grown in scale, these platforms increasingly incorporate technologies long associated with HPC, including low-latency interconnects, collective communication libraries, and tightly coupled accelerator clusters.</p>\n<div class=\"article-key-insights\">\n<h2>Key Insights</h2>\n<ul class=\"list\" data-jats-list-type=\"bullet\">\n<li class=\"list-item\">\n<p id=\"p-4\">AI factories must support both tightly coupled model training and elastic, user-facing AI services within one infrastructure.</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-5\">Treating HPC and cloud as separate silos fragments expensive accelerator resources and limits accessibility.</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-6\">An integrated dual-stack architecture can combine HPC performance isolation with cloud-style usability, elasticity, and service interfaces.</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-7\">Hybrid scheduling and shared data services let workloads use the right execution model while improving utilization and supporting sovereign AI ecosystems.</p>\n</li>\n</ul>\n</div>\n<p id=\"p-8\">Conversely, HPC systems are evolving beyond their traditional role of supporting batch-oriented, tightly coupled scientific workloads. Modern supercomputers increasingly integrate cloud-inspired technologies such as containerized environments, Kubernetes-based orchestration, and interactive development interfaces to better support data-intensive and AI-driven workflows. This bidirectional convergence reflects the structure of contemporary AI pipelines, which span data preparation, experimentation, training, and deployment, and require both peak performance and flexible access models.</p>\n<p id=\"p-9\">The convergence is particularly acute for <i>sovereign AI factories</i>. Driven by concerns over data sovereignty, regulatory compliance, and technological dependence, governments are building national or regional AI infrastructures.<a class=\"reference-link xref xref-bibr\" href=\"#B6\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B6\"><sup>6</sup></a> Often, these projects are anchored in existing supercomputing facilities. Although these systems provide the performance required for large-scale training, they must also deliver the accessibility and service-oriented experience expected by AI practitioners if they are to support a broad ecosystem of users.</p>\n<p id=\"p-10\">This dual requirement poses a central architectural challenge. AI factories must support performance-critical, tightly coupled workloads alongside interactive, service-driven AI workflows within a single infrastructure. Treating HPC and cloud approaches as separate silos leads to fragmentation and underutilization. Instead, AI factories call for integrated designs that combine the strengths of both paradigms.</p>\n<p id=\"p-11\">In this article, we argue for a <i>dual-stack</i> architecture in which high-performance execution and cloud-style services are integrated rather than isolated, sharing compute, data, and AI software stacks. Such integration improves utilization, lowers barriers to entry, and enables AI factories to serve as sustainable foundations for next-generation AI ecosystems.</p>\n</section>\n<section id=\"sec2\" class=\"sec\">\n<h2 class=\"heading\">Comparing Cloud and HPC settings</h2>\n<p id=\"p-12\">Cloud and HPC technologies evolved for different objectives and workloads, leading to distinct usage patterns and performance characteristics (summarized in the table below). Here, we review their main trade-offs.</p>\n<aside id=\"box02\" class=\"boxed-text\">\n<p id=\"p-13\"><b>Cloud computing</b> is a computing paradigm in which shared infrastructure resources—including compute, storage, and networking—are abstracted, orchestrated, and provisioned as services via API-driven automated platforms (such as Kubernetes). By leveraging hardware virtualization and software-defined networking, it enables elastic, on-demand execution of workloads with logical isolation, ubiquitous network access, and a consumption-based accounting model focused on operational flexibility.</p>\n<p id=\"p-14\"><b>High-performance computing (HPC)</b> is a computing paradigm focused on executing large-scale, tightly coupled parallel workloads by coordinating dedicated hardware resources via low-latency, high-bandwidth interconnects (such as InfiniBand or Slingshot). Managed through batch schedulers (such as SLURM) and high-performance communication libraries (such as MPI), its primary objective is to maximize throughput, scalability, and execution efficiency across distributed nodes.</p>\n</aside>\n<p id=\"p-15\">We use <i>cloud</i> primarily to denote an operational model rather than a specific public-cloud provider: API-driven provisioning, elastic resource management, service-oriented access, managed abstractions, and fine-grained multitenancy. Kubernetes, OpenStack, OpenNebula, and serverless/function-as-a-service (FaaS) platforms are examples of technologies that can implement parts of this model. Conversely, by <i>cloud-inspired HPC</i> we refer to the adoption of these operational features within supercomputing environments, without implying that the infrastructure is necessarily hosted by a commercial cloud provider.</p>\n<figure id=\"T1\" class=\"table-wrap\">\n<div class=\"caption\"><span class=\"caption-label\">Table. </span>Comparison of cloud and HPC.</div>\n<div class=\"table-container\">\n<table class=\"table table-bordered table-condensed table-hover\" data-jats-border=\"1\">\n<tbody>\n<tr>\n<td style=\"text-align: center;\"> </td>\n<td style=\"text-align: center;\"><b>Strengths</b></td>\n<td style=\"text-align: center;\"><b>Limitations</b></td>\n<td style=\"text-align: center;\"><b>Workloads</b></td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><b>Cloud</b></td>\n<td style=\"text-align: left;\">\n<ul class=\"list\" data-jats-list-type=\"bullet\">\n<li class=\"list-item\">\n<p id=\"p-16\">Self-service provisioning</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-17\">Elastic autoscaling</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-18\">Rich managed services</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-19\">Fine-grained multitenancy</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-20\">Global networking primitives</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-21\">Object storage + data lakes</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-22\">Mature IAM/compliance</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-23\">Built for availability</p>\n</li>\n</ul>\n</td>\n<td style=\"text-align: left;\">\n<ul class=\"list\" data-jats-list-type=\"bullet\">\n<li class=\"list-item\">\n<p id=\"p-24\">Higher/variable latency</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-25\">Noisy-neighbor variability</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-26\">Isolation/control-plane overheads</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-27\">Limited interconnect control</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-28\">Unpredictable costs</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-29\">Vendor lock-in risk</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-30\">Data locality limits</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-31\">Less close to metal</p>\n</li>\n</ul>\n</td>\n<td style=\"text-align: left;\">\n<ul class=\"list\" data-jats-list-type=\"bullet\">\n<li class=\"list-item\">\n<p id=\"p-32\">Short interactive tasks</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-33\">AI inference and RAG</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-34\">Embedding generation</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-35\">Memory-bound fine tuning</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-36\">Data processing and ETL</p>\n</li>\n</ul>\n</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\"><b>HPC</b></td>\n<td style=\"text-align: left;\">\n<ul class=\"list\" data-jats-list-type=\"bullet\">\n<li class=\"list-item\">\n<p id=\"p-37\">Dedicated allocations</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-38\">Low-latency interconnects</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-39\">Scales tightly coupled jobs</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-40\">High-throughput storage</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-41\">Optimized, near bare metal</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-42\">Efficient at long runs</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-43\">Stable, reproducible setups</p>\n</li>\n</ul>\n</td>\n<td style=\"text-align: left;\">\n<ul class=\"list\" data-jats-list-type=\"bullet\">\n<li class=\"list-item\">\n<p id=\"p-44\">Queueing delays</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-45\">Static allocations</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-46\">Higher usability barrier</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-47\">Few managed services</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-48\">Hard data sharing/access</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-49\">Limited node-level multitenancy</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-50\">Slow software cadence</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-51\">Hard public exposure</p>\n</li>\n</ul>\n</td>\n<td style=\"text-align: left;\">\n<ul class=\"list\" data-jats-list-type=\"bullet\">\n<li class=\"list-item\">\n<p id=\"p-52\">Long-running tasks</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-53\">Batch analytics</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-54\">LLM training</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-55\">Compute-bound fine tuning</p>\n</li>\n<li class=\"list-item\">\n<p id=\"p-56\">Simulations</p>\n</li>\n</ul>\n</td>\n</tr>\n</tbody>\n</table>\n</div>\n</figure>\n<p id=\"p-57\">Cloud and HPC systems differ substantially in how they realize multitenancy, which in turn shapes their suitability for different AI workloads. Contemporary HPC systems are multitenant at the cluster level: Multiple users share the same supercomputer, while batch schedulers such as SLURM allocate exclusive sets of nodes to individual jobs. This model provides strong performance isolation and predictability and aligns well with long-running, tightly coupled workloads, including large-scale AI training. However, once resources are allocated, they remain statically assigned for the duration of the job, even if they are partially underutilized.</p>\n<p id=\"p-58\">Cloud-oriented platforms commonly emphasize finer-grained multitenancy, often at the node or accelerator level, although the degree of sharing is a deployment choice rather than an inherent property of Kubernetes or cloud software alone. Through virtualization and containerization, a single physical node can host workloads from multiple tenants with strong isolation. This fine-grained sharing enables elasticity and rapid scaling, which are essential for bursty, interactive, and user-facing applications, but it can introduce overheads from isolation, networking, credential management, scheduling, and resource accounting, even when containers themselves run close to bare metal.</p>\n<p id=\"p-59\">These differences become more apparent for GPU resources. GPU multitenancy is particularly effective for elastic inference and light fine-tuning workloads, where jobs are short-lived, bursty, and often underutilize a full GPU. In such cases—common in embedding generation pipelines for retrieval-augmented generation (RAG) and other inference-heavy services—sharing GPUs improves utilization and cost efficiency while maintaining acceptable isolation.</p>\n<p id=\"p-60\">By contrast, large-scale AI training, especially LLM training, is poorly suited to GPU multitenancy. Training workloads are long-running, tightly synchronized, and throughput optimized, saturating compute, memory, and interconnect resources and assuming exclusive GPU access. Sharing GPUs introduces contention and performance variability that increase wall-clock time and cost, which is why training clusters in both HPC and cloud environments typically favor dedicated GPUs.</p>\n<p id=\"p-61\">In general, HPC offers low-latency interconnects and fast parallel storage, but it lacks elasticity and burstability: Jobs receive static allocations, and queueing can delay provisioning from minutes to days. In contrast, public clouds prioritize usability, multitenant efficiency, and strong security. They achieve this agility through virtualization and higher-level, often HTTP-based interfaces, typically trading some performance for flexibility.</p>\n<p id=\"p-62\">These differences can be attributed to the characteristics of workloads that have dominated each field since its inception. However, the ecosystems are converging and now both host interactive and batch jobs. Although clouds have historically been associated with resource dynamism, <i>urgent HPC</i> is introducing time-sensitive applications such as earthquake prediction and wildfire modeling that demand immediate response.<a class=\"reference-link xref xref-bibr\" href=\"#B5\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B5\"><sup>5</sup></a> AI further blurs boundaries: Training is long-running and statically scheduled, whereas inference is elastic and latency sensitive. The rise of high-performance serverless computing<a class=\"reference-link xref xref-bibr\" href=\"#B8\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B8\"><sup>8</sup></a><sup>,</sup><a class=\"reference-link xref xref-bibr\" href=\"#B9\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B9\"><sup>9</sup></a> demonstrates the need to support interactive workloads efficiently in both cloud and HPC, a need that will grow with more heterogeneous agentic AI.<a class=\"reference-link xref xref-bibr\" href=\"#B4\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B4\"><sup>4</sup></a></p>\n<p id=\"p-63\">For AI factories to mature into public digital infrastructures—supporting both interactive and batch workloads—they must bridge two traditions: cloud systems optimized for usability and elasticity, and HPC systems optimized for performance and predictability. Their historically divergent design choices have created a practical gap in tooling, scheduling, data access, and operational models. Building successful AI factories therefore requires the two ecosystems to cooperate and integrate, rather than evolve in isolation, so workloads can move seamlessly across a shared pool of resources without losing their expected semantics. This convergence surfaces several open challenges, which we outline next.</p>\n</section>\n<section id=\"sec3\" class=\"sec\">\n<h2 class=\"heading\">Toward an Integrated Dual Stack</h2>\n<p id=\"p-64\">AI factories are often built under two very different conditions. Greenfield deployments may adopt cloud-native platforms from the outset, while many national and regional initiatives must evolve existing HPC supercomputing infrastructure. These brownfield scenarios face a fundamental architectural challenge: how to integrate cloud-style elasticity and service abstractions with performance-oriented HPC systems without fragmenting resources. We identify three broad strategies: conservative extension, isolated dual stacks, and integrated dual stacks.</p>\n<p id=\"p-65\">The conservative approach preserves the traditional HPC software stack and exposes it through thin Web portals or lightweight cloud front ends that proxy requests to a batch scheduler. While minimally disruptive, this design leaves core execution semantics unchanged. Users must still reason about queues, static allocations, and low-level configuration details. Such environments remain poorly suited to elastic inference services or agent-based workloads that require rapid scaling and dynamic resource management.</p>\n<p id=\"p-66\">A second strategy deploys two isolated stacks: a cloud-native platform on new hardware for AI workloads, alongside the existing HPC system for traditional simulation and tightly coupled jobs. Although this separation simplifies operations in the short term, it creates hardware and software islands. Accelerators cannot be easily shared across stacks, leading to underutilization during demand imbalances. Operational complexity also increases, as different tools, policies, and expertise are required to manage each environment.</p>\n<p id=\"p-67\">We therefore advocate an <i>integrated dual-stack</i> architecture (see <a class=\"xref xref-fig\" href=\"#UF1\" data-jats-ref-type=\"fig\" data-jats-rid=\"UF1\">figure</a>), in which HPC and cloud environments coexist over a shared pool of compute, storage, and networking resources. In this model, tightly coupled, performance-critical workloads execute primarily through the HPC stack, while elastic and service-oriented workloads are exposed through the cloud stack. Crucially, the two stacks are not isolated: Their schedulers are coordinated so resources can be shared under controlled policies.<img decoding=\"async\" class=\"graphic\" title=\"Figure. \" src=\"3815123_uf01.svg\" alt=\"\" data-image-id=\"UF1\" data-image-type=\"figure\" /></p>\n<figure id=\"UF1\" class=\"fig\" data-jats-position=\"anchor\"><figcaption><figure id=\"attachment_816794\" aria-describedby=\"caption-attachment-816794\" class=\"wp-caption alignnone\"><img loading=\"lazy\" decoding=\"async\" class=\"wp-image-816794 size-large\" src=\"https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?w=1024\" alt=\"\" width=\"1024\" height=\"413\" srcset=\"https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg 2984w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=300,121 300w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=768,310 768w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=1024,413 1024w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=1536,619 1536w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=2048,826 2048w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=1600,645 1600w, https://cacm.acm.org/wp-content/uploads/2026/12/Figure.jpg?resize=620,250 620w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /><figcaption id=\"caption-attachment-816794\" class=\"wp-caption-text\">Figure.  Integrated dual-stack architecture.</figcaption></figure></figcaption></figure>\n<p id=\"p-69\">The core mechanism enabling this model is <i>hybrid scheduling</i>. Rather than merging execution environments into a single system, hybrid scheduling coordinates them through explicit resource exchange policies. When demand spikes occur on the cloud side—for example, due to inference traffic or interactive experimentation—the cloud scheduler can temporarily draw idle nodes from the HPC resource pool. Such idle capacity often arises from queue fragmentation or scheduling granularity. These nodes can be allocated to elastic workloads with preemption or checkpointing policies that preserve higher-priority batch jobs.</p>\n<p id=\"p-70\">Conversely, the HPC scheduler can offload suitable workloads to cloud-managed resources. Short-running jobs, I/O-dominated tasks, parameter sweeps, or lightweight fine-tuning workloads may execute efficiently under cloud orchestration. Steering these jobs away from the main HPC queue reduces contention and improves turnaround time for tightly coupled applications. Importantly, while cloud workloads can often be migrated to dedicated HPC nodes with limited disruption, deeply synchronized HPC jobs are harder to relocate due to strict network and placement constraints. Hybrid policies must therefore account for asymmetry in workload mobility.</p>\n<p id=\"p-71\">From a systems perspective, integration favors coordination rather than unification. Kubernetes increasingly serves as a substrate for elastic, containerized workloads, while HPC workload managers continue to provide strong guarantees for tightly coupled execution. Open source technologies are essential in this space, enabling transparent integration between schedulers, shared resource accounting, and cross-stack placement decisions without locking institutions into proprietary control planes.</p>\n<p id=\"p-72\">Several open and commercial initiatives illustrate different paths toward such coordination. Projects such as CoreWeave’s SUNK (SLURM on Kubernetes) and the Slinky SLURM operator integrate SLURM-managed resources into Kubernetes control planes. Conversely, open source workload managers such as Flux demonstrate how elasticity and nested scheduling can be introduced into HPC environments. Flux’s graph-based resource model and its ability to run within or alongside SLURM enable hierarchical and bidirectional resource delegation between batch and container orchestration systems. These approaches show that integration does not require abandoning established tools, but rather extending them with interoperable interfaces and shared accounting. Open source infrastructure software plays a critical role in this model. Platforms such as OpenStack and OpenNebula provide cloud abstractions that can federate with supercomputing resources, while open scheduler interfaces and APIs allow capacity exchange without vendor lock-in. This openness is particularly important for sovereign AI initiatives that seek transparency, interoperability, and long-term sustainability.</p>\n<p id=\"p-73\">Prior work on HPC-Kubernetes integration<a class=\"reference-link xref xref-bibr\" href=\"#B20\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B20\"><sup>20</sup></a><sup>,</sup><a class=\"reference-link xref xref-bibr\" href=\"#B23\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B23\"><sup>23</sup></a> has explored several complementary directions, including running Kubernetes on HPC allocations, exposing SLURM-managed resources through Kubernetes, supporting hybrid AI/HPC workflows, and dynamically scaling inference services on supercomputing infrastructure. Our proposal is not intended to replace these mechanisms. Rather, we position the integrated dual stack as an architectural pattern for AI factories: a shared resource substrate governed by explicit cross-stack policies for two workload classes that have different execution semantics—long-running, accelerator-intensive training and fine-tuning jobs, and elastic, interactive, user-facing workloads such as inference, agents, and data processing. The key distinction is therefore not the use of Kubernetes or SLURM alone, but rather coordinated capacity exchange, shared accounting, and unified data/service access across both stacks.</p>\n<p id=\"p-74\">Finally, the integrated dual-stack architecture assumes shared access to data and AI services across both environments. As illustrated in the figure, datasets and storage services form a common substrate, and higher-level AI services can draw resources from either stack according to policy and workload characteristics. Inference services exposed through cloud interfaces may temporarily scale onto HPC nodes, while performance-critical training jobs retain predictable access to high-speed interconnects. This coordinated model avoids isolated accelerator islands and enables AI factories to function as unified, efficient digital infrastructures rather than parallel systems competing for resources.</p>\n<p id=\"p-75\">In the next sections, we examine how this integrated dual-stack model addresses the distinct requirements of AI training, inference, and end-to-end workflows.</p>\n<section id=\"sec4\" class=\"inline-headings-section\">\n<p data-jats-content-type=\"inline-heading\"><strong>AI training requires scalable orchestration and performance isolation.</strong>  Modern AI workloads increasingly rely on large-scale, GPU-accelerated clusters. Kubernetes has emerged as a dominant control plane for these environments, providing orchestration, scheduling, and ecosystem integration for frameworks such as Ray, Dask, and Spark. Production deployments span thousands of nodes; for example, OpenAI reported scaling Kubernetes beyond 7,000 nodes during GPT-3 training,<a class=\"reference-link xref xref-bibr\" href=\"#B16\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B16\"><sup>16</sup></a> and similar large-scale clusters are now common.<a class=\"reference-link xref xref-bibr\" href=\"#B10\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B10\"><sup>10</sup></a> Thus, AI factories should support Kubernetes and its surrounding software ecosystem as first-class infrastructure, while retaining the performance isolation, topology awareness, and predictable accelerator allocation traditionally associated with HPC operations.</p>\n<p id=\"p-77\">In many HPC environments, Kubernetes is introduced indirectly through “Kubernetes on HPC” wrappers that translate pods into SLURM jobs using container runtimes such as Singularity or Apptainer.<a class=\"reference-link xref xref-bibr\" href=\"#B22\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B22\"><sup>22</sup></a> While these approaches simplify containerized job submission, they inherit key limitations of traditional batch scheduling: static resource allocation, limited elasticity, and coarse-grained control over heterogeneous GPU resources. As a result, workloads cannot dynamically adapt to cluster conditions, and advanced scheduling strategies such as bin-packing or topology-aware placement remain difficult.</p>\n<p id=\"p-78\">For large-scale AI training, the primary requirement is not aggressive multitenancy but rather predictable performance and efficient accelerator utilization. Training workloads are typically long-running, tightly synchronized, and optimized for throughput, assuming exclusive access to GPUs and high-performance interconnects. The architectural challenge is therefore to reconcile Kubernetes-native execution models with the performance guarantees traditionally provided by HPC systems.</p>\n<p id=\"p-79\">On the cloud side, AI factories should provide GPU-backed Kubernetes clusters that can elastically access shared pools of accelerators across both cloud-managed and HPC-managed nodes. This does not imply fine-grained GPU sharing for tightly coupled training jobs, but rather coordinated resource pooling that reduces fragmentation and improves overall utilization. Hybrid scheduling policies can allow elastic or lower-priority workloads to opportunistically consume idle capacity, while preserving dedicated allocations for performance-critical training.</p>\n<p id=\"p-80\">On the HPC side, integrating Kubernetes requires adapting it to latency-sensitive, accelerator-intensive workloads. This includes fast pod startup, topology- and network-aware scheduling (e.g., RDMA- or InfiniBand-capable nodes), explicit GPU isolation, and quality-of-service mechanisms that preserve throughput for tightly coupled jobs. The goal is not to replace HPC schedulers outright, but rather to enable coordinated operation between batch-oriented and Kubernetes-native environments over a shared resource substrate.</p>\n<aside id=\"box03\" class=\"boxed-text\">\n<p id=\"p-81\"><b>Compute Challenges</b></p>\n<p id=\"p-82\"><b>Cloud:</b> Provide GPU-backed Kubernetes environments that can elastically draw from shared accelerator pools while preserving performance isolation for large-scale training.</p>\n<p id=\"p-83\"><b>HPC:</b> Integrate Kubernetes-native execution with high-performance networking and explicit GPU isolation, enabling coordinated resource sharing without sacrificing throughput or predictability.</p>\n</aside>\n</section>\n<section id=\"sec5\" class=\"inline-headings-section\">\n<p data-jats-content-type=\"inline-heading\"><strong>AI inference and data processing require burstable execution models.</strong>  AI inference and data processing workloads differ fundamentally from large-scale training. They are typically demand-driven, latency-sensitive, and highly elastic, making static resource allocation inefficient. In cloud environments, FaaS and related serverless models provide fine-grained scaling, rapid startup, and consumption-based execution. These properties have made serverless computing attractive for event-driven analytics<a class=\"reference-link xref xref-bibr\" href=\"#B13\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B13\"><sup>13</sup></a><sup>,</sup><a class=\"reference-link xref xref-bibr\" href=\"#B18\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B18\"><sup>18</sup></a> and increasingly for AI inference and preprocessing pipelines.<a class=\"reference-link xref xref-bibr\" href=\"#B1\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B1\"><sup>1</sup></a></p>\n<p id=\"p-85\">Traditional HPC systems are not designed for such bursty workloads. Although several projects have introduced FaaS-like capabilities into supercomputing environments—such as rFaaS,<a class=\"reference-link xref xref-bibr\" href=\"#B9\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B9\"><sup>9</sup></a> HPCWhisk,<a class=\"reference-link xref xref-bibr\" href=\"#B17\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B17\"><sup>17</sup></a> LithopsHPC,<a class=\"reference-link xref xref-bibr\" href=\"#B3\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B3\"><sup>3</sup></a> and funcX<a class=\"reference-link xref xref-bibr\" href=\"#B15\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B15\"><sup>15</sup></a>—these systems typically inherit the constraints of batch schedulers. Queue-based allocation introduces startup latencies ranging from minutes to hours, preventing rapid scaling and limiting responsiveness. Consequently, HPC platforms struggle to support workloads that require launching hundreds or thousands of short-lived tasks within milliseconds.</p>\n<p id=\"p-86\">Bridging this gap requires rethinking elasticity in performance-oriented environments. Future AI factories must support rapid burst allocation while preserving access to low-latency interconnects such as RDMA and InfiniBand. Achieving this convergence demands coordination between cloud-style execution models and HPC communication stacks.<a class=\"reference-link xref xref-bibr\" href=\"#B12\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B12\"><sup>12</sup></a> Emerging approaches—such as burst computing,<a class=\"reference-link xref xref-bibr\" href=\"#B2\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B2\"><sup>2</sup></a> high-frequency data shuffling,<a class=\"reference-link xref xref-bibr\" href=\"#B14\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B14\"><sup>14</sup></a> and flexible resource abstractions<a class=\"reference-link xref xref-bibr\" href=\"#B7\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B7\"><sup>7</sup></a>—illustrate how fine-grained parallelism and performance networking can coexist.</p>\n<p id=\"p-87\">From a cloud perspective, AI factories should expose burstable execution services for inference and data processing that can transparently span cloud and HPC resources. Hybrid schedulers can place short-lived or latency-sensitive workloads on idle supercomputing nodes when available, while falling back to cloud-managed capacity during demand spikes.<a class=\"reference-link xref xref-bibr\" href=\"#B8\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B8\"><sup>8</sup></a> This coordinated pooling improves utilization without exposing users to infrastructure complexity.</p>\n<p id=\"p-88\">From an HPC perspective, supporting elastic inference requires reducing cold-start overheads, enabling fast I/O paths, and exposing accelerators and high-performance networks to short-lived tasks. Systems must support higher concurrency than traditional batch environments and interoperate with both containerized and parallel programming models. The goal is to enable responsiveness without sacrificing throughput for long-running jobs.</p>\n<p id=\"p-89\">LLM inference further highlights the need for such flexibility. Inference commonly consists of a compute-intensive “prefill” phase followed by a memory-bound “decode” phase. Treating these phases uniformly can lead to interference between throughput-oriented and latency-sensitive tasks. Separating them into independently scheduled units allows hybrid schedulers to better match workload characteristics to available resources, improving both responsiveness and overall utilization within a shared infrastructure.</p>\n<aside id=\"box04\" class=\"boxed-text\">\n<p id=\"p-90\"><b>Burstability Challenges</b></p>\n<p id=\"p-91\"><b>Cloud:</b> Provide burstable execution services for inference and data processing that can transparently span shared cloud and HPC resources.</p>\n<p id=\"p-92\"><b>HPC:</b> Enable low-latency, high-concurrency execution with access to accelerators and fast interconnects, supporting elastic workloads without degrading long-running performance-critical jobs.</p>\n</aside>\n</section>\n<section id=\"sec6\" class=\"inline-headings-section\">\n<p data-jats-content-type=\"inline-heading\"><strong>Supporting end-to-end AI workflows.</strong>  Modern AI workflows are data-driven and iterative. Progress in training, inference, and evaluation depends not only on computational performance, but also on the ability to efficiently discover, access, share, and reuse large and heterogeneous datasets.<a class=\"reference-link xref xref-bibr\" href=\"#B11\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B11\"><sup>11</sup></a> Empirical studies show that data ingestion, preprocessing, and validation often dominate the cost of production AI pipelines, frequently exceeding the cost of model training itself.<a class=\"reference-link xref xref-bibr\" href=\"#B21\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B21\"><sup>21</sup></a> These activities are exploratory and collaborative, involving practitioners with diverse backgrounds and evolving resource requirements.<a class=\"reference-link xref xref-bibr\" href=\"#B19\" data-jats-ref-type=\"bibr\" data-jats-rid=\"B19\"><sup>19</sup></a></p>\n<p id=\"p-94\">Cloud platforms address these needs by tightly integrating storage and execution. Data services are exposed through standardized APIs and coupled with elastic compute environments, enabling rapid iteration while enforcing access control and lifecycle management. This integration allows datasets to be shared across teams and workflows without manual data movement or infrastructure reconfiguration.</p>\n<p id=\"p-95\">In contrast, traditional supercomputing environments have treated storage and execution as separate infrastructure layers. Parallel file systems provide high throughput for tightly coupled applications, but they are typically optimized for performance rather than controlled sharing, governance, or external access. Interactive environments and pipeline orchestration tools are often layered on top of batch schedulers, forcing users to overprovision resources to maintain responsiveness and limiting dynamic adaptation across workflow stages.</p>\n<p id=\"p-96\">AI factories must therefore provide unified, high-performance storage platforms that span both HPC and cloud execution models. Rather than privileging a single storage abstraction, the goal is to combine parallel file systems, object interfaces, and data management services into a coherent layer that ensures controlled, policy-aware, and optimized access to massive datasets. This unified data substrate should support both throughput-intensive training and latency-sensitive inference, while enabling secure sharing across projects and institutions.</p>\n<p id=\"p-97\">From a cloud perspective, this implies integrating storage services with elastic compute and workflow orchestration so that data access, scaling, and cost controls are coordinated. From an HPC perspective, it requires exposing high-performance storage and accelerators through managed interfaces that support collaboration, governance, and dynamic resource allocation. Only by jointly aligning storage, data management, and execution can AI factories support the full AI lifecycle efficiently and at scale.</p>\n<aside id=\"box05\" class=\"boxed-text\">\n<p id=\"p-98\"><b>Workflow Challenges</b></p>\n<p id=\"p-99\"><b>Cloud:</b> Integrate storage and execution so that datasets can be shared, governed, and elastically accessed without manual coordination or excessive data movement.</p>\n<p id=\"p-100\"><b>HPC:</b> Provide unified, high-performance storage platforms that combine parallel throughput with controlled, policy-aware access across diverse AI workflows.</p>\n</aside>\n</section>\n</section>\n<section id=\"sec7\" class=\"sec\">\n<h2 class=\"heading\">Conclusion</h2>\n<p id=\"p-101\">AI factories are emerging as critical infrastructures for the large-scale production of AI models and services. Their workloads span tightly coupled, performance-critical training and fine-tuning tasks as well as elastic, interactive workflows for data processing, experimentation, and inference. Addressing these divergent requirements within isolated cloud and HPC infrastructures leads to fragmentation, inefficiency, and limited accessibility.</p>\n<p id=\"p-102\">In this article, we argue that AI factories must integrate, rather than separate, high-performance and cloud-style computing. We propose a <i>dual-stack</i> architecture in which HPC and cloud execution environments coexist over a shared pool of compute, network, and storage resources. Central to this model is hybrid scheduling that coordinates batch and elastic workloads, allowing controlled resource sharing while preserving performance guarantees. Shared data and AI software layers further enable end-to-end workflows to span experimentation, training, and deployment without duplication or manual coordination.</p>\n<p id=\"p-103\">The need for such integration is particularly acute in sovereign AI factories, many of which are built on existing supercomputing infrastructure but must also support cloud-like access for a broad community of users. Without coordinated resource management and service-oriented interfaces, these systems risk remaining underutilized or serving only a narrow expert audience.</p>\n<p id=\"p-104\">A practical implementation path is incremental. First, AI factories should expose a common identity, accounting, and data-access layer across HPC and cloud-facing services. Second, they should introduce policy-based capacity exchange between batch and elastic schedulers, initially for opportunistic or preemptible workloads such as inference, preprocessing, and parameter sweeps. Third, they should extend these policies to accelerator-aware placement, topology constraints, and quality-of-service guarantees for large-scale training. This staged approach allows existing supercomputing centers to adopt cloud-style services without abandoning proven HPC schedulers or fragmenting accelerator resources.</p>\n<p id=\"p-105\">By rethinking the cloud-HPC divide and embracing integrated dual-stack designs, AI factories can combine performance, efficiency, and accessibility within a single infrastructure. This convergence provides a practical foundation for sustainable, scalable, and sovereign AI ecosystems.</p>\n</section>\n</div>\n<footer class=\"back\"></footer>\n</article>\n",
+  "protected": false
+ },
+ "excerpt": {
+  "rendered": "<p>A dual-stack architecture that integrates high-performance execution and cloud-style services will enable AI factories to serve as sustainable foundations for next-generation AI ecosystems.</p>",
+  "protected": false
+ },
+ "featured_media": 816352,
+ "comment_status": "open",
+ "ping_status": "closed",
+ "template": "",
+ "meta": {
+  "cacm_featured_image_credit": "",
+  "cacm_show_featured_image_credit": 1,
+  "byline": {
+   "profiles": [
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 20618,
+      "post_id": 815454
+     }
+    },
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 20619,
+      "post_id": 815455
+     }
+    },
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 20620,
+      "post_id": 815456
+     }
+    },
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 13760,
+      "post_id": 56446
+     }
+    },
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 20621,
+      "post_id": 815457
+     }
+    },
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 20622,
+      "post_id": 815458
+     }
+    },
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 19505,
+      "post_id": 759126
+     }
+    },
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 20623,
+      "post_id": 815459
+     }
+    },
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 20624,
+      "post_id": 815460
+     }
+    },
+    {
+     "type": "byline_id",
+     "atts": {
+      "term_id": 14690,
+      "post_id": 77011
+     }
+    }
+   ]
+  },
+  "cacm_acm_queue_branding_active": 0,
+  "cacm_plugin_open_graph_description": "",
+  "cacm_plugin_open_graph_image": null,
+  "cacm_plugin_open_graph_title": "",
+  "lede": "<p>Bridging the divide between high-performance computing and the cloud with an integrated dual-stack architecture.</p>\n",
+  "table_of_contents": "<ul>\n<li><a href=\"#sec2\">Comparing Cloud and HPC settings</a></li>\n<li><a href=\"#sec3\">Toward an Integrated Dual Stack</a></li>\n<li><a href=\"#sec7\">Conclusion</a></li>\n<li><a href=\"#references\">References</a></li>\n</ul>\n",
+  "cacm_plugin_article_dl_pub_date": "",
+  "cacm_plugin_article_dl_url": "",
+  "cacm_plugin_article_pdf_url": "",
+  "cacm_plugin_article_copyright_text": "",
+  "related_reading_search_string": "",
+  "related_reading_posts": [],
+  "footnotes": ""
+ },
+ "categories": [
+  22,
+  20,
+  2
+ ],
+ "issue": [],
+ "section": [
+  23
+ ],
+ "content-type": [],
+ "byline": [
+  13760,
+  19505,
+  14690,
+  20618,
+  20619,
+  20620,
+  20621,
+  20622,
+  20623,
+  20624
+ ],
+ "class_list": [
+  "post-815571",
+  "digital-library",
+  "type-digital-library",
+  "status-publish",
+  "has-post-thumbnail",
+  "hentry",
+  "category-architecture-and-hardware",
+  "category-artificial-intelligence-machine-learning",
+  "category-systems-and-networking",
+  "section-research"
+ ],
+ "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>AI Factories: It’s Time to Rethink the Cloud-HPC Divide - Communications of the ACM</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"AI Factories: It’s Time to Rethink the Cloud-HPC Divide - Communications of the ACM\" />\n<meta property=\"og:description\" content=\"A dual-stack architecture that integrates high-performance execution and cloud-style services will enable AI factories to serve as sustainable foundations for next-generation AI ecosystems.\" />\n<meta property=\"og:url\" content=\"https://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/\" />\n<meta property=\"og:site_name\" content=\"Communications of the ACM\" />\n<meta property=\"og:image\" content=\"https://cacm.acm.org/wp-content/uploads/2026/12/120726.RE_.AI-Factories2.jpg\" />\n\t<meta property=\"og:image:width\" content=\"2400\" />\n\t<meta property=\"og:image:height\" content=\"1350\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data1\" content=\"18 minutes\" />\n\t<meta name=\"twitter:label2\" content=\"Written by\" />\n\t<meta name=\"twitter:data2\" content=\"Pedro Garcia Lopez, Daniel Barcelona-Pons, Marcin Copik, Torsten Hoefler, Eduardo Quiñones, Maciej Malawski, Peter Pietzuch, Alberto P. Martí, Thomas Ohlson Timoudas, Aleksander Slominski\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cacm.acm.org\\/research\\/ai-factories-its-time-to-rethink-the-cloud-hpc-divide\\/\",\"url\":\"https:\\/\\/cacm.acm.org\\/research\\/ai-factories-its-time-to-rethink-the-cloud-hpc-divide\\/\",\"name\":\"AI Factories: It’s Time to Rethink the Cloud-HPC Divide - Communications of the ACM\",\"isPartOf\":{\"@id\":\"https:\\/\\/cacm.acm.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cacm.acm.org\\/research\\/ai-factories-its-time-to-rethink-the-cloud-hpc-divide\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cacm.acm.org\\/research\\/ai-factories-its-time-to-rethink-the-cloud-hpc-divide\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120726.RE_.AI-Factories2.jpg\",\"datePublished\":\"2026-12-16T18:34:02+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cacm.acm.org\\/research\\/ai-factories-its-time-to-rethink-the-cloud-hpc-divide\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cacm.acm.org\\/research\\/ai-factories-its-time-to-rethink-the-cloud-hpc-divide\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/cacm.acm.org\\/research\\/ai-factories-its-time-to-rethink-the-cloud-hpc-divide\\/#primaryimage\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120726.RE_.AI-Factories2.jpg\",\"contentUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120726.RE_.AI-Factories2.jpg\",\"width\":2400,\"height\":1350,\"caption\":\"factory floor that looks like a circuit board\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cacm.acm.org\\/research\\/ai-factories-its-time-to-rethink-the-cloud-hpc-divide\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/cacm.acm.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"AI Factories: It’s Time to Rethink the Cloud-HPC Divide\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cacm.acm.org\\/#website\",\"url\":\"https:\\/\\/cacm.acm.org\\/\",\"name\":\"Communications of the ACM\",\"description\":\"\",\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cacm.acm.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/cacm.acm.org\\/#\\/schema\\/person\\/31f3bdb1dea2153bcbc94c2b24875556\",\"name\":\"Pedro Garcia Lopez\",\"sameAs\":[\"https:\\/\\/cacm.acm.org\\/\"]},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/cacm.acm.org\\/#\\/schema\\/person\\/5dd24626620561314d7c95e960c9783f\",\"name\":\"Daniel Barcelona-Pons\",\"sameAs\":[\"https:\\/\\/cacm.acm.org\\/\"]},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/cacm.acm.org\\/#\\/schema\\/person\\/8826b869f2ae5ee76723642db09bcafb\",\"name\":\"Marcin Copik\",\"sameAs\":[\"https:\\/\\/cacm.acm.org\\/\"]},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/cacm.acm.org\\/#\\/schema\\/person\\/f06873ed5308e633dd5c56e3baaa60e0\",\"name\":\"Torsten Hoefler\",\"sameAs\":[\"https:\\/\\/cacm.acm.org\\/\"]},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/cacm.acm.org\\/#\\/schema\\/person\\/815364bac86da2e1e3d1962aba876246\",\"name\":\"Eduardo Quiñones\",\"sameAs\":[\"https:\\/\\/cacm.acm.org\\/\"]},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/cacm.acm.org\\/#\\/schema\\/person\\/a9ae246081aa8e8aabf8ada4239b87f3\",\"name\":\"Maciej Malawski\",\"sameAs\":[\"https:\\/\\/cacm.acm.org\\/\"]},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/cacm.acm.org\\/#\\/schema\\/person\\/2505cd8bc864fb5b674015ec282ff1a3\",\"name\":\"Peter Pietzuch\",\"sameAs\":[\"https:\\/\\/cacm.acm.org\\/\"]},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/cacm.acm.org\\/#\\/schema\\/person\\/62e54173b668bf095765bbcbf1b0cc21\",\"name\":\"Alberto P. Martí\",\"sameAs\":[\"https:\\/\\/cacm.acm.org\\/\"]},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/cacm.acm.org\\/#\\/schema\\/person\\/5b09b07047717721bc5882b05a85b93c\",\"name\":\"Thomas Ohlson Timoudas\",\"sameAs\":[\"https:\\/\\/cacm.acm.org\\/\"]},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/cacm.acm.org\\/#\\/schema\\/person\\/111afe65bd7f09d9e430cc704f741690\",\"name\":\"Aleksander Slominski\",\"sameAs\":[\"https:\\/\\/cacm.acm.org\\/\"]}]}</script>\n<meta property=\"article:author\" content=\"Pedro Garcia Lopez\" class=\"yoast-seo-meta-tag\" /><meta property=\"article:author\" content=\"Daniel Barcelona-Pons\" class=\"yoast-seo-meta-tag\" /><meta property=\"article:author\" content=\"Marcin Copik\" class=\"yoast-seo-meta-tag\" /><meta property=\"article:author\" content=\"Torsten Hoefler\" class=\"yoast-seo-meta-tag\" /><meta property=\"article:author\" content=\"Eduardo Quiñones\" class=\"yoast-seo-meta-tag\" /><meta property=\"article:author\" content=\"Maciej Malawski\" class=\"yoast-seo-meta-tag\" /><meta property=\"article:author\" content=\"Peter Pietzuch\" class=\"yoast-seo-meta-tag\" /><meta property=\"article:author\" content=\"Alberto P. Martí\" class=\"yoast-seo-meta-tag\" /><meta property=\"article:author\" content=\"Thomas Ohlson Timoudas\" class=\"yoast-seo-meta-tag\" /><meta property=\"article:author\" content=\"Aleksander Slominski\" class=\"yoast-seo-meta-tag\" />\n<!-- / Yoast SEO plugin. -->",
+ "yoast_head_json": {
+  "title": "AI Factories: It’s Time to Rethink the Cloud-HPC Divide - Communications of the ACM",
+  "robots": {
+   "index": "index",
+   "follow": "follow",
+   "max-snippet": "max-snippet:-1",
+   "max-image-preview": "max-image-preview:large",
+   "max-video-preview": "max-video-preview:-1"
+  },
+  "canonical": "https://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/",
+  "og_locale": "en_US",
+  "og_type": "article",
+  "og_title": "AI Factories: It’s Time to Rethink the Cloud-HPC Divide - Communications of the ACM",
+  "og_description": "A dual-stack architecture that integrates high-performance execution and cloud-style services will enable AI factories to serve as sustainable foundations for next-generation AI ecosystems.",
+  "og_url": "https://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/",
+  "og_site_name": "Communications of the ACM",
+  "og_image": [
+   {
+    "width": 2400,
+    "height": 1350,
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/12/120726.RE_.AI-Factories2.jpg",
+    "type": "image/jpeg"
+   }
+  ],
+  "twitter_card": "summary_large_image",
+  "twitter_misc": {
+   "Est. reading time": "18 minutes",
+   "Written by": "Pedro Garcia Lopez, Daniel Barcelona-Pons, Marcin Copik, Torsten Hoefler, Eduardo Quiñones, Maciej Malawski, Peter Pietzuch, Alberto P. Martí, Thomas Ohlson Timoudas, Aleksander Slominski"
+  },
+  "schema": {
+   "@context": "https://schema.org",
+   "@graph": [
+    {
+     "@type": "WebPage",
+     "@id": "https://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/",
+     "url": "https://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/",
+     "name": "AI Factories: It’s Time to Rethink the Cloud-HPC Divide - Communications of the ACM",
+     "isPartOf": {
+      "@id": "https://cacm.acm.org/#website"
+     },
+     "primaryImageOfPage": {
+      "@id": "https://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/#primaryimage"
+     },
+     "image": {
+      "@id": "https://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/#primaryimage"
+     },
+     "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/120726.RE_.AI-Factories2.jpg",
+     "datePublished": "2026-12-16T18:34:02+00:00",
+     "breadcrumb": {
+      "@id": "https://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/#breadcrumb"
+     },
+     "inLanguage": "en-US",
+     "potentialAction": [
+      {
+       "@type": "ReadAction",
+       "target": [
+        "https://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/"
+       ]
+      }
+     ]
+    },
+    {
+     "@type": "ImageObject",
+     "inLanguage": "en-US",
+     "@id": "https://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/#primaryimage",
+     "url": "https://cacm.acm.org/wp-content/uploads/2026/12/120726.RE_.AI-Factories2.jpg",
+     "contentUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/120726.RE_.AI-Factories2.jpg",
+     "width": 2400,
+     "height": 1350,
+     "caption": "factory floor that looks like a circuit board"
+    },
+    {
+     "@type": "BreadcrumbList",
+     "@id": "https://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/#breadcrumb",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://cacm.acm.org/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "AI Factories: It’s Time to Rethink the Cloud-HPC Divide"
+      }
+     ]
+    },
+    {
+     "@type": "WebSite",
+     "@id": "https://cacm.acm.org/#website",
+     "url": "https://cacm.acm.org/",
+     "name": "Communications of the ACM",
+     "description": "",
+     "potentialAction": [
+      {
+       "@type": "SearchAction",
+       "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://cacm.acm.org/?s={search_term_string}"
+       },
+       "query-input": {
+        "@type": "PropertyValueSpecification",
+        "valueRequired": true,
+        "valueName": "search_term_string"
+       }
+      }
+     ],
+     "inLanguage": "en-US"
+    },
+    {
+     "@type": "Person",
+     "@id": "https://cacm.acm.org/#/schema/person/31f3bdb1dea2153bcbc94c2b24875556",
+     "name": "Pedro Garcia Lopez",
+     "sameAs": [
+      "https://cacm.acm.org/"
+     ]
+    },
+    {
+     "@type": "Person",
+     "@id": "https://cacm.acm.org/#/schema/person/5dd24626620561314d7c95e960c9783f",
+     "name": "Daniel Barcelona-Pons",
+     "sameAs": [
+      "https://cacm.acm.org/"
+     ]
+    },
+    {
+     "@type": "Person",
+     "@id": "https://cacm.acm.org/#/schema/person/8826b869f2ae5ee76723642db09bcafb",
+     "name": "Marcin Copik",
+     "sameAs": [
+      "https://cacm.acm.org/"
+     ]
+    },
+    {
+     "@type": "Person",
+     "@id": "https://cacm.acm.org/#/schema/person/f06873ed5308e633dd5c56e3baaa60e0",
+     "name": "Torsten Hoefler",
+     "sameAs": [
+      "https://cacm.acm.org/"
+     ]
+    },
+    {
+     "@type": "Person",
+     "@id": "https://cacm.acm.org/#/schema/person/815364bac86da2e1e3d1962aba876246",
+     "name": "Eduardo Quiñones",
+     "sameAs": [
+      "https://cacm.acm.org/"
+     ]
+    },
+    {
+     "@type": "Person",
+     "@id": "https://cacm.acm.org/#/schema/person/a9ae246081aa8e8aabf8ada4239b87f3",
+     "name": "Maciej Malawski",
+     "sameAs": [
+      "https://cacm.acm.org/"
+     ]
+    },
+    {
+     "@type": "Person",
+     "@id": "https://cacm.acm.org/#/schema/person/2505cd8bc864fb5b674015ec282ff1a3",
+     "name": "Peter Pietzuch",
+     "sameAs": [
+      "https://cacm.acm.org/"
+     ]
+    },
+    {
+     "@type": "Person",
+     "@id": "https://cacm.acm.org/#/schema/person/62e54173b668bf095765bbcbf1b0cc21",
+     "name": "Alberto P. Martí",
+     "sameAs": [
+      "https://cacm.acm.org/"
+     ]
+    },
+    {
+     "@type": "Person",
+     "@id": "https://cacm.acm.org/#/schema/person/5b09b07047717721bc5882b05a85b93c",
+     "name": "Thomas Ohlson Timoudas",
+     "sameAs": [
+      "https://cacm.acm.org/"
+     ]
+    },
+    {
+     "@type": "Person",
+     "@id": "https://cacm.acm.org/#/schema/person/111afe65bd7f09d9e430cc704f741690",
+     "name": "Aleksander Slominski",
+     "sameAs": [
+      "https://cacm.acm.org/"
+     ]
+    }
+   ]
+  }
+ },
+ "parsely": {
+  "version": "1.1.0",
+  "canonical_url": "https://acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/",
+  "meta": {
+   "@context": "https://schema.org",
+   "@type": "NewsArticle",
+   "headline": "AI Factories: It’s Time to Rethink the Cloud-HPC Divide",
+   "url": "http://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "http://cacm.acm.org/research/ai-factories-its-time-to-rethink-the-cloud-hpc-divide/"
+   },
+   "thumbnailUrl": "https://cacm.acm.org/wp-content/uploads/2026/12/120726.RE_.AI-Factories2.jpg?w=150&h=150&crop=1",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://cacm.acm.org/wp-content/uploads/2026/12/120726.RE_.AI-Factories2.jpg"
+   },
+   "articleSection": "Architecture and Hardware",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Pedro Garcia Lopez",
+     "url": "https://cacm.acm.org/author/pedro-garcia-lopez/"
+    },
+    {
+     "@type": "Person",
+     "name": "Daniel Barcelona-Pons",
+     "url": "https://cacm.acm.org/author/daniel-barcelona-pons/"
+    },
+    {
+     "@type": "Person",
+     "name": "Marcin Copik",
+     "url": "https://cacm.acm.org/author/marcin-copik/"
+    },
+    {
+     "@type": "Person",
+     "name": "Torsten Hoefler",
+     "url": "https://cacm.acm.org/author/torsten-hoefler/"
+    },
+    {
+     "@type": "Person",
+     "name": "Eduardo Quiñones",
+     "url": "https://cacm.acm.org/author/eduardo-quinones/"
+    },
+    {
+     "@type": "Person",
+     "name": "Maciej Malawski",
+     "url": "https://cacm.acm.org/author/maciej-malawski/"
+    },
+    {
+     "@type": "Person",
+     "name": "Peter Pietzuch",
+     "url": "https://cacm.acm.org/author/peter-pietzuch/"
+    },
+    {
+     "@type": "Person",
+     "name": "Alberto P. Martí",
+     "url": "https://cacm.acm.org/author/alberto-p-marti/"
+    },
+    {
+     "@type": "Person",
+     "name": "Thomas Ohlson Timoudas",
+     "url": "https://cacm.acm.org/author/thomas-ohlson-timoudas/"
+    },
+    {
+     "@type": "Person",
+     "name": "Aleksander Slominski",
+     "url": "https://cacm.acm.org/author/aleksander-slominski/"
+    }
+   ],
+   "creator": [
+    "Pedro Garcia Lopez",
+    "Daniel Barcelona-Pons",
+    "Marcin Copik",
+    "Torsten Hoefler",
+    "Eduardo Quiñones",
+    "Maciej Malawski",
+    "Peter Pietzuch",
+    "Alberto P. Martí",
+    "Thomas Ohlson Timoudas",
+    "Aleksander Slominski"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Communications of the ACM",
+    "logo": ""
+   },
+   "keywords": [],
+   "dateCreated": "2026-12-16T18:34:02Z",
+   "datePublished": "2026-12-16T18:34:02Z",
+   "dateModified": "2026-12-16T18:34:02Z"
+  },
+  "rendered": "<script type=\"application/ld+json\" class=\"wp-parsely-metadata\">{\"@context\":\"https:\\/\\/schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"AI Factories: It\\u2019s Time to Rethink the Cloud-HPC Divide\",\"url\":\"http:\\/\\/cacm.acm.org\\/research\\/ai-factories-its-time-to-rethink-the-cloud-hpc-divide\\/\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http:\\/\\/cacm.acm.org\\/research\\/ai-factories-its-time-to-rethink-the-cloud-hpc-divide\\/\"},\"thumbnailUrl\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120726.RE_.AI-Factories2.jpg?w=150&h=150&crop=1\",\"image\":{\"@type\":\"ImageObject\",\"url\":\"https:\\/\\/cacm.acm.org\\/wp-content\\/uploads\\/2026\\/12\\/120726.RE_.AI-Factories2.jpg\"},\"articleSection\":\"Architecture and Hardware\",\"author\":[{\"@type\":\"Person\",\"name\":\"Pedro Garcia Lopez\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/pedro-garcia-lopez\\/\"},{\"@type\":\"Person\",\"name\":\"Daniel Barcelona-Pons\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/daniel-barcelona-pons\\/\"},{\"@type\":\"Person\",\"name\":\"Marcin Copik\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/marcin-copik\\/\"},{\"@type\":\"Person\",\"name\":\"Torsten Hoefler\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/torsten-hoefler\\/\"},{\"@type\":\"Person\",\"name\":\"Eduardo Qui\\u00f1ones\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/eduardo-quinones\\/\"},{\"@type\":\"Person\",\"name\":\"Maciej Malawski\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/maciej-malawski\\/\"},{\"@type\":\"Person\",\"name\":\"Peter Pietzuch\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/peter-pietzuch\\/\"},{\"@type\":\"Person\",\"name\":\"Alberto P. Mart\\u00ed\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/alberto-p-marti\\/\"},{\"@type\":\"Person\",\"name\":\"Thomas Ohlson Timoudas\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/thomas-ohlson-timoudas\\/\"},{\"@type\":\"Person\",\"name\":\"Aleksander Slominski\",\"url\":\"https:\\/\\/cacm.acm.org\\/author\\/aleksander-slominski\\/\"}],\"creator\":[\"Pedro Garcia Lopez\",\"Daniel Barcelona-Pons\",\"Marcin Copik\",\"Torsten Hoefler\",\"Eduardo Qui\\u00f1ones\",\"Maciej Malawski\",\"Peter Pietzuch\",\"Alberto P. Mart\\u00ed\",\"Thomas Ohlson Timoudas\",\"Aleksander Slominski\"],\"publisher\":{\"@type\":\"Organization\",\"name\":\"Communications of the ACM\",\"logo\":\"\"},\"keywords\":[],\"dateCreated\":\"2026-12-16T18:34:02Z\",\"datePublished\":\"2026-12-16T18:34:02Z\",\"dateModified\":\"2026-12-16T18:34:02Z\"}</script>",
+  "tracker_url": "https://cdn.parsely.com/keys/acm.org/p.js"
+ },
+ "jetpack_sharing_enabled": true,
+ "_links": {
+  "self": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/digital-library/815571",
+    "targetHints": {
+     "allow": [
+      "GET"
+     ]
+    }
+   }
+  ],
+  "collection": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/digital-library"
+   }
+  ],
+  "about": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/types/digital-library"
+   }
+  ],
+  "replies": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/comments?post=815571"
+   }
+  ],
+  "version-history": [
+   {
+    "count": 8,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/digital-library/815571/revisions"
+   }
+  ],
+  "predecessor-version": [
+   {
+    "id": 816793,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/digital-library/815571/revisions/816793"
+   }
+  ],
+  "wp:featuredmedia": [
+   {
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media/816352"
+   }
+  ],
+  "wp:attachment": [
+   {
+    "href": "https://cacm.acm.org/wp-json/wp/v2/media?parent=815571"
+   }
+  ],
+  "wp:term": [
+   {
+    "taxonomy": "category",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/categories?post=815571"
+   },
+   {
+    "taxonomy": "issue",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/issue?post=815571"
+   },
+   {
+    "taxonomy": "section",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/section?post=815571"
+   },
+   {
+    "taxonomy": "content-type",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/content-type?post=815571"
+   },
+   {
+    "taxonomy": "byline",
+    "embeddable": true,
+    "href": "https://cacm.acm.org/wp-json/wp/v2/byline?post=815571"
+   }
+  ],
+  "curies": [
+   {
+    "name": "wp",
+    "href": "https://api.w.org/{rel}",
+    "templated": true
+   }
+  ]
+ }
+}

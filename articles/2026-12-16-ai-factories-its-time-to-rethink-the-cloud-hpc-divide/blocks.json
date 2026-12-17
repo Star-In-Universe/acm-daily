@@ -1,0 +1,227 @@
+{
+ "title": "AI Factories: It’s Time to Rethink the Cloud-HPC Divide",
+ "lede": "Bridging the divide between high-performance computing and the cloud with an integrated dual-stack architecture.",
+ "blocks": [
+  {
+   "type": "p",
+   "en": "Artificial intelligence has become a foundational capability for science, industry, and public administration. Modern AI systems require sustained access to large-scale computation, high-throughput data pipelines, and specialized accelerators, elevating AI infrastructure itself to a strategic asset. In response, both industry and governments are investing in purpose-built systems—commonly referred to as AI factories—designed to industrialize the production of AI models and intelligent services."
+  },
+  {
+   "type": "p",
+   "en": "AI factories emerge at the convergence of high-performance computing (HPC) and cloud computing. Cloud platforms have enabled broad AI adoption through elastic resource provisioning, managed services, and high-level abstractions that support rapid experimentation and large-scale inference. As training workloads have grown in scale, these platforms increasingly incorporate technologies long associated with HPC, including low-latency interconnects, collective communication libraries, and tightly coupled accelerator clusters."
+  },
+  {
+   "type": "h",
+   "en": "Key Insights"
+  },
+  {
+   "type": "p",
+   "en": "AI factories must support both tightly coupled model training and elastic, user-facing AI services within one infrastructure."
+  },
+  {
+   "type": "p",
+   "en": "Treating HPC and cloud as separate silos fragments expensive accelerator resources and limits accessibility."
+  },
+  {
+   "type": "p",
+   "en": "An integrated dual-stack architecture can combine HPC performance isolation with cloud-style usability, elasticity, and service interfaces."
+  },
+  {
+   "type": "p",
+   "en": "Hybrid scheduling and shared data services let workloads use the right execution model while improving utilization and supporting sovereign AI ecosystems."
+  },
+  {
+   "type": "p",
+   "en": "Conversely, HPC systems are evolving beyond their traditional role of supporting batch-oriented, tightly coupled scientific workloads. Modern supercomputers increasingly integrate cloud-inspired technologies such as containerized environments, Kubernetes-based orchestration, and interactive development interfaces to better support data-intensive and AI-driven workflows. This bidirectional convergence reflects the structure of contemporary AI pipelines, which span data preparation, experimentation, training, and deployment, and require both peak performance and flexible access models."
+  },
+  {
+   "type": "p",
+   "en": "The convergence is particularly acute for sovereign AI factories. Driven by concerns over data sovereignty, regulatory compliance, and technological dependence, governments are building national or regional AI infrastructures. Often, these projects are anchored in existing supercomputing facilities. Although these systems provide the performance required for large-scale training, they must also deliver the accessibility and service-oriented experience expected by AI practitioners if they are to support a broad ecosystem of users."
+  },
+  {
+   "type": "p",
+   "en": "This dual requirement poses a central architectural challenge. AI factories must support performance-critical, tightly coupled workloads alongside interactive, service-driven AI workflows within a single infrastructure. Treating HPC and cloud approaches as separate silos leads to fragmentation and underutilization. Instead, AI factories call for integrated designs that combine the strengths of both paradigms."
+  },
+  {
+   "type": "p",
+   "en": "In this article, we argue for a dual-stack architecture in which high-performance execution and cloud-style services are integrated rather than isolated, sharing compute, data, and AI software stacks. Such integration improves utilization, lowers barriers to entry, and enables AI factories to serve as sustainable foundations for next-generation AI ecosystems."
+  },
+  {
+   "type": "h",
+   "en": "Comparing Cloud and HPC settings"
+  },
+  {
+   "type": "p",
+   "en": "Cloud and HPC technologies evolved for different objectives and workloads, leading to distinct usage patterns and performance characteristics (summarized in the table below). Here, we review their main trade-offs."
+  },
+  {
+   "type": "p",
+   "en": "We use cloud primarily to denote an operational model rather than a specific public-cloud provider: API-driven provisioning, elastic resource management, service-oriented access, managed abstractions, and fine-grained multitenancy. Kubernetes, OpenStack, OpenNebula, and serverless/function-as-a-service (FaaS) platforms are examples of technologies that can implement parts of this model. Conversely, by cloud-inspired HPC we refer to the adoption of these operational features within supercomputing environments, without implying that the infrastructure is necessarily hosted by a commercial cloud provider."
+  },
+  {
+   "type": "p",
+   "en": "Cloud and HPC systems differ substantially in how they realize multitenancy, which in turn shapes their suitability for different AI workloads. Contemporary HPC systems are multitenant at the cluster level: Multiple users share the same supercomputer, while batch schedulers such as SLURM allocate exclusive sets of nodes to individual jobs. This model provides strong performance isolation and predictability and aligns well with long-running, tightly coupled workloads, including large-scale AI training. However, once resources are allocated, they remain statically assigned for the duration of the job, even if they are partially underutilized."
+  },
+  {
+   "type": "p",
+   "en": "Cloud-oriented platforms commonly emphasize finer-grained multitenancy, often at the node or accelerator level, although the degree of sharing is a deployment choice rather than an inherent property of Kubernetes or cloud software alone. Through virtualization and containerization, a single physical node can host workloads from multiple tenants with strong isolation. This fine-grained sharing enables elasticity and rapid scaling, which are essential for bursty, interactive, and user-facing applications, but it can introduce overheads from isolation, networking, credential management, scheduling, and resource accounting, even when containers themselves run close to bare metal."
+  },
+  {
+   "type": "p",
+   "en": "These differences become more apparent for GPU resources. GPU multitenancy is particularly effective for elastic inference and light fine-tuning workloads, where jobs are short-lived, bursty, and often underutilize a full GPU. In such cases—common in embedding generation pipelines for retrieval-augmented generation (RAG) and other inference-heavy services—sharing GPUs improves utilization and cost efficiency while maintaining acceptable isolation."
+  },
+  {
+   "type": "p",
+   "en": "By contrast, large-scale AI training, especially LLM training, is poorly suited to GPU multitenancy. Training workloads are long-running, tightly synchronized, and throughput optimized, saturating compute, memory, and interconnect resources and assuming exclusive GPU access. Sharing GPUs introduces contention and performance variability that increase wall-clock time and cost, which is why training clusters in both HPC and cloud environments typically favor dedicated GPUs."
+  },
+  {
+   "type": "p",
+   "en": "In general, HPC offers low-latency interconnects and fast parallel storage, but it lacks elasticity and burstability: Jobs receive static allocations, and queueing can delay provisioning from minutes to days. In contrast, public clouds prioritize usability, multitenant efficiency, and strong security. They achieve this agility through virtualization and higher-level, often HTTP-based interfaces, typically trading some performance for flexibility."
+  },
+  {
+   "type": "p",
+   "en": "These differences can be attributed to the characteristics of workloads that have dominated each field since its inception. However, the ecosystems are converging and now both host interactive and batch jobs. Although clouds have historically been associated with resource dynamism, urgent HPC is introducing time-sensitive applications such as earthquake prediction and wildfire modeling that demand immediate response. AI further blurs boundaries: Training is long-running and statically scheduled, whereas inference is elastic and latency sensitive. The rise of high-performance serverless computing demonstrates the need to support interactive workloads efficiently in both cloud and HPC, a need that will grow with more heterogeneous agentic AI."
+  },
+  {
+   "type": "p",
+   "en": "For AI factories to mature into public digital infrastructures—supporting both interactive and batch workloads—they must bridge two traditions: cloud systems optimized for usability and elasticity, and HPC systems optimized for performance and predictability. Their historically divergent design choices have created a practical gap in tooling, scheduling, data access, and operational models. Building successful AI factories therefore requires the two ecosystems to cooperate and integrate, rather than evolve in isolation, so workloads can move seamlessly across a shared pool of resources without losing their expected semantics. This convergence surfaces several open challenges, which we outline next."
+  },
+  {
+   "type": "h",
+   "en": "Toward an Integrated Dual Stack"
+  },
+  {
+   "type": "p",
+   "en": "AI factories are often built under two very different conditions. Greenfield deployments may adopt cloud-native platforms from the outset, while many national and regional initiatives must evolve existing HPC supercomputing infrastructure. These brownfield scenarios face a fundamental architectural challenge: how to integrate cloud-style elasticity and service abstractions with performance-oriented HPC systems without fragmenting resources. We identify three broad strategies: conservative extension, isolated dual stacks, and integrated dual stacks."
+  },
+  {
+   "type": "p",
+   "en": "The conservative approach preserves the traditional HPC software stack and exposes it through thin Web portals or lightweight cloud front ends that proxy requests to a batch scheduler. While minimally disruptive, this design leaves core execution semantics unchanged. Users must still reason about queues, static allocations, and low-level configuration details. Such environments remain poorly suited to elastic inference services or agent-based workloads that require rapid scaling and dynamic resource management."
+  },
+  {
+   "type": "p",
+   "en": "A second strategy deploys two isolated stacks: a cloud-native platform on new hardware for AI workloads, alongside the existing HPC system for traditional simulation and tightly coupled jobs. Although this separation simplifies operations in the short term, it creates hardware and software islands. Accelerators cannot be easily shared across stacks, leading to underutilization during demand imbalances. Operational complexity also increases, as different tools, policies, and expertise are required to manage each environment."
+  },
+  {
+   "type": "p",
+   "en": "We therefore advocate an integrated dual-stack architecture (see figure), in which HPC and cloud environments coexist over a shared pool of compute, storage, and networking resources. In this model, tightly coupled, performance-critical workloads execute primarily through the HPC stack, while elastic and service-oriented workloads are exposed through the cloud stack. Crucially, the two stacks are not isolated: Their schedulers are coordinated so resources can be shared under controlled policies."
+  },
+  {
+   "type": "p",
+   "en": "The core mechanism enabling this model is hybrid scheduling. Rather than merging execution environments into a single system, hybrid scheduling coordinates them through explicit resource exchange policies. When demand spikes occur on the cloud side—for example, due to inference traffic or interactive experimentation—the cloud scheduler can temporarily draw idle nodes from the HPC resource pool. Such idle capacity often arises from queue fragmentation or scheduling granularity. These nodes can be allocated to elastic workloads with preemption or checkpointing policies that preserve higher-priority batch jobs."
+  },
+  {
+   "type": "p",
+   "en": "Conversely, the HPC scheduler can offload suitable workloads to cloud-managed resources. Short-running jobs, I/O-dominated tasks, parameter sweeps, or lightweight fine-tuning workloads may execute efficiently under cloud orchestration. Steering these jobs away from the main HPC queue reduces contention and improves turnaround time for tightly coupled applications. Importantly, while cloud workloads can often be migrated to dedicated HPC nodes with limited disruption, deeply synchronized HPC jobs are harder to relocate due to strict network and placement constraints. Hybrid policies must therefore account for asymmetry in workload mobility."
+  },
+  {
+   "type": "p",
+   "en": "From a systems perspective, integration favors coordination rather than unification. Kubernetes increasingly serves as a substrate for elastic, containerized workloads, while HPC workload managers continue to provide strong guarantees for tightly coupled execution. Open source technologies are essential in this space, enabling transparent integration between schedulers, shared resource accounting, and cross-stack placement decisions without locking institutions into proprietary control planes."
+  },
+  {
+   "type": "p",
+   "en": "Several open and commercial initiatives illustrate different paths toward such coordination. Projects such as CoreWeave’s SUNK (SLURM on Kubernetes) and the Slinky SLURM operator integrate SLURM-managed resources into Kubernetes control planes. Conversely, open source workload managers such as Flux demonstrate how elasticity and nested scheduling can be introduced into HPC environments. Flux’s graph-based resource model and its ability to run within or alongside SLURM enable hierarchical and bidirectional resource delegation between batch and container orchestration systems. These approaches show that integration does not require abandoning established tools, but rather extending them with interoperable interfaces and shared accounting. Open source infrastructure software plays a critical role in this model. Platforms such as OpenStack and OpenNebula provide cloud abstractions that can federate with supercomputing resources, while open scheduler interfaces and APIs allow capacity exchange without vendor lock-in. This openness is particularly important for sovereign AI initiatives that seek transparency, interoperability, and long-term sustainability."
+  },
+  {
+   "type": "p",
+   "en": "Prior work on HPC-Kubernetes integration has explored several complementary directions, including running Kubernetes on HPC allocations, exposing SLURM-managed resources through Kubernetes, supporting hybrid AI/HPC workflows, and dynamically scaling inference services on supercomputing infrastructure. Our proposal is not intended to replace these mechanisms. Rather, we position the integrated dual stack as an architectural pattern for AI factories: a shared resource substrate governed by explicit cross-stack policies for two workload classes that have different execution semantics—long-running, accelerator-intensive training and fine-tuning jobs, and elastic, interactive, user-facing workloads such as inference, agents, and data processing. The key distinction is therefore not the use of Kubernetes or SLURM alone, but rather coordinated capacity exchange, shared accounting, and unified data/service access across both stacks."
+  },
+  {
+   "type": "p",
+   "en": "Finally, the integrated dual-stack architecture assumes shared access to data and AI services across both environments. As illustrated in the figure, datasets and storage services form a common substrate, and higher-level AI services can draw resources from either stack according to policy and workload characteristics. Inference services exposed through cloud interfaces may temporarily scale onto HPC nodes, while performance-critical training jobs retain predictable access to high-speed interconnects. This coordinated model avoids isolated accelerator islands and enables AI factories to function as unified, efficient digital infrastructures rather than parallel systems competing for resources."
+  },
+  {
+   "type": "p",
+   "en": "In the next sections, we examine how this integrated dual-stack model addresses the distinct requirements of AI training, inference, and end-to-end workflows."
+  },
+  {
+   "type": "p",
+   "en": "AI training requires scalable orchestration and performance isolation. Modern AI workloads increasingly rely on large-scale, GPU-accelerated clusters. Kubernetes has emerged as a dominant control plane for these environments, providing orchestration, scheduling, and ecosystem integration for frameworks such as Ray, Dask, and Spark. Production deployments span thousands of nodes; for example, OpenAI reported scaling Kubernetes beyond 7,000 nodes during GPT-3 training, and similar large-scale clusters are now common. Thus, AI factories should support Kubernetes and its surrounding software ecosystem as first-class infrastructure, while retaining the performance isolation, topology awareness, and predictable accelerator allocation traditionally associated with HPC operations."
+  },
+  {
+   "type": "p",
+   "en": "In many HPC environments, Kubernetes is introduced indirectly through “Kubernetes on HPC” wrappers that translate pods into SLURM jobs using container runtimes such as Singularity or Apptainer. While these approaches simplify containerized job submission, they inherit key limitations of traditional batch scheduling: static resource allocation, limited elasticity, and coarse-grained control over heterogeneous GPU resources. As a result, workloads cannot dynamically adapt to cluster conditions, and advanced scheduling strategies such as bin-packing or topology-aware placement remain difficult."
+  },
+  {
+   "type": "p",
+   "en": "For large-scale AI training, the primary requirement is not aggressive multitenancy but rather predictable performance and efficient accelerator utilization. Training workloads are typically long-running, tightly synchronized, and optimized for throughput, assuming exclusive access to GPUs and high-performance interconnects. The architectural challenge is therefore to reconcile Kubernetes-native execution models with the performance guarantees traditionally provided by HPC systems."
+  },
+  {
+   "type": "p",
+   "en": "On the cloud side, AI factories should provide GPU-backed Kubernetes clusters that can elastically access shared pools of accelerators across both cloud-managed and HPC-managed nodes. This does not imply fine-grained GPU sharing for tightly coupled training jobs, but rather coordinated resource pooling that reduces fragmentation and improves overall utilization. Hybrid scheduling policies can allow elastic or lower-priority workloads to opportunistically consume idle capacity, while preserving dedicated allocations for performance-critical training."
+  },
+  {
+   "type": "p",
+   "en": "On the HPC side, integrating Kubernetes requires adapting it to latency-sensitive, accelerator-intensive workloads. This includes fast pod startup, topology- and network-aware scheduling (e.g., RDMA- or InfiniBand-capable nodes), explicit GPU isolation, and quality-of-service mechanisms that preserve throughput for tightly coupled jobs. The goal is not to replace HPC schedulers outright, but rather to enable coordinated operation between batch-oriented and Kubernetes-native environments over a shared resource substrate."
+  },
+  {
+   "type": "p",
+   "en": "AI inference and data processing require burstable execution models. AI inference and data processing workloads differ fundamentally from large-scale training. They are typically demand-driven, latency-sensitive, and highly elastic, making static resource allocation inefficient. In cloud environments, FaaS and related serverless models provide fine-grained scaling, rapid startup, and consumption-based execution. These properties have made serverless computing attractive for event-driven analytics and increasingly for AI inference and preprocessing pipelines."
+  },
+  {
+   "type": "p",
+   "en": "Traditional HPC systems are not designed for such bursty workloads. Although several projects have introduced FaaS-like capabilities into supercomputing environments—such as rFaaS, HPCWhisk, LithopsHPC, and funcX—these systems typically inherit the constraints of batch schedulers. Queue-based allocation introduces startup latencies ranging from minutes to hours, preventing rapid scaling and limiting responsiveness. Consequently, HPC platforms struggle to support workloads that require launching hundreds or thousands of short-lived tasks within milliseconds."
+  },
+  {
+   "type": "p",
+   "en": "Bridging this gap requires rethinking elasticity in performance-oriented environments. Future AI factories must support rapid burst allocation while preserving access to low-latency interconnects such as RDMA and InfiniBand. Achieving this convergence demands coordination between cloud-style execution models and HPC communication stacks. Emerging approaches—such as burst computing, high-frequency data shuffling, and flexible resource abstractions—illustrate how fine-grained parallelism and performance networking can coexist."
+  },
+  {
+   "type": "p",
+   "en": "From a cloud perspective, AI factories should expose burstable execution services for inference and data processing that can transparently span cloud and HPC resources. Hybrid schedulers can place short-lived or latency-sensitive workloads on idle supercomputing nodes when available, while falling back to cloud-managed capacity during demand spikes. This coordinated pooling improves utilization without exposing users to infrastructure complexity."
+  },
+  {
+   "type": "p",
+   "en": "From an HPC perspective, supporting elastic inference requires reducing cold-start overheads, enabling fast I/O paths, and exposing accelerators and high-performance networks to short-lived tasks. Systems must support higher concurrency than traditional batch environments and interoperate with both containerized and parallel programming models. The goal is to enable responsiveness without sacrificing throughput for long-running jobs."
+  },
+  {
+   "type": "p",
+   "en": "LLM inference further highlights the need for such flexibility. Inference commonly consists of a compute-intensive “prefill” phase followed by a memory-bound “decode” phase. Treating these phases uniformly can lead to interference between throughput-oriented and latency-sensitive tasks. Separating them into independently scheduled units allows hybrid schedulers to better match workload characteristics to available resources, improving both responsiveness and overall utilization within a shared infrastructure."
+  },
+  {
+   "type": "p",
+   "en": "Supporting end-to-end AI workflows. Modern AI workflows are data-driven and iterative. Progress in training, inference, and evaluation depends not only on computational performance, but also on the ability to efficiently discover, access, share, and reuse large and heterogeneous datasets. Empirical studies show that data ingestion, preprocessing, and validation often dominate the cost of production AI pipelines, frequently exceeding the cost of model training itself. These activities are exploratory and collaborative, involving practitioners with diverse backgrounds and evolving resource requirements."
+  },
+  {
+   "type": "p",
+   "en": "Cloud platforms address these needs by tightly integrating storage and execution. Data services are exposed through standardized APIs and coupled with elastic compute environments, enabling rapid iteration while enforcing access control and lifecycle management. This integration allows datasets to be shared across teams and workflows without manual data movement or infrastructure reconfiguration."
+  },
+  {
+   "type": "p",
+   "en": "In contrast, traditional supercomputing environments have treated storage and execution as separate infrastructure layers. Parallel file systems provide high throughput for tightly coupled applications, but they are typically optimized for performance rather than controlled sharing, governance, or external access. Interactive environments and pipeline orchestration tools are often layered on top of batch schedulers, forcing users to overprovision resources to maintain responsiveness and limiting dynamic adaptation across workflow stages."
+  },
+  {
+   "type": "p",
+   "en": "AI factories must therefore provide unified, high-performance storage platforms that span both HPC and cloud execution models. Rather than privileging a single storage abstraction, the goal is to combine parallel file systems, object interfaces, and data management services into a coherent layer that ensures controlled, policy-aware, and optimized access to massive datasets. This unified data substrate should support both throughput-intensive training and latency-sensitive inference, while enabling secure sharing across projects and institutions."
+  },
+  {
+   "type": "p",
+   "en": "From a cloud perspective, this implies integrating storage services with elastic compute and workflow orchestration so that data access, scaling, and cost controls are coordinated. From an HPC perspective, it requires exposing high-performance storage and accelerators through managed interfaces that support collaboration, governance, and dynamic resource allocation. Only by jointly aligning storage, data management, and execution can AI factories support the full AI lifecycle efficiently and at scale."
+  },
+  {
+   "type": "h",
+   "en": "Conclusion"
+  },
+  {
+   "type": "p",
+   "en": "AI factories are emerging as critical infrastructures for the large-scale production of AI models and services. Their workloads span tightly coupled, performance-critical training and fine-tuning tasks as well as elastic, interactive workflows for data processing, experimentation, and inference. Addressing these divergent requirements within isolated cloud and HPC infrastructures leads to fragmentation, inefficiency, and limited accessibility."
+  },
+  {
+   "type": "p",
+   "en": "In this article, we argue that AI factories must integrate, rather than separate, high-performance and cloud-style computing. We propose a dual-stack architecture in which HPC and cloud execution environments coexist over a shared pool of compute, network, and storage resources. Central to this model is hybrid scheduling that coordinates batch and elastic workloads, allowing controlled resource sharing while preserving performance guarantees. Shared data and AI software layers further enable end-to-end workflows to span experimentation, training, and deployment without duplication or manual coordination."
+  },
+  {
+   "type": "p",
+   "en": "The need for such integration is particularly acute in sovereign AI factories, many of which are built on existing supercomputing infrastructure but must also support cloud-like access for a broad community of users. Without coordinated resource management and service-oriented interfaces, these systems risk remaining underutilized or serving only a narrow expert audience."
+  },
+  {
+   "type": "p",
+   "en": "A practical implementation path is incremental. First, AI factories should expose a common identity, accounting, and data-access layer across HPC and cloud-facing services. Second, they should introduce policy-based capacity exchange between batch and elastic schedulers, initially for opportunistic or preemptible workloads such as inference, preprocessing, and parameter sweeps. Third, they should extend these policies to accelerator-aware placement, topology constraints, and quality-of-service guarantees for large-scale training. This staged approach allows existing supercomputing centers to adopt cloud-style services without abandoning proven HPC schedulers or fragmenting accelerator resources."
+  },
+  {
+   "type": "p",
+   "en": "By rethinking the cloud-HPC divide and embracing integrated dual-stack designs, AI factories can combine performance, efficiency, and accessibility within a single infrastructure. This convergence provides a practical foundation for sustainable, scalable, and sovereign AI ecosystems."
+  }
+ ],
+ "tail": []
+}
